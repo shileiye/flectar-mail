@@ -247,7 +247,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(der).hexdigest(), pin)
         # The redirect registered in Entra for Android.
         self.assertEqual(dict(android_certificates.identities(der))["Microsoft redirect URI"],
-                         "msauth://com.flectar.mail/RS9TNniFStgBaA%2FfPjtiGDV2PGQ%3D")
+                         "msauth://com.flectar.mail/nt9EUQ3qijKtu0qxiNxee3IysYw%3D")
         upload_pin = (android / "play-upload-certificate.sha256").read_text()
         self.assertRegex(upload_pin, r"\A[0-9a-f]{64}\n\Z")
         self.assertNotEqual(upload_pin.strip(), pin)

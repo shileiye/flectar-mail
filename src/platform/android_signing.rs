@@ -49,7 +49,7 @@ mod tests {
     #[test]
     fn flectar_certificate_is_known_by_its_pin() {
         let signing = AppSigning::from_digests(
-            &bytes("452f533678854ad801680fdf3e3b621835763c64"),
+            &bytes("9edf44510dea8a32adbb4ab188dc5e7b7232b18c"),
             &bytes(FLECTAR_CERTIFICATE_SHA256.trim()),
         );
         assert!(signing.flectar_key);
@@ -57,9 +57,9 @@ mod tests {
         // for the redirect msauth://com.flectar.mail/<hash>.
         assert_eq!(
             signing.sha1,
-            "45:2F:53:36:78:85:4A:D8:01:68:0F:DF:3E:3B:62:18:35:76:3C:64"
+            "9E:DF:44:51:0D:EA:8A:32:AD:BB:4A:B1:88:DC:5E:7B:72:32:B1:8C"
         );
-        assert_eq!(signing.microsoft_hash, "RS9TNniFStgBaA/fPjtiGDV2PGQ=");
+        assert_eq!(signing.microsoft_hash, "nt9EUQ3qijKtu0qxiNxee3IysYw=");
     }
 
     #[test]
