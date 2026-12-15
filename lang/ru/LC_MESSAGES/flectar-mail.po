@@ -14138,3 +14138,1238 @@ msgstr "Развернуть"
 
 #~ msgid "Reload mail"
 #~ msgstr "Обновить почту"
+#: ui/app.slint
+msgctxt "a reminder's button that shows it again a few minutes later"
+msgid "Snooze"
+msgstr "Отложить"
+#: ui/app.slint
+msgctxt "a reminder's button that takes it away"
+msgid "Dismiss"
+msgstr "Скрыть"
+#. Android's notification channels for reminders, with and without sound.
+#: ui/app.slint ui/components/event-reminder-settings.slint
+msgid "Event reminders"
+msgstr "Напоминания о событиях"
+#: ui/app.slint
+msgid "Event reminders without sound"
+msgstr "Напоминания о событиях без звука"
+#: ui/app.slint
+msgid "Link preference saved."
+msgstr "Настройка ссылок сохранена."
+#: ui/app.slint
+msgid "Shortcut preference saved."
+msgstr "Настройка сочетаний клавиш сохранена."
+#: ui/app.slint
+msgid "Could not save the link preference: {}"
+msgstr "Не удалось сохранить настройку ссылок: {}"
+#: ui/app.slint
+msgid "Could not save the shortcut preference: {}"
+msgstr "Не удалось сохранить настройку сочетаний клавиш: {}"
+#: ui/app.slint
+msgid "Could not save the sidebar: {}"
+msgstr "Не удалось сохранить боковую панель: {}"
+#: ui/app.slint
+msgid "First day of week updated for this session."
+msgstr "Первый день недели изменён для этого сеанса."
+#: ui/app.slint
+msgid "First day of week saved."
+msgstr "Первый день недели сохранён."
+#: ui/app.slint
+msgid "Could not save first day of week: {}"
+msgstr "Не удалось сохранить первый день недели: {}"
+#: ui/app.slint
+msgid "Tray icon updated for this session."
+msgstr "Значок в области уведомлений изменён для этого сеанса."
+#: ui/app.slint
+msgid "Startup changes require local mail data."
+msgstr "Для изменения автозапуска нужны локальные данные почты."
+#: ui/app.slint
+msgid "Flectar Mail will show its icon in the system tray."
+msgstr "Flectar Mail будет показывать значок в области уведомлений."
+#: ui/app.slint
+msgid "Flectar Mail will no longer show its icon in the system tray."
+msgstr "Flectar Mail больше не будет показывать значок в области уведомлений."
+#: ui/app.slint
+msgid "Could not save tray icon preference: {}"
+msgstr "Не удалось сохранить настройку значка в области уведомлений: {}"
+#: ui/app.slint
+msgid "Flectar Mail will start in the system tray when you sign in."
+msgstr ""
+"Flectar Mail будет запускаться в области уведомлений при входе в систему."
+#: ui/app.slint
+msgid "Flectar Mail will start in the background when you sign in."
+msgstr "Flectar Mail будет запускаться в фоновом режиме при входе в систему."
+#: ui/app.slint
+msgid "Flectar Mail will open its window when you sign in."
+msgstr "Flectar Mail будет открывать окно при входе в систему."
+#: ui/app.slint
+msgid "Enter the shared mailbox's email address."
+msgstr "Введите адрес электронной почты общего почтового ящика."
+#: ui/app.slint
+msgid "Only work or school Outlook accounts open shared mailboxes."
+msgstr ""
+"Открывать общие почтовые ящики могут только рабочие и учебные учётные записи"
+" Outlook."
+#: ui/app.slint
+msgid "That's this account's own address. Enter the shared mailbox's."
+msgstr "Это адрес самой учётной записи. Введите адрес общего почтового ящика."
+#: ui/app.slint
+msgid "{} is added already."
+msgstr "{} уже добавлен."
+#: ui/app.slint
+msgid ""
+"{} is already an account on this device. Remove it first to add it as a "
+"shared mailbox."
+msgstr ""
+"{} уже является учётной записью на этом устройстве. Сначала удалите её, "
+"чтобы добавить как общий почтовый ящик."
+#: ui/app.slint
+msgid ""
+"{} needs to sign in again first. Choose Reconnect on its card, then add the "
+"mailbox."
+msgstr ""
+"Сначала для {} нужно снова войти в систему. Выберите «Переподключить» на "
+"карточке, затем добавьте ящик."
+#: ui/app.slint
+msgid ""
+"Microsoft signed in {} but didn't open {}. Check that it's the mailbox's "
+"main address, not an alias, and that this account has Full Access to it."
+msgstr ""
+"Microsoft вошёл в {}, но не открыл {}. Убедитесь, что это основной адрес "
+"ящика, а не псевдоним, и что у этой учётной записи есть полный доступ к "
+"нему."
+#: ui/app.slint
+msgid ""
+"Microsoft refused to open {}. Check the address, and that this account has "
+"Full Access to it."
+msgstr ""
+"Microsoft отказался открыть {}. Проверьте адрес и наличие полного доступа у "
+"этой учётной записи."
+#: ui/app.slint
+msgid "Could not add the shared mailbox: {}"
+msgstr "Не удалось добавить общий почтовый ящик: {}"
+#: ui/app.slint
+msgid "Choose a calendar before saving."
+msgstr "Выберите календарь перед сохранением."
+#: ui/app.slint
+msgid "“{}” is not an email address."
+msgstr "«{}» не является адресом электронной почты."
+#: ui/app.slint
+msgid "Save or close the event you're editing first."
+msgstr "Сначала сохраните или закройте редактируемое событие."
+#: ui/app.slint
+msgid "The email isn't on this device. It may have been deleted."
+msgstr "Письма нет на этом устройстве. Возможно, оно было удалено."
+#: ui/app.slint
+msgid "Could not load the event's reminders: {}"
+msgstr "Не удалось загрузить напоминания события: {}"
+#: ui/app.slint
+msgid "Could not change the event's reminders: {}"
+msgstr "Не удалось изменить напоминания события: {}"
+#: ui/app.slint
+msgid "Add an event title."
+msgstr "Добавьте название события."
+#: ui/app.slint
+msgid "This event changed since you opened it. Open it again to edit it."
+msgstr ""
+"Событие изменилось с момента открытия. Откройте его снова для "
+"редактирования."
+#: ui/app.slint
+msgid "Could not load event details: {}"
+msgstr "Не удалось загрузить сведения о событии: {}"
+#: ui/app.slint
+msgid ""
+"Event saved on this device only. It will not sync to a calendar server."
+msgstr ""
+"Событие сохранено только на этом устройстве. Оно не будет синхронизировано с"
+" сервером календаря."
+#: ui/app.slint
+msgid "Event saved. Changes are queued for its calendar server."
+msgstr ""
+"Событие сохранено. Изменения поставлены в очередь для сервера календаря."
+#: ui/app.slint
+msgid ""
+"A scheduled message stays where it is until it's sent. Cancel send to move "
+"it."
+msgstr ""
+"Запланированное письмо остаётся на месте до отправки. Чтобы переместить его,"
+" отмените отправку."
+#: ui/app.slint
+msgid "A message that is being sent can't be moved."
+msgstr "Отправляемое письмо нельзя переместить."
+#: ui/app.slint
+msgid "A message that is being sent can't be deleted."
+msgstr "Отправляемое письмо нельзя удалить."
+#: ui/app.slint
+msgid ""
+"Flectar Mail can't set a shared mailbox's automatic replies. In Outlook on "
+"the web, open the mailbox with Open another mailbox, then set them in its "
+"settings."
+msgstr ""
+"Flectar Mail не может настроить автоответы общего почтового ящика. В Outlook"
+" в Интернете откройте ящик через «Открыть другой почтовый ящик» и настройте "
+"их в его параметрах."
+#: ui/app.slint
+msgid ""
+"Gmail can’t sign in with Google in this copy of the app. Add it with a "
+"Google app password instead."
+msgstr ""
+"В этой копии приложения Gmail не может войти через Google. Добавьте её с "
+"паролем приложения Google."
+#: ui/app.slint
+msgid "Move to Trash?"
+msgstr "Переместить в корзину?"
+#: ui/app.slint
+msgid ""
+"This message is scheduled to send. Moving it to Trash cancels the send."
+msgstr ""
+"Это письмо запланировано к отправке. Перемещение в корзину отменяет "
+"отправку."
+#: ui/app.slint
+msgid ""
+"This conversation has a scheduled message. Moving it to Trash cancels the "
+"send."
+msgid_plural ""
+"This conversation has {n} scheduled messages. Moving it to Trash cancels "
+"their sends."
+msgstr[0] ""
+"В этой переписке есть одно запланированное письмо. Перемещение в корзину "
+"отменяет отправку."
+msgstr[1] ""
+"В этой переписке {n} запланированных письма. Перемещение в корзину отменяет "
+"их отправку."
+msgstr[2] ""
+"В этой переписке {n} запланированных писем. Перемещение в корзину отменяет "
+"их отправку."
+#: ui/app.slint
+msgid ""
+"The selected mail has a scheduled message. Moving it to Trash cancels the "
+"send."
+msgid_plural ""
+"The selected mail has {n} scheduled messages. Moving it to Trash cancels "
+"their sends."
+msgstr[0] ""
+"В выбранной почте есть одно запланированное письмо. Перемещение в корзину "
+"отменяет отправку."
+msgstr[1] ""
+"В выбранной почте {n} запланированных письма. Перемещение в корзину отменяет"
+" их отправку."
+msgstr[2] ""
+"В выбранной почте {n} запланированных писем. Перемещение в корзину отменяет "
+"их отправку."
+#: ui/app.slint
+msgid "Undo brings the mail back, but the send stays cancelled."
+msgid_plural "Undo brings the mail back, but the sends stay cancelled."
+msgstr[0] "Отмена возвращает письмо, но отправка остаётся отменённой."
+msgstr[1] "Отмена возвращает письмо, но отправки остаются отменёнными."
+msgstr[2] "Отмена возвращает письмо, но отправки остаются отменёнными."
+#: ui/app.slint
+msgid "Move to Trash"
+msgstr "Переместить в корзину"
+#: ui/components/account-mail-preferences.slint
+msgid "Separator line above signature"
+msgstr "Разделительная строка над подписью"
+#. Keep “-- ” as it is. Mail apps look for two hyphens and a space.
+#: ui/components/account-mail-preferences.slint
+msgid ""
+"Adds the standard “-- ” line, which lets mail apps leave your signature out "
+"when they quote your message."
+msgstr ""
+"Добавляет стандартную строку «-- », позволяющую почтовым приложениям не "
+"включать подпись при цитировании письма."
+#: ui/components/calendar-description.slint
+msgid "Add a description"
+msgstr "Добавить описание"
+#: ui/components/calendar-description.slint
+msgid "Event description"
+msgstr "Описание события"
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose a repeat interval from 1 to 10000."
+msgstr "Выберите интервал повтора от 1 до 10000."
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose a number of events from 1 to 10000."
+msgstr "Выберите количество событий от 1 до 10000."
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose a valid last repeat date on or after the start date."
+msgstr "Укажите допустимую дату последнего повтора не ранее даты начала."
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose at least one weekday."
+msgstr "Выберите хотя бы один день недели."
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose a repeating pattern that includes the start date."
+msgstr "Выберите шаблон повтора, включающий дату начала."
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose a day from 1 to 31, or a weekday of the month."
+msgstr "Выберите число от 1 до 31 или день недели месяца."
+#: ui/components/calendar-editor-extras.slint
+msgid "Enter a whole number from zero to four weeks before the event."
+msgstr "Введите целое число от нуля до четырёх недель до события."
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"This calendar supports fewer reminders. Remove the extra reminders before "
+"saving."
+msgstr ""
+"Этот календарь поддерживает меньше напоминаний. Удалите лишние перед "
+"сохранением."
+#: ui/components/calendar-editor-extras.slint
+msgid "The formatted description is too large. Shorten it before saving."
+msgstr ""
+"Описание с форматированием слишком велико. Сократите его перед сохранением."
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"The calendar's rich formatting could not be matched to its description. The "
+"description text is kept."
+msgstr ""
+"Не удалось сопоставить форматирование календаря с описанием. Текст описания "
+"сохранён."
+#: ui/components/calendar-editor-extras.slint
+msgid "Use up to 32 categories, each no longer than 256 bytes."
+msgstr "Используйте до 32 категорий, каждая не длиннее 256 байт."
+#: ui/components/calendar-editor-extras.slint
+msgid "Use a supported DAILY, WEEKLY, MONTHLY or YEARLY recurrence rule."
+msgstr ""
+"Используйте поддерживаемое правило повтора DAILY, WEEKLY, MONTHLY или "
+"YEARLY."
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"Outlook supports up to 999 events, monthly dates up to 28, and first through"
+" fourth or last weekday patterns. Choose a supported pattern."
+msgstr ""
+"Outlook поддерживает до 999 событий, ежемесячные даты до 28 и шаблоны с "
+"первого по четвёртый или последний день недели. Выберите поддерживаемый "
+"шаблон."
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"The local time zone is unavailable. Configure an IANA time zone before "
+"creating a timed repeating event."
+msgstr ""
+"Местный часовой пояс недоступен. Настройте часовой пояс IANA перед созданием"
+" повторяющегося события со временем."
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"This series has events with their own clock times or durations. Keep its "
+"current timed or all-day mode to preserve them."
+msgstr ""
+"В этой серии есть события со своим временем или длительностью. Сохраните "
+"текущий режим (с временем или весь день), чтобы не потерять их."
+#: ui/components/calendar-editor-extras.slint
+msgid "REPEAT"
+msgstr "ПОВТОР"
+#: ui/components/calendar-editor-extras.slint
+msgid "Does not repeat"
+msgstr "Не повторяется"
+#: ui/components/calendar-editor-extras.slint
+msgid "Daily"
+msgstr "Ежедневно"
+#: ui/components/calendar-editor-extras.slint
+msgid "Weekly"
+msgstr "Еженедельно"
+#: ui/components/calendar-editor-extras.slint
+msgid "Every weekday"
+msgstr "По рабочим дням"
+#: ui/components/calendar-editor-extras.slint
+msgid "Every two weeks"
+msgstr "Каждые две недели"
+#: ui/components/calendar-editor-extras.slint
+msgid "Custom recurrence rule"
+msgstr "Своё правило повтора"
+#: ui/components/calendar-editor-extras.slint
+msgid "Repeat"
+msgstr "Повтор"
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"This series has separately changed events. Its existing repeating pattern is"
+" preserved."
+msgstr ""
+"В этой серии есть отдельно изменённые события. Существующий шаблон повтора "
+"сохранён."
+#: ui/components/calendar-editor-extras.slint
+msgid "Repeat every"
+msgstr "Повторять каждые"
+#: ui/components/calendar-editor-extras.slint
+msgid "Repeat interval"
+msgstr "Интервал повтора"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "repeat interval"
+msgid "day"
+msgid_plural "days"
+msgstr[0] "день"
+msgstr[1] "дня"
+msgstr[2] "дней"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "repeat interval"
+msgid "month"
+msgid_plural "months"
+msgstr[0] "месяц"
+msgstr[1] "месяца"
+msgstr[2] "месяцев"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "repeat interval"
+msgid "year"
+msgid_plural "years"
+msgstr[0] "год"
+msgstr[1] "года"
+msgstr[2] "лет"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "repeat interval"
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "неделю"
+msgstr[1] "недели"
+msgstr[2] "недель"
+#: ui/components/calendar-editor-extras.slint
+msgid "Repeats every two weeks on the selected days."
+msgstr "Повторяется каждые две недели в выбранные дни."
+#: ui/components/calendar-editor-extras.slint
+msgid "On weekdays"
+msgstr "По рабочим дням"
+#: ui/components/calendar-editor-extras.slint
+msgid "Day of the month"
+msgstr "День месяца"
+#: ui/components/calendar-editor-extras.slint
+msgid "Weekday of the month"
+msgstr "День недели месяца"
+#: ui/components/calendar-editor-extras.slint
+msgid "Monthly repeat pattern"
+msgstr "Шаблон ежемесячного повтора"
+#: ui/components/calendar-editor-extras.slint
+msgid "Day from 1 to 31"
+msgstr "Число от 1 до 31"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "First"
+msgstr "Первый"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Second"
+msgstr "Второй"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Third"
+msgstr "Третий"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Fourth"
+msgstr "Четвёртый"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Fifth"
+msgstr "Пятый"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Last"
+msgstr "Последний"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Second last"
+msgstr "Предпоследний"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Third last"
+msgstr "Третий с конца"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Fourth last"
+msgstr "Четвёртый с конца"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "monthly weekday ordinal"
+msgid "Fifth last"
+msgstr "Пятый с конца"
+#: ui/components/calendar-editor-extras.slint
+msgid "Week of the month"
+msgstr "Неделя месяца"
+#: ui/components/calendar-editor-extras.slint
+msgid "Monthly weekday"
+msgstr "День недели месяца"
+#: ui/components/calendar-editor-extras.slint
+msgid "Recurrence rule"
+msgstr "Правило повтора"
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"This pattern cannot be shown with the repeat controls. Its original rule is "
+"kept unless you change it."
+msgstr ""
+"Этот шаблон нельзя показать в элементах управления повтором. Исходное "
+"правило сохраняется, если вы его не измените."
+#: ui/components/calendar-editor-extras.slint
+msgid "Never ends"
+msgstr "Никогда не заканчивается"
+#: ui/components/calendar-editor-extras.slint
+msgid "After a number of events"
+msgstr "После заданного числа событий"
+#: ui/components/calendar-editor-extras.slint
+msgid "Until a date"
+msgstr "До даты"
+#: ui/components/calendar-editor-extras.slint
+msgid "Repeat ends"
+msgstr "Окончание повтора"
+#: ui/components/calendar-editor-extras.slint
+msgid "Number of events"
+msgstr "Количество событий"
+#: ui/components/calendar-editor-extras.slint
+msgid "Last repeat date"
+msgstr "Дата последнего повтора"
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose last repeat date"
+msgstr "Выберите дату последнего повтора"
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"New repeating events follow the local clock, including daylight-saving "
+"changes."
+msgstr ""
+"Новые повторяющиеся события следуют местному времени, включая переход на "
+"летнее время."
+#: ui/components/calendar-editor-extras.slint
+msgid "CATEGORIES"
+msgstr "КАТЕГОРИИ"
+#: ui/components/calendar-editor-extras.slint
+msgid "Work; Personal"
+msgstr "Работа; Личное"
+#: ui/components/calendar-editor-extras.slint
+msgid "Add an existing category"
+msgstr "Добавить существующую категорию"
+#: ui/components/calendar-editor-extras.slint
+msgid "Choose an existing category"
+msgstr "Выбрать существующую категорию"
+#: ui/components/calendar-editor-extras.slint
+msgid "Separate categories with semicolons."
+msgstr "Разделяйте категории точкой с запятой."
+#: ui/components/calendar-editor-extras.slint
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "REMINDERS"
+msgstr "НАПОМИНАНИЯ"
+#: ui/components/calendar-editor-extras.slint
+msgid "No reminders"
+msgstr "Без напоминаний"
+#: ui/components/calendar-editor-extras.slint
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "Reminder"
+msgstr "Напоминание"
+#: ui/components/calendar-editor-extras.slint ui/components/reminder-row.slint
+msgid "Remove reminder"
+msgstr "Удалить напоминание"
+#: ui/components/calendar-editor-extras.slint
+msgid "Reminder amount"
+msgstr "Величина напоминания"
+#: ui/components/calendar-editor-extras.slint
+msgid "Custom reminder amount"
+msgstr "Своя величина напоминания"
+#: ui/components/calendar-editor-extras.slint
+msgid "Before the event"
+msgstr "До события"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "reminder amount unit"
+msgid "Minutes"
+msgstr "Минуты"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "reminder amount unit"
+msgid "Hours"
+msgstr "Часы"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "reminder amount unit"
+msgid "Days"
+msgstr "Дни"
+#: ui/components/calendar-editor-extras.slint
+msgctxt "reminder amount unit"
+msgid "Weeks"
+msgstr "Недели"
+#: ui/components/calendar-editor-extras.slint
+msgid "Reminder unit"
+msgstr "Единица напоминания"
+#: ui/components/calendar-editor-extras.slint
+#: ui/components/event-reminder-settings.slint
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "Add reminder"
+msgstr "Добавить напоминание"
+#: ui/components/calendar-editor-extras.slint
+msgid ""
+"Other alarms from the calendar are kept unless you change the reminders."
+msgstr ""
+"Остальные сигналы календаря сохраняются, если вы не измените напоминания."
+#: ui/components/calendar-editor-extras.slint
+msgid "For a repeating event, reminder choices apply to the series."
+msgstr ""
+"Для повторяющегося события настройки напоминаний применяются ко всей серии."
+#. One event of a repeating series goes alone, or with all the others.
+#: ui/components/calendar.slint
+msgid "Delete a repeating event?"
+msgstr "Удалить повторяющееся событие?"
+#: ui/components/calendar.slint
+msgid "Delete only this event, or every event in the series?"
+msgstr "Удалить только это событие или все события серии?"
+#: ui/components/calendar.slint
+msgid "Delete this event"
+msgstr "Удалить это событие"
+#: ui/components/calendar.slint
+msgid "Delete all events"
+msgstr "Удалить все события"
+#: ui/components/composer-actions.slint
+msgid "Link address"
+msgstr "Адрес ссылки"
+#: ui/components/composer-fields.slint
+msgid "Restore size"
+msgstr "Вернуть размер"
+#. The clear button's tooltip, also what screen readers announce.
+#: ui/components/controls.slint
+msgid "Clear search"
+msgstr "Очистить поиск"
+#: ui/components/date-field.slint
+msgid "Show the days"
+msgstr "Показать дни"
+#: ui/components/date-field.slint
+msgid "Choose a month"
+msgstr "Выберите месяц"
+#: ui/components/date-field.slint
+msgid "Previous year"
+msgstr "Предыдущий год"
+#: ui/components/date-field.slint
+msgid "Next year"
+msgstr "Следующий год"
+#: ui/components/date-field.slint ui/dialogs/when-dialog.slint
+msgid "Enter a date such as {}"
+msgstr "Введите дату, например {}"
+#: ui/components/date-field.slint
+msgid "Choose a date from {} to {}"
+msgstr "Выберите дату с {} по {}"
+#: ui/components/date-field.slint
+msgid "Choose a date on or after {}"
+msgstr "Выберите дату не ранее {}"
+#: ui/components/date-field.slint
+msgid "Choose a date on or before {}"
+msgstr "Выберите дату не позднее {}"
+#: ui/components/event-reminder-settings.slint
+msgid "Default reminder"
+msgstr "Напоминание по умолчанию"
+#: ui/components/event-reminder-settings.slint
+msgid "Remind me before events start."
+msgstr "Напоминать перед началом событий."
+#: ui/components/event-reminder-settings.slint
+msgid "Remind me before events start, while Flectar Mail is running."
+msgstr "Напоминать перед началом событий, пока запущен Flectar Mail."
+#: ui/components/event-reminder-settings.slint
+msgid "Default reminders"
+msgstr "Напоминания по умолчанию"
+#: ui/components/event-reminder-settings.slint
+msgid ""
+"For events you make here and invitations you answer from mail. Events from a"
+" calendar server keep the reminders set there."
+msgstr ""
+"Для событий, созданных здесь, и приглашений, на которые вы ответили из "
+"почты. Для событий с сервера календаря сохраняются установленные там "
+"напоминания."
+#: ui/components/event-reminder-settings.slint
+msgid "Snooze for"
+msgstr "Отложить на"
+#: ui/components/event-reminder-settings.slint
+msgid "How long a snoozed reminder waits before it shows again."
+msgstr "Сколько отложенное напоминание ждёт перед повторным показом."
+#: ui/components/event-reminder-settings.slint
+msgid "Reminder sound"
+msgstr "Звук напоминания"
+#: ui/components/event-reminder-settings.slint
+msgid "Play a sound with reminders."
+msgstr "Воспроизводить звук при напоминаниях."
+#: ui/components/invitation-card.slint
+msgid ""
+"Flectar Mail couldn't confirm that {} sent this cancellation, so the event "
+"stays in your calendar."
+msgstr ""
+"Flectar Mail не смог подтвердить, что {} отправил эту отмену, поэтому "
+"событие остаётся в календаре."
+#: ui/components/invitation-card.slint
+msgid ""
+"Flectar Mail couldn't confirm that {} sent this update, so your calendar "
+"keeps its version."
+msgstr ""
+"Flectar Mail не смог подтвердить, что {} отправил это обновление, поэтому "
+"календарь сохраняет свою версию."
+#: ui/components/invitation-card.slint
+msgid "This message has one more event."
+msgid_plural "This message has {n} more events."
+msgstr[0] "В этом письме есть ещё одно событие."
+msgstr[1] "В этом письме есть ещё {n} события."
+msgstr[2] "В этом письме есть ещё {n} событий."
+#. {n} is the number of events the button adds, two or more.
+#: ui/components/invitation-card.slint
+msgid "Add {n} event to calendar"
+msgid_plural "Add {n} events to calendar"
+msgstr[0] "Добавить {n} событие в календарь"
+msgstr[1] "Добавить {n} события в календарь"
+msgstr[2] "Добавить {n} событий в календарь"
+#: ui/components/invitation-card.slint
+msgid "Cancel in calendar"
+msgstr "Отменить в календаре"
+#: ui/components/invitation-card.slint
+msgid "Update calendar"
+msgstr "Обновить календарь"
+#: ui/components/kbd.slint
+msgctxt "Keyboard key"
+msgid "Insert"
+msgstr "Insert"
+#: ui/components/settings-components.slint
+#: ui/components/sidebar-controls.slint
+msgid "If not empty"
+msgstr "Если не пусто"
+#: ui/components/settings-components.slint
+#: ui/components/sidebar-controls.slint
+msgid "Under More"
+msgstr "В разделе «Ещё»"
+#. When the sidebar shows the mailbox, in every account (#665).
+#: ui/components/sidebar-controls.slint
+msgid "Show in sidebar"
+msgstr "Показывать на боковой панели"
+#: ui/components/sidebar-controls.slint
+msgid "Add shared mailbox…"
+msgstr "Добавить общий почтовый ящик…"
+#: ui/components/sidebar.slint
+msgid "Labels Gmail's label list doesn't show"
+msgstr "Ярлыки, которые не показывает список ярлыков Gmail"
+#: ui/components/sidebar.slint
+msgid "Mailboxes kept under More"
+msgstr "Ящики в разделе «Ещё»"
+#: ui/components/time-field.slint
+msgid "Enter a time such as {}"
+msgstr "Введите время, например {}"
+#: ui/components/zoom-controls.slint
+msgid "Zoom to fit"
+msgstr "Вписать в окно"
+#: ui/device-sync.slint
+msgid ""
+"You get a recovery code to keep somewhere safe. Passwords sync too, and "
+"Google and Microsoft sign-ins and your own app keys go to your devices of "
+"the same kind."
+msgstr ""
+"Вы получите код восстановления, который нужно сохранить в надёжном месте. "
+"Пароли тоже синхронизируются, а входы через Google и Microsoft и ваши "
+"собственные ключи приложений передаются на устройства того же типа."
+#: ui/device-sync.slint
+msgid ""
+"Passwords go to all your devices. Google and Microsoft sign-ins and your own"
+" app keys go to your devices of the same kind. Anyone with your recovery "
+"code can sign in to your accounts."
+msgstr ""
+"Пароли передаются на все ваши устройства. Входы через Google и Microsoft и "
+"ваши собственные ключи приложений — на устройства того же типа. Любой, у "
+"кого есть ваш код восстановления, сможет войти в ваши учётные записи."
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "Join meeting"
+msgstr "Присоединиться к встрече"
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "Open email"
+msgstr "Открыть письмо"
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "Your default reminders, from Settings."
+msgstr "Ваши напоминания по умолчанию из настроек."
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "It also has reminders set in another app, which stay as they are."
+msgstr ""
+"Также есть напоминания, заданные в другом приложении; они остаются без "
+"изменений."
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "Reminders are for every event in the series."
+msgstr "Напоминания относятся ко всем событиям серии."
+#: ui/dialogs/calendar-details-dialog.slint
+msgid "LINK"
+msgstr "ССЫЛКА"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Add people by email address"
+msgstr "Добавить людей по адресу электронной почты"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Attendees"
+msgstr "Участники"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid ""
+"Separate addresses with commas. Each attendee gets an invitation by email."
+msgstr ""
+"Разделяйте адреса запятыми. Каждый участник получит приглашение по "
+"электронной почте."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Add a location"
+msgstr "Добавить место"
+#: ui/dialogs/calendar-event-dialog.slint ui/dialogs/folder-dialog.slint
+msgid "Location"
+msgstr "Место"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Saved only on this device. Not synced to a calendar server."
+msgstr ""
+"Сохранено только на этом устройстве. Не синхронизируется с сервером "
+"календаря."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid ""
+"Sync is paused for this calendar. Changes wait until you turn it back on in "
+"Settings."
+msgstr ""
+"Синхронизация этого календаря приостановлена. Изменения будут ждать, пока вы"
+" не включите её снова в настройках."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "FROM"
+msgstr "С"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Start date"
+msgstr "Дата начала"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Start time"
+msgstr "Время начала"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Choose start date"
+msgstr "Выберите дату начала"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Choose start time"
+msgstr "Выберите время начала"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "TO"
+msgstr "ДО"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "End date"
+msgstr "Дата окончания"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "End time"
+msgstr "Время окончания"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Choose end date"
+msgstr "Выберите дату окончания"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Choose end time"
+msgstr "Выберите время окончания"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Choose an end date on or after the start date."
+msgstr "Выберите дату окончания не ранее даты начала."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Choose an end date and time after the start."
+msgstr "Выберите дату и время окончания после начала."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Save a repeating event?"
+msgstr "Сохранить повторяющееся событие?"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "The repeating pattern changes every event in the series."
+msgstr "Шаблон повтора изменяет все события серии."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Change only this event, or every event in the series?"
+msgstr "Изменить только это событие или все события серии?"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Events changed on their own keep those changes."
+msgstr "Отдельно изменённые события сохраняют эти изменения."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Discard event changes?"
+msgstr "Отменить изменения события?"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "The event has not been saved."
+msgstr "Событие не сохранено."
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Discard changes"
+msgstr "Отменить изменения"
+#: ui/dialogs/calendar-event-dialog.slint
+msgid "Keep editing"
+msgstr "Продолжить редактирование"
+#: ui/dialogs/compose-dialog.slint
+msgid "Show the message"
+msgstr "Показать письмо"
+#: ui/dialogs/folder-dialog.slint
+msgid "Delete “{}” and its contents from this device? This can't be undone."
+msgstr ""
+"Удалить «{}» и его содержимое с этого устройства? Это действие нельзя "
+"отменить."
+#: ui/dialogs/folder-dialog.slint
+msgid "Mail in this folder is kept only on this device."
+msgstr "Письма в этой папке хранятся только на этом устройстве."
+#: ui/dialogs/link-warning-dialog.slint
+msgid "This site may imitate another"
+msgstr "Этот сайт может подражать другому"
+#: ui/dialogs/link-warning-dialog.slint
+msgid "This link may be a scam"
+msgstr "Эта ссылка может быть мошеннической"
+#: ui/dialogs/link-warning-dialog.slint
+msgid "This link goes to another site"
+msgstr "Эта ссылка ведёт на другой сайт"
+#. {} is a site's name in plain letters, such as xn--80ak6aa92e.com.
+#: ui/dialogs/link-warning-dialog.slint
+msgid "The link opens {}."
+msgstr "Ссылка открывает {}."
+#. {0} is the site a link's text names, {1} a number like 203.0.113.7.
+#: ui/dialogs/link-warning-dialog.slint
+msgid "The link shows {0} but opens {1}, a numeric address."
+msgstr "В ссылке указано {0}, но открывается {1} — числовой адрес."
+#. {0} is the site a link's text names, {1} the one it opens.
+#: ui/dialogs/link-warning-dialog.slint
+msgid "The link shows {0} but opens {1}."
+msgstr "В ссылке указано {0}, но открывается {1}."
+#: ui/dialogs/link-warning-dialog.slint
+msgid ""
+"Its name has letters from other alphabets that look like familiar ones, "
+"which scams use to pass for sites people trust."
+msgstr ""
+"В его названии есть буквы других алфавитов, похожие на привычные: мошенники "
+"используют это, чтобы выдать сайт за надёжный."
+#: ui/dialogs/link-warning-dialog.slint
+msgid "Sites rarely use numeric addresses, and scams often do."
+msgstr "Сайты редко используют числовые адреса, а мошеннические — часто."
+#: ui/dialogs/link-warning-dialog.slint
+msgid ""
+"Some senders do this to see who clicks, and scams do it to pass for a site "
+"you trust."
+msgstr ""
+"Некоторые отправители делают это, чтобы отслеживать переходы, а мошенники — "
+"чтобы выдать ссылку за надёжный сайт."
+#. {} is the site a link's text names.
+#: ui/dialogs/link-warning-dialog.slint
+msgid "Go to {}"
+msgstr "Перейти на {}"
+#. {} is the site a link opens.
+#: ui/dialogs/link-warning-dialog.slint
+msgid "Go to {} anyway"
+msgstr "Всё равно перейти на {}"
+#: ui/dialogs/move-dialog.slint
+msgid "New folder…"
+msgstr "Новая папка…"
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid "Use your own OAuth app registration for Outlook."
+msgstr "Используйте собственную регистрацию приложения OAuth для Outlook."
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid "This copy is signed with your own key"
+msgstr "Эта копия подписана вашим собственным ключом"
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid "Your own Google keys can’t be used here"
+msgstr "Свои ключи Google здесь использовать нельзя"
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid ""
+"On Android, Google picks the Cloud project from the key that signed the app,"
+" and only one project can register each key. This copy is signed by Flectar,"
+" so it can’t use another project."
+msgstr ""
+"На Android Google выбирает облачный проект по ключу, которым подписано "
+"приложение, и для каждого ключа можно зарегистрировать только один проект. "
+"Эта копия подписана Flectar, поэтому не может использовать другой проект."
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid ""
+"Google sign-in goes through the Google Cloud project where this key is "
+"registered. Create an Android client there with the package and SHA-1 below,"
+" and enable the Gmail API."
+msgstr ""
+"Вход через Google выполняется через проект Google Cloud, в котором "
+"зарегистрирован этот ключ. Создайте там клиент Android с указанными ниже "
+"именем пакета и SHA-1 и включите Gmail API."
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid "Package name"
+msgstr "Имя пакета"
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid "SHA-1 certificate fingerprint"
+msgstr "Отпечаток сертификата SHA-1"
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid "Signature hash"
+msgstr "Хэш подписи"
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid "To use your own Google Cloud project, sign the app with your own key."
+msgstr ""
+"Чтобы использовать собственный проект Google Cloud, подпишите приложение "
+"своим ключом."
+#: ui/dialogs/oauth-setup-dialog.slint
+msgid ""
+"With Flectar Mail Sync, the keys you save here go to your other devices of "
+"this kind too."
+msgstr ""
+"С Flectar Mail Sync сохранённые здесь ключи также передаются на другие ваши "
+"устройства того же типа."
+#: ui/dialogs/settings-dialog.slint
+msgid "Status"
+msgstr "Состояние"
+#: ui/dialogs/settings-dialog.slint
+msgid "{n} device"
+msgid_plural "{n} devices"
+msgstr[0] "{n} устройство"
+msgstr[1] "{n} устройства"
+msgstr[2] "{n} устройств"
+#: ui/dialogs/settings-dialog.slint
+msgid "Appearance"
+msgstr "Оформление"
+#. The tab of General settings for language, startup and notifications.
+#: ui/dialogs/settings-dialog.slint
+msgctxt "settings tab"
+msgid "System"
+msgstr "Система"
+#: ui/dialogs/settings-dialog.slint
+msgid "Sidebar"
+msgstr "Боковая панель"
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"sidebar mailboxes show hide more if not empty starred snoozed sent scheduled"
+" archive spam junk trash drafts"
+msgstr ""
+"боковая панель ящики показывать скрыть ещё если не пусто избранное "
+"отложенные отправленные запланированные архив спам корзина черновики"
+#: ui/dialogs/settings-dialog.slint
+msgid "Links"
+msgstr "Ссылки"
+#: ui/dialogs/settings-dialog.slint
+msgid "Remove tracking from links"
+msgstr "Удалять отслеживание из ссылок"
+#: ui/dialogs/settings-dialog.slint
+msgid "links tracking utm clicks"
+msgstr "ссылки отслеживание utm переходы"
+#: ui/dialogs/settings-dialog.slint
+msgid "First day of week"
+msgstr "Первый день недели"
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"first day of week start calendar date pickers message list sunday monday "
+"saturday"
+msgstr ""
+"первый день недели начало календарь выбор даты список писем воскресенье "
+"понедельник суббота"
+#: ui/dialogs/settings-dialog.slint
+msgid "System integration"
+msgstr "Интеграция с системой"
+#: ui/dialogs/settings-dialog.slint
+msgid "Show tray icon"
+msgstr "Показывать значок в области уведомлений"
+#: ui/dialogs/settings-dialog.slint
+msgid "Minimize to tray on close"
+msgstr "Сворачивать в область уведомлений при закрытии"
+#: ui/dialogs/settings-dialog.slint
+msgid "Start minimized to tray"
+msgstr "Запускать свёрнутым в области уведомлений"
+#: ui/dialogs/settings-dialog.slint
+msgid "Start in the background"
+msgstr "Запускать в фоновом режиме"
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"system integration tray icon notification area close window minimized start "
+"automatically default email app mailto links"
+msgstr ""
+"интеграция с системой значок область уведомлений закрыть окно свёрнуто "
+"автозапуск почтовое приложение по умолчанию ссылки mailto"
+#: ui/dialogs/settings-dialog.slint
+msgid "signature separator line dashes --"
+msgstr "подпись разделительная строка дефисы --"
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Choose when the sidebar shows each mailbox, in every account. The Inbox "
+"always shows, and so does the mailbox you have open."
+msgstr ""
+"Выберите, когда боковая панель показывает каждый ящик во всех учётных "
+"записях. «Входящие» и открытый ящик отображаются всегда."
+#. "utm_source" is part of web addresses; it stays as it is.
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Links in mail open and copy without the codes senders add to track clicks, "
+"such as utm_source."
+msgstr ""
+"Ссылки в письмах открываются и копируются без кодов отслеживания переходов, "
+"которые добавляют отправители, например utm_source."
+#: ui/dialogs/settings-dialog.slint
+msgid "Follow your region, which starts weeks on {}."
+msgstr "Следовать региону, где недели начинаются с {}."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Weeks start on this day in the calendar, date pickers and message list."
+msgstr ""
+"Недели начинаются с этого дня в календаре, при выборе даты и в списке писем."
+#: ui/dialogs/settings-dialog.slint
+msgid "Keeps a Flectar Mail icon in the system tray with the unread count."
+msgstr ""
+"Держит значок Flectar Mail в области уведомлений со счётчиком непрочитанных."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Closing the window hides Flectar Mail while mail continues syncing. Quit "
+"from the tray menu stops the app."
+msgstr ""
+"При закрытии окна Flectar Mail скрывается, а почта продолжает "
+"синхронизироваться. Выход из меню значка завершает работу приложения."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Closing the window hides Flectar Mail while mail continues syncing. Open "
+"Flectar Mail again to bring its window back."
+msgstr ""
+"При закрытии окна Flectar Mail скрывается, а почта продолжает "
+"синхронизироваться. Откройте Flectar Mail снова, чтобы вернуть окно."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Opens Flectar Mail when you sign in. It's also listed in your system's "
+"startup apps."
+msgstr ""
+"Открывает Flectar Mail при входе в систему. Также указано в списке "
+"приложений автозапуска."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"When Flectar Mail starts automatically, its window stays closed while mail "
+"syncs. Opening it yourself always shows the window."
+msgstr ""
+"При автоматическом запуске Flectar Mail окно остаётся закрытым, пока "
+"синхронизируется почта. При ручном открытии окно всегда показывается."
+#: ui/dialogs/settings-dialog.slint
+msgid "For Gmail with an app password, use Add mail account."
+msgstr ""
+"Для Gmail с паролем приложения используйте «Добавить почтовую учётную "
+"запись»."
+#: ui/dialogs/settings-dialog.slint
+msgid "Connected · Shared mailbox"
+msgstr "Подключено · Общий почтовый ящик"
+#. A shared mailbox names the account whose sign-in opens it.
+#: ui/dialogs/settings-dialog.slint
+msgid "Opened with {}"
+msgstr "Открыто с помощью {}"
+#: ui/dialogs/settings-dialog.slint
+msgid "Shared mailboxes"
+msgstr "Общие почтовые ящики"
+#: ui/dialogs/settings-dialog.slint
+msgid "Mailboxes your organization shares with you, such as a team's"
+msgstr "Ящики, которыми с вами делится организация, например ящик команды"
+#: ui/dialogs/settings-dialog.slint
+msgid "Add…"
+msgstr "Добавить…"
+#: ui/dialogs/settings-dialog.slint ui/shared-mailboxes.slint
+msgid "Add a shared mailbox"
+msgstr "Добавить общий почтовый ящик"
+#: ui/dialogs/settings-dialog.slint
+msgid "Advanced: use your own Microsoft app registration."
+msgstr ""
+"Дополнительно: используйте собственную регистрацию приложения Microsoft."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Mail you imported or moved to this device. It is kept only here, so export "
+"it to keep a copy elsewhere."
+msgstr ""
+"Письма, импортированные или перемещённые на это устройство. Они хранятся "
+"только здесь, поэтому экспортируйте их, чтобы сохранить копию в другом "
+"месте."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Mail on this device and the mail of any POP3 account are stored only here. "
+"Nothing is deleted from Gmail, Outlook, or IMAP servers."
+msgstr ""
+"Письма на этом устройстве и почта учётных записей POP3 хранятся только "
+"здесь. Ничего не удаляется с серверов Gmail, Outlook или IMAP."
+#: ui/dialogs/settings-dialog.slint
+msgid "Single-key shortcuts"
+msgstr "Одноклавишные сочетания"
+#. The keys are A and S in every language.
+#: ui/dialogs/settings-dialog.slint
+msgid "Act on mail with one key, such as A to archive or S to star."
+msgstr ""
+"Действуйте с почтой одной клавишей, например A — архивировать, S — пометить "
+"избранным."
+#: ui/dialogs/settings-dialog.slint
+msgid "Mark as read or unread"
+msgstr "Отметить прочитанным или непрочитанным"
+#: ui/dialogs/settings-dialog.slint
+msgid "Star or remove star"
+msgstr "Добавить или убрать избранное"
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Mail on this device and the mail of any POP3 account are stored only here "
+"and will be deleted. Mail and events on Gmail, Outlook, and IMAP servers "
+"will not be deleted."
+msgstr ""
+"Письма на этом устройстве и почта учётных записей POP3 хранятся только здесь"
+" и будут удалены. Письма и события на серверах Gmail, Outlook и IMAP удалены"
+" не будут."
+#: ui/dialogs/settings-dialog.slint
+msgid "Delete this mail and its folders from this device."
+msgstr "Удалить эту почту и её папки с этого устройства."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Remove this account and its downloaded mail from this device, with the "
+"shared mailbox it opens."
+msgid_plural ""
+"Remove this account and its downloaded mail from this device, with the {n} "
+"shared mailboxes it opens."
+msgstr[0] ""
+"Удалить эту учётную запись и загруженную почту с этого устройства вместе с "
+"общим ящиком, который она открывает."
+msgstr[1] ""
+"Удалить эту учётную запись и загруженную почту с этого устройства вместе с "
+"{n} общими ящиками, которые она открывает."
+msgstr[2] ""
+"Удалить эту учётную запись и загруженную почту с этого устройства вместе с "
+"{n} общими ящиками, которые она открывает."
+#: ui/dialogs/settings-dialog.slint
+msgid ""
+"Gmail can’t sign in with Google in this copy of the app. To use this account"
+" here, remove it and add it again with a Google app password."
+msgstr ""
+"В этой копии приложения Gmail не может войти через Google. Чтобы "
+"использовать здесь эту учётную запись, удалите её и добавьте снова с паролем"
+" приложения Google."
+#: ui/dialogs/when-dialog.slint
+msgid "Choose date"
+msgstr "Выбрать дату"
+#: ui/dialogs/when-dialog.slint
+msgid "Choose time"
+msgstr "Выбрать время"
+#: ui/event-reminders.slint
+msgid "At the time of the event"
+msgstr "В момент события"
+#: ui/event-reminders.slint
+msgid "{n} minute before"
+msgid_plural "{n} minutes before"
+msgstr[0] "{n} минуту до"
+msgstr[1] "{n} минуты до"
+msgstr[2] "{n} минут до"
+#: ui/event-reminders.slint
+msgid "{n} hour before"
+msgid_plural "{n} hours before"
+msgstr[0] "{n} час до"
+msgstr[1] "{n} часа до"
+msgstr[2] "{n} часов до"
+#: ui/event-reminders.slint
+msgid "{n} day before"
+msgid_plural "{n} days before"
+msgstr[0] "{n} день до"
+msgstr[1] "{n} дня до"
+msgstr[2] "{n} дней до"
+#: ui/event-reminders.slint
+msgid "{n} week before"
+msgid_plural "{n} weeks before"
+msgstr[0] "{n} неделю до"
+msgstr[1] "{n} недели до"
+msgstr[2] "{n} недель до"
+#: ui/event-reminders.slint
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} минута"
+msgstr[1] "{n} минуты"
+msgstr[2] "{n} минут"
+#: ui/event-reminders.slint
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} час"
+msgstr[1] "{n} часа"
+msgstr[2] "{n} часов"
+#: ui/shared-mailboxes.slint
+msgid ""
+"Open a mailbox your organization shares with you, such as a team's address. "
+"It signs in with this account."
+msgstr ""
+"Откройте ящик, которым с вами делится организация, например адрес команды. "
+"Вход выполняется с этой учётной записью."
+#: ui/shared-mailboxes.slint
+msgid ""
+"This account needs Full Access to the mailbox, and Send As to send from it. "
+"New permissions can take up to an hour to apply."
+msgstr ""
+"Этой учётной записи нужен полный доступ к ящику и право «Отправлять как» для"
+" отправки от его имени. Новые разрешения могут применяться до часа."
+#: ui/shared-mailboxes.slint
+msgid "Adding…"
+msgstr "Добавление…"
+#: ui/shared-mailboxes.slint
+msgid "Add"
+msgstr "Добавить"
+#. Read out first for an unread message, as its dot comes first in the row.
+#: ui/views/mail-list-pane.slint
+msgctxt "state of one message"
+msgid "Unread"
+msgstr "Непрочитанное"
+#. The send is tried again later. {} says why it hasn't gone out yet.
+#: ui/views/mail-reading-pane.slint
+msgid "Not sent yet: {}"
+msgstr "Ещё не отправлено: {}"
+#: ui/views/mail-reading-pane.slint
+msgid "Create event…"
+msgstr "Создать событие…"
+#. A picture in the message, opened or saved like an attachment.
+#: ui/views/mail-reading-pane.slint
+msgid "Open image"
+msgstr "Открыть изображение"
+#: ui/views/mail-reading-pane.slint
+msgid "Save image"
+msgstr "Сохранить изображение"
