@@ -1868,7 +1868,7 @@ version = "0.1.0"
 
 [[package]]
 name = "flectar-mail"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyrender",
  "anyrender_vello_cpu",

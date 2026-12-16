@@ -902,15 +902,7 @@ msgctxt "a button that opens an online meeting"
 msgid "Join"
 msgstr "Unirse"
 
-#: ui/app.slint
-msgctxt "a reminder's button that shows it again a few minutes later"
-msgid "Snooze"
-msgstr "Posponer"
 
-#: ui/app.slint
-msgctxt "a reminder's button that takes it away"
-msgid "Dismiss"
-msgstr "Descartar"
 
 #: ui/app.slint ui/components/calendar-agenda.slint
 #: ui/components/calendar.slint ui/components/date-field.slint
@@ -922,14 +914,7 @@ msgstr "Hoy"
 msgid "Tomorrow"
 msgstr "Mañana"
 
-#. Android's notification channels for reminders, with and without sound.
-#: ui/app.slint ui/components/event-reminder-settings.slint
-msgid "Event reminders"
-msgstr "Recordatorios de eventos"
 
-#: ui/app.slint
-msgid "Event reminders without sound"
-msgstr "Recordatorios de eventos sin sonido"
 
 #: ui/app.slint
 msgid "Checking for new mail"
@@ -1065,17 +1050,7 @@ msgstr "Preferencias de notificaciones guardadas."
 msgid "Update preference saved."
 msgstr "Preferencia de actualizaciones guardada."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Language preference saved."
-msgid "Link preference saved."
-msgstr "Preferencia de idioma guardada."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Theme preference saved."
-msgid "Shortcut preference saved."
-msgstr "Preferencia de tema guardada."
 
 #: ui/app.slint
 msgid "AI agents can be set up once an account is added."
@@ -1315,17 +1290,7 @@ msgstr "No se pudieron guardar las notificaciones: {}"
 msgid "Could not save the update preference: {}"
 msgstr "No se pudo guardar la preferencia de actualizaciones: {}"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Could not save the cleanup preference: {}"
-msgid "Could not save the link preference: {}"
-msgstr "No se pudo guardar la preferencia de limpieza: {}"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Could not save the update preference: {}"
-msgid "Could not save the shortcut preference: {}"
-msgstr "No se pudo guardar la preferencia de actualizaciones: {}"
 
 #: ui/app.slint
 msgid "Could not save the undo send preference: {}"
@@ -1457,11 +1422,6 @@ msgstr "Esquinas actualizadas para esta sesión."
 msgid "Could not save the corners: {}"
 msgstr "No se pudieron guardar las esquinas: {}"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Could not save the file: {}"
-msgid "Could not save the sidebar: {}"
-msgstr "No se pudo guardar el archivo: {}"
 
 #: ui/app.slint
 msgid "Could not save theme: {}"
@@ -1531,23 +1491,8 @@ msgstr "Preferencia de formato de hora guardada."
 msgid "Could not save time format: {}"
 msgstr "No se pudo guardar el formato de hora: {}"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "App icon updated for this session."
-msgid "First day of week updated for this session."
-msgstr "El icono de la aplicación se actualizó durante esta sesión."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Custom theme saved."
-msgid "First day of week saved."
-msgstr "Tema personalizado guardado."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Could not save custom theme: {}"
-msgid "Could not save first day of week: {}"
-msgstr "No se pudo guardar el tema personalizado: {}"
 
 #: ui/app.slint
 msgid "Sidebar icon style updated for this session."
@@ -1816,53 +1761,13 @@ msgstr "Cerrar a la bandeja está activo durante esta sesión."
 msgid "Saving close behavior…"
 msgstr "Guardando el comportamiento de cierre…"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "App icon updated for this session."
-msgid "Tray icon updated for this session."
-msgstr "El icono de la aplicación se actualizó durante esta sesión."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Profile changes require local mail data."
-msgid "Startup changes require local mail data."
-msgstr "Los cambios de perfil requieren los datos de correo locales."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Flectar Mail will start when you sign in."
-msgid "Flectar Mail will show its icon in the system tray."
-msgstr "Flectar Mail se iniciará al iniciar sesión."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Flectar Mail will no longer start when you sign in."
-msgid "Flectar Mail will no longer show its icon in the system tray."
-msgstr "Flectar Mail ya no se iniciará al iniciar sesión."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Could not save sidebar icon preference: {}"
-msgid "Could not save tray icon preference: {}"
-msgstr "No se pudo guardar la preferencia de iconos de la barra lateral: {}"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Starts Flectar Mail in the system tray when you sign in."
-msgid "Flectar Mail will start in the system tray when you sign in."
-msgstr "Inicia Flectar Mail en la bandeja del sistema al iniciar sesión."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Starts Flectar Mail in the background when you sign in."
-msgid "Flectar Mail will start in the background when you sign in."
-msgstr "Inicia Flectar Mail en segundo plano al iniciar sesión."
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Flectar Mail will start when you sign in."
-msgid "Flectar Mail will open its window when you sign in."
-msgstr "Flectar Mail se iniciará al iniciar sesión."
 
 #: ui/app.slint
 msgid "Closing the window will now keep Flectar Mail in the tray."
@@ -2171,51 +2076,14 @@ msgstr "No se pudieron leer las carpetas: {}"
 msgid "Could not choose the folder: {}"
 msgstr "No se pudo elegir la carpeta: {}"
 
-#: ui/app.slint
-msgid "Enter the shared mailbox's email address."
-msgstr ""
 
-#: ui/app.slint
-msgid "Only work or school Outlook accounts open shared mailboxes."
-msgstr ""
 
-#: ui/app.slint
-msgid "That's this account's own address. Enter the shared mailbox's."
-msgstr ""
 
-#: ui/app.slint
-msgid "{} is added already."
-msgstr ""
 
-#: ui/app.slint
-msgid ""
-"{} is already an account on this device. Remove it first to add it as a "
-"shared mailbox."
-msgstr ""
 
-#: ui/app.slint
-msgid ""
-"{} needs to sign in again first. Choose Reconnect on its card, then add the "
-"mailbox."
-msgstr ""
 
-#: ui/app.slint
-msgid ""
-"Microsoft signed in {} but didn't open {}. Check that it's the mailbox's "
-"main address, not an alias, and that this account has Full Access to it."
-msgstr ""
 
-#: ui/app.slint
-msgid ""
-"Microsoft refused to open {}. Check the address, and that this account has "
-"Full Access to it."
-msgstr ""
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Could not add the event: {}"
-msgid "Could not add the shared mailbox: {}"
-msgstr "No se pudo añadir el evento: {}"
 
 #: ui/app.slint
 msgid "Connect an account before creating a backup."
@@ -2368,27 +2236,9 @@ msgstr "Calendario local"
 msgid "Calendar"
 msgstr "Calendario"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Close calendar details"
-msgid "Choose a calendar before saving."
-msgstr "Cerrar detalles del calendario"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Copy name and email address"
-msgid "“{}” is not an email address."
-msgstr "Copiar nombre y dirección de correo"
 
-#: ui/app.slint
-msgid "Save or close the event you're editing first."
-msgstr ""
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Mail on this device deleted."
-msgid "The email isn't on this device. It may have been deleted."
-msgstr "Se eliminó el correo de este dispositivo."
 
 #: ui/app.slint
 msgid "Could not load calendar: {}"
@@ -2434,13 +2284,7 @@ msgstr "Se quitó de tu calendario."
 msgid "Could not answer: {}"
 msgstr "No se pudo responder: {}"
 
-#: ui/app.slint
-msgid "Could not load the event's reminders: {}"
-msgstr "No se pudieron cargar los recordatorios del evento: {}"
 
-#: ui/app.slint
-msgid "Could not change the event's reminders: {}"
-msgstr "No se pudieron cambiar los recordatorios del evento: {}"
 
 #: ui/app.slint
 msgid "Could not remove the event: {}"
@@ -2550,38 +2394,18 @@ msgstr "Automático ({})"
 msgid "Could not mark all as read: {}"
 msgstr "No se pudo marcar todo como leído: {}"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Event title"
-msgid "Add an event title."
-msgstr "Título del evento"
 
-#: ui/app.slint
-msgid "This event changed since you opened it. Open it again to edit it."
-msgstr ""
-"Este evento cambió desde que lo abriste. Vuelve a abrirlo para editarlo."
 
 #: ui/app.slint
 msgid "Could not save event: {}"
 msgstr "No se pudo guardar el evento: {}"
 
-#: ui/app.slint
-#, fuzzy
-#| msgid "Could not load contacts: {}"
-msgid "Could not load event details: {}"
-msgstr "No se pudieron cargar los contactos: {}"
 
 #: ui/app.slint
 msgid "Event saved, but refresh failed: {}"
 msgstr "El evento se guardó, pero falló la actualización: {}"
 
-#: ui/app.slint
-msgid "Event saved on this device only. It will not sync to a calendar server."
-msgstr ""
 
-#: ui/app.slint
-msgid "Event saved. Changes are queued for its calendar server."
-msgstr ""
 
 #: ui/app.slint
 msgid "Email resource render failed: {}"
@@ -2922,21 +2746,8 @@ msgstr ""
 msgid "This message is no longer scheduled."
 msgstr "Este mensaje ya no está programado."
 
-#: ui/app.slint
-msgid ""
-"A scheduled message stays where it is until it's sent. Cancel send to move "
-"it."
-msgstr ""
-"Un mensaje programado se queda donde está hasta que se envía. Cancela el "
-"envío para moverlo."
 
-#: ui/app.slint
-msgid "A message that is being sent can't be moved."
-msgstr "Un mensaje que se está enviando no se puede mover."
 
-#: ui/app.slint
-msgid "A message that is being sent can't be deleted."
-msgstr "Un mensaje que se está enviando no se puede eliminar."
 
 #: ui/app.slint
 msgid "Choose a reminder after the time the message goes out."
@@ -3642,30 +3453,26 @@ msgid "Discovering JMAP and checking capabilities…"
 msgstr "Detectando JMAP y comprobando sus capacidades…"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Looking up the calendar server for {}…"
 msgid "Looking for the Exchange server of {}…"
-msgstr "Buscando el servidor de calendario para {}…"
+msgstr "Buscando el servidor de Exchange de {}…"
 
 #: ui/app.slint
 msgid "Signing in to Exchange…"
-msgstr ""
+msgstr "Iniciando sesión en Exchange…"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid ""
 #| "No calendar server was found for {}. Your provider's help pages give its "
 #| "address."
 msgid "No Exchange server was found for {}. Enter its server address."
-msgstr ""
-"No se encontró ningún servidor de calendario para {}. Las páginas de ayuda "
-"de tu proveedor dan su dirección."
+msgstr "No se encontró ningún servidor de Exchange para {}. Introduce su dirección."
 
 #: ui/app.slint
 msgid ""
 "Autodiscover signs in with your password. Enter it to find the Exchange "
 "server."
-msgstr ""
+msgstr "Autodiscover inicia sesión con tu contraseña. Introdúcela para encontrar el servidor de Exchange."
 
 #: ui/app.slint
 msgid "Certificate imported. Connect to verify the server."
@@ -3729,12 +3536,6 @@ msgstr ""
 "Las cuentas POP3 no pueden tener respuestas automáticas de Flectar Mail. El "
 "correo web de tu proveedor puede ofrecerlas."
 
-#: ui/app.slint
-msgid ""
-"Flectar Mail can't set a shared mailbox's automatic replies. In Outlook on "
-"the web, open the mailbox with Open another mailbox, then set them in its "
-"settings."
-msgstr ""
 
 #: ui/app.slint
 msgid ""
@@ -3841,11 +3642,6 @@ msgstr ""
 "Añade claves de aplicación en los ajustes de inicio de sesión para habilitar "
 "este proveedor."
 
-#: ui/app.slint
-msgid ""
-"Gmail can’t sign in with Google in this copy of the app. Add it with a "
-"Google app password instead."
-msgstr ""
 
 #: ui/app.slint
 msgid "Choose Gmail or Outlook OAuth."
@@ -3973,53 +3769,11 @@ msgstr "Vaciar la papelera"
 msgid "Delete permanently"
 msgstr "Eliminar permanentemente"
 
-#: ui/app.slint
-msgid "Move to Trash?"
-msgstr "¿Mover a la papelera?"
 
-#: ui/app.slint
-msgid "This message is scheduled to send. Moving it to Trash cancels the send."
-msgstr ""
-"Este mensaje está programado para enviarse. Moverlo a la papelera cancela el "
-"envío."
 
-#: ui/app.slint
-msgid ""
-"This conversation has a scheduled message. Moving it to Trash cancels the "
-"send."
-msgid_plural ""
-"This conversation has {n} scheduled messages. Moving it to Trash cancels "
-"their sends."
-msgstr[0] ""
-"Esta conversación tiene un mensaje programado. Moverlo a la papelera cancela "
-"el envío."
-msgstr[1] ""
-"Esta conversación tiene {n} mensajes programados. Moverlos a la papelera "
-"cancela sus envíos."
 
-#: ui/app.slint
-msgid ""
-"The selected mail has a scheduled message. Moving it to Trash cancels the "
-"send."
-msgid_plural ""
-"The selected mail has {n} scheduled messages. Moving it to Trash cancels "
-"their sends."
-msgstr[0] ""
-"El correo seleccionado tiene un mensaje programado. Moverlo a la papelera "
-"cancela el envío."
-msgstr[1] ""
-"El correo seleccionado tiene {n} mensajes programados. Moverlos a la "
-"papelera cancela sus envíos."
 
-#: ui/app.slint
-msgid "Undo brings the mail back, but the send stays cancelled."
-msgid_plural "Undo brings the mail back, but the sends stay cancelled."
-msgstr[0] "Deshacer devuelve el correo, pero el envío sigue cancelado."
-msgstr[1] "Deshacer devuelve el correo, pero los envíos siguen cancelados."
 
-#: ui/app.slint
-msgid "Move to Trash"
-msgstr "Mover a la papelera"
 
 #: ui/app.slint
 msgid "Mark all as read?"
@@ -4100,32 +3854,29 @@ msgid "Run both"
 msgstr "Ejecutar ambos"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "{} · enter your password after import"
 msgid "Send your password to another site?"
-msgstr "{} · introduce tu contraseña después de importar"
+msgstr "¿Enviar tu contraseña a otro sitio?"
 
 #: ui/app.slint
 msgid ""
 "Looking for the Exchange server of {} led to this site, which isn't part of "
 "that domain."
-msgstr ""
+msgstr "La búsqueda del servidor de Exchange de {} llevó a este sitio, que no forma parte de ese dominio."
 
 #: ui/app.slint
 msgid "Send it only if your organization runs its Exchange Server there."
-msgstr ""
+msgstr "Envíala solo si tu organización ejecuta allí su Exchange Server."
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Hide password"
 msgid "Send password"
-msgstr "Ocultar contraseña"
+msgstr "Enviar contraseña"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Don't remind me"
 msgid "Don't send"
-msgstr "No me recuerdes"
+msgstr "No enviar"
 
 #: ui/app.slint
 msgid "Mailbox startup failed"
@@ -4525,18 +4276,7 @@ msgstr "Se coloca encima del mensaje citado."
 msgid "Save signature defaults"
 msgstr "Guardar firmas predeterminadas"
 
-#: ui/components/account-mail-preferences.slint
-#, fuzzy
-#| msgid "Save signature"
-msgid "Separator line above signature"
-msgstr "Guardar firma"
 
-#. Keep “-- ” as it is. Mail apps look for two hyphens and a space.
-#: ui/components/account-mail-preferences.slint
-msgid ""
-"Adds the standard “-- ” line, which lets mail apps leave your signature out "
-"when they quote your message."
-msgstr ""
 
 #: ui/components/account-mail-preferences.slint
 msgid "Message format"
@@ -5122,123 +4862,28 @@ msgstr "Restablecer filtros"
 msgid "New event"
 msgstr "Nuevo evento"
 
-#: ui/components/calendar-description.slint
-#, fuzzy
-#| msgid "Add action"
-msgid "Add a description"
-msgstr "Añadir acción"
 
-#: ui/components/calendar-description.slint
-#, fuzzy
-#| msgid "Event details"
-msgid "Event description"
-msgstr "Detalles del evento"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Choose a profile for {}"
-msgid "Choose a repeat interval from 1 to 10000."
-msgstr "Elegir un perfil para {}"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Choose a number of events from 1 to 10000."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Choose a reminder after the time the message goes out."
-msgid "Choose a valid last repeat date on or after the start date."
-msgstr "Elige un recordatorio posterior a la hora de salida del mensaje."
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Close calendar details"
-msgid "Choose at least one weekday."
-msgstr "Cerrar detalles del calendario"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Choose a reminder after the time the message goes out."
-msgid "Choose a repeating pattern that includes the start date."
-msgstr "Elige un recordatorio posterior a la hora de salida del mensaje."
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Choose a day from 1 to 31, or a weekday of the month."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Enter a whole number from zero to four weeks before the event."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"This calendar supports fewer reminders. Remove the extra reminders before "
-"saving."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "The formatted description is too large. Shorten it before saving."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"The calendar's rich formatting could not be matched to its description. The "
-"description text is kept."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Use up to 32 categories, each no longer than 256 bytes."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Use a supported DAILY, WEEKLY, MONTHLY or YEARLY recurrence rule."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"Outlook supports up to 999 events, monthly dates up to 28, and first through "
-"fourth or last weekday patterns. Choose a supported pattern."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"The local time zone is unavailable. Configure an IANA time zone before "
-"creating a timed repeating event."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"This series has events with their own clock times or durations. Keep its "
-"current timed or all-day mode to preserve them."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "REPEAT"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Does not repeat"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Daily"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Week"
-msgid "Weekly"
-msgstr "Semana"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Every weekday"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Every 5 minutes"
-msgid "Every two weeks"
-msgstr "Cada 5 minutos"
 
 #: ui/components/calendar-editor-extras.slint ui/device-sync.slint
 msgid "Monthly"
@@ -5248,341 +4893,66 @@ msgstr "Mensual"
 msgid "Yearly"
 msgstr "Anual"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Custom recurrence rule"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Repeats"
-msgid "Repeat"
-msgstr "Se repite"
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"This series has separately changed events. Its existing repeating pattern is "
-"preserved."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Repeats"
-msgid "Repeat every"
-msgstr "Se repite"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Repeat interval"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "7 days"
-msgctxt "repeat interval"
-msgid "day"
-msgid_plural "days"
-msgstr[0] "7 días"
-msgstr[1] "7 días"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "3 months"
-msgctxt "repeat interval"
-msgid "month"
-msgid_plural "months"
-msgstr[0] "3 meses"
-msgstr[1] "3 meses"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "/ year"
-msgctxt "repeat interval"
-msgid "year"
-msgid_plural "years"
-msgstr[0] "/ año"
-msgstr[1] "/ año"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Next week"
-msgctxt "repeat interval"
-msgid "week"
-msgid_plural "weeks"
-msgstr[0] "La próxima semana"
-msgstr[1] "La próxima semana"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Repeats every two weeks on the selected days."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "In a week"
-msgid "On weekdays"
-msgstr "En una semana"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "any of these conditions"
-msgid "Day of the month"
-msgstr "alguna de estas condiciones"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "any of these conditions"
-msgid "Weekday of the month"
-msgstr "alguna de estas condiciones"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgctxt "rule comparison"
-#| msgid "doesn't match pattern"
-msgid "Monthly repeat pattern"
-msgstr "no coincide con el patrón"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Day from 1 to 31"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "First day"
-msgctxt "monthly weekday ordinal"
-msgid "First"
-msgstr "Primer día"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "5 seconds"
-msgctxt "monthly weekday ordinal"
-msgid "Second"
-msgstr "5 segundos"
 
-#: ui/components/calendar-editor-extras.slint
-msgctxt "monthly weekday ordinal"
-msgid "Third"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgctxt "monthly weekday ordinal"
-msgid "Fourth"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgctxt "monthly weekday ordinal"
-msgid "Fifth"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Last day"
-msgctxt "monthly weekday ordinal"
-msgid "Last"
-msgstr "Último día"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "5 seconds"
-msgctxt "monthly weekday ordinal"
-msgid "Second last"
-msgstr "5 segundos"
 
-#: ui/components/calendar-editor-extras.slint
-msgctxt "monthly weekday ordinal"
-msgid "Third last"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Your last name"
-msgctxt "monthly weekday ordinal"
-msgid "Fourth last"
-msgstr "Tu apellido"
 
-#: ui/components/calendar-editor-extras.slint
-msgctxt "monthly weekday ordinal"
-msgid "Fifth last"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Week of the month"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Monthly"
-msgid "Monthly weekday"
-msgstr "Mensual"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Run rule"
-msgid "Recurrence rule"
-msgstr "Ejecutar regla"
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"This pattern cannot be shown with the repeat controls. Its original rule is "
-"kept unless you change it."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Never send"
-msgid "Never ends"
-msgstr "Nunca enviar"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "At the time of the event"
-msgid "After a number of events"
-msgstr "A la hora del evento"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Until downloaded"
-msgid "Until a date"
-msgstr "Hasta descargarlo"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Repeats"
-msgid "Repeat ends"
-msgstr "Se repite"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "New event"
-msgid "Number of events"
-msgstr "Nuevo evento"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Smart category"
-msgid "Last repeat date"
-msgstr "Categoría inteligente"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Choose profile"
-msgid "Choose last repeat date"
-msgstr "Elegir perfil"
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"New repeating events follow the local clock, including daylight-saving "
-"changes."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "CATEGORIES"
-msgstr ""
 
 #: ui/components/calendar-editor-extras.slint ui/components/sidebar.slint
 msgid "Categories"
 msgstr "Categorías"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Work; Personal"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Show in category"
-msgid "Add an existing category"
-msgstr "Mostrar en la categoría"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Show in category"
-msgid "Choose an existing category"
-msgstr "Mostrar en la categoría"
 
-#: ui/components/calendar-editor-extras.slint
-msgid "Separate categories with semicolons."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "REMINDERS"
-msgstr "RECORDATORIOS"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Add reminder"
-msgid "No reminders"
-msgstr "Añadir recordatorio"
 
-#: ui/components/calendar-editor-extras.slint
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "Reminder"
-msgstr "Recordatorio"
 
-#: ui/components/calendar-editor-extras.slint ui/components/reminder-row.slint
-msgid "Remove reminder"
-msgstr "Quitar recordatorio"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Reminder sound"
-msgid "Reminder amount"
-msgstr "Sonido de recordatorio"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Reminder sound"
-msgid "Custom reminder amount"
-msgstr "Sonido de recordatorio"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Delete event"
-msgid "Before the event"
-msgstr "Eliminar evento"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "2 minutes"
-msgctxt "reminder amount unit"
-msgid "Minutes"
-msgstr "2 minutos"
 
-#: ui/components/calendar-editor-extras.slint
-msgctxt "reminder amount unit"
-msgid "Hours"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgctxt "reminder amount unit"
-msgid "Days"
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Week"
-msgctxt "reminder amount unit"
-msgid "Weeks"
-msgstr "Semana"
 
-#: ui/components/calendar-editor-extras.slint
-#, fuzzy
-#| msgid "Reminder sound"
-msgid "Reminder unit"
-msgstr "Sonido de recordatorio"
 
-#: ui/components/calendar-editor-extras.slint
-#: ui/components/event-reminder-settings.slint
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "Add reminder"
-msgstr "Añadir recordatorio"
 
-#: ui/components/calendar-editor-extras.slint
-msgid ""
-"Other alarms from the calendar are kept unless you change the reminders."
-msgstr ""
 
-#: ui/components/calendar-editor-extras.slint
-msgid "For a repeating event, reminder choices apply to the series."
-msgstr ""
 
 #: ui/components/calendar-editor-extras.slint
 #: ui/dialogs/calendar-details-dialog.slint
@@ -5751,35 +5121,22 @@ msgstr "Agenda · {}"
 msgid "No events for this date"
 msgstr "No hay eventos para esta fecha"
 
-#. One event of a repeating series goes alone, or with all the others.
-#: ui/components/calendar.slint
-msgid "Delete a repeating event?"
-msgstr "¿Eliminar un evento recurrente?"
 
 #. One event of a repeating series goes alone, or with all the others.
 #: ui/components/calendar.slint
 msgid "Delete this event?"
 msgstr "¿Eliminar este evento?"
 
-#: ui/components/calendar.slint
-msgid "Delete only this event, or every event in the series?"
-msgstr "¿Eliminar solo este evento o todos los de la serie?"
 
 #: ui/components/calendar.slint
 msgid "This event will be removed from your calendar."
 msgstr "Se eliminará este evento de tu calendario."
 
-#: ui/components/calendar.slint
-msgid "Delete this event"
-msgstr "Eliminar este evento"
 
 #: ui/components/calendar.slint
 msgid "Delete event"
 msgstr "Eliminar evento"
 
-#: ui/components/calendar.slint
-msgid "Delete all events"
-msgstr "Eliminar todos los eventos"
 
 #: ui/components/calendar.slint
 msgid "Keep event"
@@ -5874,7 +5231,7 @@ msgstr "Ancho fijo"
 
 #: ui/components/composer-actions.slint
 msgid "Installed fonts…"
-msgstr ""
+msgstr "Fuentes instaladas…"
 
 #: ui/components/composer-actions.slint ui/dialogs/settings-dialog.slint
 msgid "Text size"
@@ -6172,9 +5529,6 @@ msgstr "El texto seleccionado abrirá esta dirección."
 msgid "https://example.com"
 msgstr "https://ejemplo.com"
 
-#: ui/components/composer-actions.slint
-msgid "Link address"
-msgstr "Dirección del enlace"
 
 #: ui/components/composer-actions.slint
 msgid "Translate the selection"
@@ -6253,9 +5607,6 @@ msgstr "Editar como nuevo"
 msgid "Minimize"
 msgstr "Minimizar"
 
-#: ui/components/composer-fields.slint
-msgid "Restore size"
-msgstr "Restaurar tamaño"
 
 #: ui/components/composer-fields.slint ui/window-chrome.slint
 msgid "Maximize"
@@ -6340,12 +5691,6 @@ msgstr "Limpiar selección"
 msgid "Select"
 msgstr "Seleccionar"
 
-#. The clear button's tooltip, also what screen readers announce.
-#: ui/components/controls.slint
-#, fuzzy
-#| msgid "Clear settings search"
-msgid "Clear search"
-msgstr "Limpiar búsqueda de ajustes"
 
 #: ui/components/controls.slint
 msgid "Hide password"
@@ -6355,53 +5700,13 @@ msgstr "Ocultar contraseña"
 msgid "Show password"
 msgstr "Mostrar contraseña"
 
-#: ui/components/date-field.slint
-#, fuzzy
-#| msgid "Show tabs"
-msgid "Show the days"
-msgstr "Mostrar pestañas"
 
-#: ui/components/date-field.slint
-#, fuzzy
-#| msgid "Choose a model first."
-msgid "Choose a month"
-msgstr "Elige primero un modelo."
 
-#: ui/components/date-field.slint
-#, fuzzy
-#| msgid "Previous tab"
-msgid "Previous year"
-msgstr "Pestaña anterior"
 
-#: ui/components/date-field.slint
-#, fuzzy
-#| msgid "Next tab"
-msgid "Next year"
-msgstr "Pestaña siguiente"
 
-#: ui/components/date-field.slint ui/dialogs/when-dialog.slint
-#, fuzzy
-#| msgid "Enter the date as YYYY-MM-DD and a time, such as {}."
-msgid "Enter a date such as {}"
-msgstr "Introduce la fecha como YYYY-MM-DD y una hora, como {}."
 
-#: ui/components/date-field.slint
-#, fuzzy
-#| msgid "Choose a profile for {}"
-msgid "Choose a date from {} to {}"
-msgstr "Elegir un perfil para {}"
 
-#: ui/components/date-field.slint
-#, fuzzy
-#| msgid "Choose a time in the future."
-msgid "Choose a date on or after {}"
-msgstr "Elige una hora en el futuro."
 
-#: ui/components/date-field.slint
-#, fuzzy
-#| msgid "Choose a profile for {}"
-msgid "Choose a date on or before {}"
-msgstr "Elegir un perfil para {}"
 
 #: ui/components/document-preview.slint
 msgid "Previous page"
@@ -6653,69 +5958,32 @@ msgstr "¿Eliminar plantilla de correo?"
 msgid "Delete this template from this device?"
 msgstr "¿Eliminar esta plantilla de este dispositivo?"
 
-#: ui/components/event-reminder-settings.slint
-msgid "Default reminder"
-msgstr "Recordatorio predeterminado"
 
-#: ui/components/event-reminder-settings.slint
-msgid "Remind me before events start."
-msgstr "Recuérdame antes de que empiecen los eventos."
 
-#: ui/components/event-reminder-settings.slint
-msgid "Remind me before events start, while Flectar Mail is running."
-msgstr ""
-"Recuérdame antes de que empiecen los eventos, mientras Flectar Mail está en "
-"ejecución."
 
-#: ui/components/event-reminder-settings.slint
-msgid "Default reminders"
-msgstr "Recordatorios predeterminados"
 
-#: ui/components/event-reminder-settings.slint
-msgid ""
-"For events you make here and invitations you answer from mail. Events from a "
-"calendar server keep the reminders set there."
-msgstr ""
-"Para los eventos que creas aquí y las invitaciones que respondes desde el "
-"correo. Los eventos de un servidor de calendario conservan los recordatorios "
-"configurados allí."
 
-#: ui/components/event-reminder-settings.slint
-msgid "Snooze for"
-msgstr "Posponer durante"
 
-#: ui/components/event-reminder-settings.slint
-msgid "How long a snoozed reminder waits before it shows again."
-msgstr ""
-"Cuánto tiempo espera un recordatorio pospuesto antes de volver a mostrarse."
 
-#: ui/components/event-reminder-settings.slint
-msgid "Reminder sound"
-msgstr "Sonido de recordatorio"
 
 #: ui/components/event-reminder-settings.slint ui/dialogs/settings-dialog.slint
 msgid "Your desktop decides whether notifications play a sound."
 msgstr "Tu escritorio decide si las notificaciones emiten sonido."
 
-#: ui/components/event-reminder-settings.slint
-msgid "Play a sound with reminders."
-msgstr "Reproducir un sonido con los recordatorios."
 
 #: ui/components/font-picker.slint
 msgid "Installed fonts"
-msgstr ""
+msgstr "Fuentes instaladas"
 
 #: ui/components/font-picker.slint
-#, fuzzy
 #| msgid "Search for"
 msgid "Search fonts"
-msgstr "Buscar"
+msgstr "Buscar fuentes"
 
 #: ui/components/font-picker.slint
-#, fuzzy
 #| msgid "No matching folders"
 msgid "No matching fonts"
-msgstr "No hay carpetas que coincidan"
+msgstr "No hay fuentes coincidentes"
 
 #: ui/components/invitation-card.slint
 msgid "You sent this invitation"
@@ -6865,25 +6133,8 @@ msgstr ""
 "Las invitaciones de Spam o Papelera, y las de remitentes bloqueados, no "
 "entran en tu calendario."
 
-#: ui/components/invitation-card.slint
-msgid ""
-"Flectar Mail couldn't confirm that {} sent this cancellation, so the event "
-"stays in your calendar."
-msgstr ""
 
-#: ui/components/invitation-card.slint
-msgid ""
-"Flectar Mail couldn't confirm that {} sent this update, so your calendar "
-"keeps its version."
-msgstr ""
 
-#: ui/components/invitation-card.slint
-#, fuzzy
-#| msgid "This message has already been sent."
-msgid "This message has one more event."
-msgid_plural "This message has {n} more events."
-msgstr[0] "Este mensaje ya se ha enviado."
-msgstr[1] "Este mensaje ya se ha enviado."
 
 #: ui/components/invitation-card.slint
 msgid "{} has answered again since."
@@ -6935,27 +6186,8 @@ msgstr "Quitar del calendario"
 msgid "Add to calendar"
 msgstr "Añadir al calendario"
 
-#. {n} is the number of events the button adds, two or more.
-#: ui/components/invitation-card.slint
-#, fuzzy
-#| msgid "Add to calendar"
-msgid "Add {n} event to calendar"
-msgid_plural "Add {n} events to calendar"
-msgstr[0] "Añadir al calendario"
-msgstr[1] "Añadir al calendario"
 
-#: ui/components/invitation-card.slint
-#, fuzzy
-#| msgid "One calendar"
-#| msgid_plural "{n} calendars"
-msgid "Cancel in calendar"
-msgstr "Un calendario"
 
-#: ui/components/invitation-card.slint
-#, fuzzy
-#| msgid "Edit calendar"
-msgid "Update calendar"
-msgstr "Editar calendario"
 
 #: ui/components/kbd.slint
 msgctxt "Keyboard key"
@@ -6987,12 +6219,6 @@ msgctxt "Keyboard key"
 msgid "Backspace"
 msgstr "Retroceso"
 
-#: ui/components/kbd.slint
-#, fuzzy
-#| msgid "Insert"
-msgctxt "Keyboard key"
-msgid "Insert"
-msgstr "Insertar"
 
 #: ui/components/kbd.slint
 msgctxt "Keyboard key"
@@ -7734,13 +6960,7 @@ msgstr ""
 msgid "Always"
 msgstr "Siempre"
 
-#: ui/components/settings-components.slint ui/components/sidebar-controls.slint
-msgid "If not empty"
-msgstr ""
 
-#: ui/components/settings-components.slint ui/components/sidebar-controls.slint
-msgid "Under More"
-msgstr ""
 
 #: ui/components/settings-components.slint
 msgid "or"
@@ -7818,12 +7038,6 @@ msgstr "Bajar"
 msgid "Delete saved search…"
 msgstr "Eliminar búsqueda guardada…"
 
-#. When the sidebar shows the mailbox, in every account (#665).
-#: ui/components/sidebar-controls.slint
-#, fuzzy
-#| msgid "Show in calendar"
-msgid "Show in sidebar"
-msgstr "Mostrar en el calendario"
 
 #: ui/components/sidebar-controls.slint
 msgid "Collapse label"
@@ -7851,11 +7065,6 @@ msgstr "Buscando correo nuevo…"
 msgid "Check for new mail"
 msgstr "Buscar correo nuevo"
 
-#: ui/components/sidebar-controls.slint
-#, fuzzy
-#| msgid "Add email"
-msgid "Add shared mailbox…"
-msgstr "Añadir correo"
 
 #: ui/components/sidebar.slint
 msgid "New version available"
@@ -7936,15 +7145,7 @@ msgstr "Menos"
 msgid "More"
 msgstr "Más"
 
-#: ui/components/sidebar.slint
-msgid "Labels Gmail's label list doesn't show"
-msgstr ""
 
-#: ui/components/sidebar.slint
-#, fuzzy
-#| msgid "Label hidden. It's under More."
-msgid "Mailboxes kept under More"
-msgstr "Etiqueta oculta. Está en Más."
 
 #: ui/components/sidebar.slint ui/dialogs/folder-dialog.slint
 #: ui/views/files-view.slint
@@ -8158,11 +7359,6 @@ msgstr "Revertir"
 msgid "Save palette"
 msgstr "Guardar paleta"
 
-#: ui/components/time-field.slint
-#, fuzzy
-#| msgid "At the same time as {}"
-msgid "Enter a time such as {}"
-msgstr "A la misma hora que {}"
 
 #: ui/components/workspace-layout.slint
 msgid "Newest first"
@@ -8204,11 +7400,6 @@ msgstr "Porcentaje de zoom"
 msgid "Zoom in"
 msgstr "Acercar"
 
-#: ui/components/zoom-controls.slint
-#, fuzzy
-#| msgid "Zoom out"
-msgid "Zoom to fit"
-msgstr "Alejar"
 
 #: ui/components/zoom-controls.slint
 msgid "Fit to width"
@@ -8403,21 +7594,6 @@ msgctxt "the price of sync, as a sentence"
 msgid "{}."
 msgstr "{}."
 
-#: ui/device-sync.slint
-#, fuzzy
-#| msgid ""
-#| "You get a recovery code to keep somewhere safe. Passwords sync too, and "
-#| "Google and Microsoft sign-ins and app keys go to your devices of the same "
-#| "kind."
-msgid ""
-"You get a recovery code to keep somewhere safe. Passwords sync too, and "
-"Google and Microsoft sign-ins and your own app keys go to your devices of "
-"the same kind."
-msgstr ""
-"Recibirás un código de recuperación para guardar en un lugar seguro. Las "
-"contraseñas también se sincronizan, y los inicios de sesión de Google y "
-"Microsoft y las claves de aplicación llegan a tus dispositivos del mismo "
-"tipo."
 
 #: ui/device-sync.slint
 msgid "Turn on sync"
@@ -8648,21 +7824,6 @@ msgstr ""
 "aquí sus contraseñas e inicios de sesión hasta que los compartas. "
 "Compártelos solo si todos los dispositivos de arriba son tuyos."
 
-#: ui/device-sync.slint
-#, fuzzy
-#| msgid ""
-#| "Passwords go to all your devices. Google and Microsoft sign-ins and app "
-#| "keys go to your devices of the same kind. Anyone with your recovery code "
-#| "can sign in to your accounts."
-msgid ""
-"Passwords go to all your devices. Google and Microsoft sign-ins and your own "
-"app keys go to your devices of the same kind. Anyone with your recovery code "
-"can sign in to your accounts."
-msgstr ""
-"Las contraseñas llegan a todos tus dispositivos. Los inicios de sesión de "
-"Google y Microsoft y las claves de aplicación llegan a tus dispositivos del "
-"mismo tipo. Cualquiera con tu código de recuperación puede iniciar sesión en "
-"tus cuentas."
 
 #: ui/device-sync.slint
 msgid "Sync passwords and sign-ins"
@@ -9030,33 +8191,14 @@ msgstr "Bloqueando…"
 msgid "Block"
 msgstr "Bloquear"
 
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "Join meeting"
-msgstr "Unirse a la reunión"
 
 #: ui/dialogs/calendar-details-dialog.slint ui/views/contacts-view.slint
 msgid "EMAIL"
 msgstr "CORREO"
 
-#: ui/dialogs/calendar-details-dialog.slint
-#, fuzzy
-#| msgid "Send email"
-msgid "Open email"
-msgstr "Enviar correo"
 
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "Your default reminders, from Settings."
-msgstr "Tus recordatorios predeterminados, desde Configuración."
 
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "It also has reminders set in another app, which stay as they are."
-msgstr ""
-"También tiene recordatorios configurados en otra aplicación, que se "
-"mantienen tal cual."
 
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "Reminders are for every event in the series."
-msgstr "Los recordatorios se aplican a todos los eventos de la serie."
 
 #: ui/dialogs/calendar-details-dialog.slint
 msgid "MY RESPONSE"
@@ -9122,9 +8264,6 @@ msgstr "CUENTA"
 msgid "LOCATION"
 msgstr "UBICACIÓN"
 
-#: ui/dialogs/calendar-details-dialog.slint
-msgid "LINK"
-msgstr "ENLACE"
 
 #: ui/dialogs/calendar-details-dialog.slint
 msgid "ORGANIZER"
@@ -9151,20 +8290,8 @@ msgstr "REPETICIÓN"
 msgid "ATTENDEES"
 msgstr "ASISTENTES"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Copy email address"
-msgid "Add people by email address"
-msgstr "Copiar dirección de correo"
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid "Attendees"
-msgstr ""
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid ""
-"Separate addresses with commas. Each attendee gets an invitation by email."
-msgstr ""
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "Edit calendar event"
@@ -9186,154 +8313,38 @@ msgstr "TÍTULO"
 msgid "Event title"
 msgstr "Título del evento"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Add action"
-msgid "Add a location"
-msgstr "Añadir acción"
 
-#: ui/dialogs/calendar-event-dialog.slint ui/dialogs/folder-dialog.slint
-msgid "Location"
-msgstr "Ubicación"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid ""
-#| "POP3 mail is stored only on this device. Nothing is deleted from Gmail, "
-#| "Outlook, or IMAP servers."
-msgid "Saved only on this device. Not synced to a calendar server."
-msgstr ""
-"El correo POP3 solo se guarda en este dispositivo. No se elimina nada de "
-"Gmail, Outlook ni de los servidores IMAP."
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid ""
-"Sync is paused for this calendar. Changes wait until you turn it back on in "
-"Settings."
-msgstr ""
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid "FROM"
-msgstr ""
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Smart category"
-msgid "Start date"
-msgstr "Categoría inteligente"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Star message"
-msgid "Start time"
-msgstr "Destacar mensaje"
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid "Choose start date"
-msgstr ""
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Choose profile"
-msgid "Choose start time"
-msgstr "Elegir perfil"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "That local time does not exist in the current time zone."
 msgstr "Esa hora local no existe en la zona horaria actual."
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgctxt "Tuesday initial"
-#| msgid "T"
-msgid "TO"
-msgstr "M"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Today's date"
-msgid "End date"
-msgstr "Fecha de hoy"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Change time"
-msgid "End time"
-msgstr "Cambiar la hora"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Choose folders"
-msgid "Choose end date"
-msgstr "Elegir carpetas"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Choose folders"
-msgid "Choose end time"
-msgstr "Elegir carpetas"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Choose a reminder after the time the message goes out."
-msgid "Choose an end date on or after the start date."
-msgstr "Elige un recordatorio posterior a la hora de salida del mensaje."
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Choose a reminder after the time the message goes out."
-msgid "Choose an end date and time after the start."
-msgstr "Elige un recordatorio posterior a la hora de salida del mensaje."
 
 #: ui/dialogs/calendar-event-dialog.slint ui/views/mail-reading-pane.slint
 msgid "Create"
 msgstr "Crear"
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid "Save a repeating event?"
-msgstr "¿Guardar un evento recurrente?"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Reminders are for every event in the series."
-msgid "The repeating pattern changes every event in the series."
-msgstr "Los recordatorios se aplican a todos los eventos de la serie."
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid "Change only this event, or every event in the series?"
-msgstr "¿Cambiar solo este evento o todos los de la serie?"
 
-#: ui/dialogs/calendar-event-dialog.slint
-msgid "Events changed on their own keep those changes."
-msgstr "Los eventos que cambiaron por su cuenta conservan esos cambios."
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Unsaved changes"
-msgid "Discard event changes?"
-msgstr "Cambios sin guardar"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "This event has since been cancelled."
-msgid "The event has not been saved."
-msgstr "Este evento se ha cancelado desde entonces."
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Unsaved changes"
-msgid "Discard changes"
-msgstr "Cambios sin guardar"
 
-#: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
-#| msgid "Keep syncing"
-msgid "Keep editing"
-msgstr "Seguir sincronizando"
 
-#: ui/dialogs/compose-dialog.slint
-msgid "Show the message"
-msgstr "Mostrar el mensaje"
 
 #: ui/dialogs/contact-import-dialog.slint
 msgid "{n} new contact"
@@ -9409,10 +8420,6 @@ msgstr ""
 msgid "Delete “{}” from “{}”? Messages will not be deleted."
 msgstr "¿Eliminar “{}” de “{}”? Los mensajes no se eliminarán."
 
-#: ui/dialogs/folder-dialog.slint
-msgid "Delete “{}” and its contents from this device? This can't be undone."
-msgstr ""
-"¿Eliminar «{}» y su contenido de este dispositivo? Esto no se puede deshacer."
 
 #: ui/dialogs/folder-dialog.slint
 msgid "Delete “{}” and its contents from the mail server?"
@@ -9430,9 +8437,6 @@ msgstr "Introduce un nombre nuevo para esta carpeta."
 msgid "Create a label in “{}”."
 msgstr "Crear una etiqueta en «{}»."
 
-#: ui/dialogs/folder-dialog.slint
-msgid "Mail in this folder is kept only on this device."
-msgstr "El correo de esta carpeta solo se guarda en este dispositivo."
 
 #: ui/dialogs/folder-dialog.slint
 msgid "Create at the top level"
@@ -10040,68 +9044,21 @@ msgstr "Mostrar"
 msgid "Dismiss"
 msgstr "Descartar"
 
-#: ui/dialogs/link-warning-dialog.slint
-msgid "This site may imitate another"
-msgstr ""
 
-#: ui/dialogs/link-warning-dialog.slint
-msgid "This link may be a scam"
-msgstr ""
 
-#: ui/dialogs/link-warning-dialog.slint
-msgid "This link goes to another site"
-msgstr ""
 
-#. {} is a site's name in plain letters, such as xn--80ak6aa92e.com.
-#: ui/dialogs/link-warning-dialog.slint
-msgid "The link opens {}."
-msgstr ""
 
-#. {0} is the site a link's text names, {1} a number like 203.0.113.7.
-#: ui/dialogs/link-warning-dialog.slint
-msgid "The link shows {0} but opens {1}, a numeric address."
-msgstr ""
 
-#. {0} is the site a link's text names, {1} the one it opens.
-#: ui/dialogs/link-warning-dialog.slint
-msgid "The link shows {0} but opens {1}."
-msgstr ""
 
-#: ui/dialogs/link-warning-dialog.slint
-msgid ""
-"Its name has letters from other alphabets that look like familiar ones, "
-"which scams use to pass for sites people trust."
-msgstr ""
 
-#: ui/dialogs/link-warning-dialog.slint
-msgid "Sites rarely use numeric addresses, and scams often do."
-msgstr ""
 
-#: ui/dialogs/link-warning-dialog.slint
-msgid ""
-"Some senders do this to see who clicks, and scams do it to pass for a site "
-"you trust."
-msgstr ""
 
-#. {} is the site a link's text names.
-#: ui/dialogs/link-warning-dialog.slint
-#, fuzzy
-#| msgid "to {}"
-msgid "Go to {}"
-msgstr "para {}"
 
-#. {} is the site a link opens.
-#: ui/dialogs/link-warning-dialog.slint
-msgid "Go to {} anyway"
-msgstr ""
 
 #: ui/dialogs/move-dialog.slint
 msgid "Recent"
 msgstr "Recientes"
 
-#: ui/dialogs/move-dialog.slint
-msgid "New folder…"
-msgstr "Nueva carpeta…"
 
 #: ui/dialogs/move-dialog.slint
 msgid "Copy to"
@@ -10128,11 +9085,6 @@ msgstr "No hay carpetas que coincidan"
 msgid "Sign-in settings"
 msgstr "Ajustes de inicio de sesión"
 
-#: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
-#| msgid "Use your own OAuth app registration for Gmail or Outlook."
-msgid "Use your own OAuth app registration for Outlook."
-msgstr "Usa tu propio registro de aplicación OAuth para Gmail u Outlook."
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Use your own OAuth app registration for Gmail or Outlook."
@@ -10146,17 +9098,11 @@ msgstr "Google"
 msgid "Microsoft"
 msgstr "Microsoft"
 
-#: ui/dialogs/oauth-setup-dialog.slint
-msgid "This copy is signed with your own key"
-msgstr ""
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Using the app’s built-in Google keys"
 msgstr "Usando las claves de Google incluidas en la aplicación"
 
-#: ui/dialogs/oauth-setup-dialog.slint
-msgid "Your own Google keys can’t be used here"
-msgstr ""
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Using your saved Google app keys"
@@ -10227,19 +9173,7 @@ msgstr "Secreto de cliente de Google"
 msgid "Paste your client secret"
 msgstr "Pega tu secreto de cliente"
 
-#: ui/dialogs/oauth-setup-dialog.slint
-msgid ""
-"On Android, Google picks the Cloud project from the key that signed the app, "
-"and only one project can register each key. This copy is signed by Flectar, "
-"so it can’t use another project."
-msgstr ""
 
-#: ui/dialogs/oauth-setup-dialog.slint
-msgid ""
-"Google sign-in goes through the Google Cloud project where this key is "
-"registered. Create an Android client there with the package and SHA-1 below, "
-"and enable the Gmail API."
-msgstr ""
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
@@ -10282,23 +9216,8 @@ msgstr ""
 "Usa un registro de aplicación de escritorio pública en Microsoft Entra. No "
 "se necesita un secreto de cliente."
 
-#: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
-#| msgid "Label name"
-msgid "Package name"
-msgstr "Nombre de la etiqueta"
 
-#: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
-#| msgid "Import certificate file"
-msgid "SHA-1 certificate fingerprint"
-msgstr "Importar archivo de certificado"
 
-#: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
-#| msgid "Signatures"
-msgid "Signature hash"
-msgstr "Firmas"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
@@ -10308,9 +9227,6 @@ msgstr ""
 "Gmail también funciona sin claves de aplicación. Cierra esto, elige Conectar "
 "otro proveedor e inicia sesión con una contraseña de aplicación de Google."
 
-#: ui/dialogs/oauth-setup-dialog.slint
-msgid "To use your own Google Cloud project, sign the app with your own key."
-msgstr ""
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
@@ -10320,17 +9236,6 @@ msgstr ""
 "Deja el ID de cliente vacío para usar las claves predeterminadas, si están "
 "disponibles. Las claves se comparten con Ajustes."
 
-#: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
-#| msgid ""
-#| "With Flectar Mail Sync, your other devices of this kind get these keys "
-#| "too."
-msgid ""
-"With Flectar Mail Sync, the keys you save here go to your other devices of "
-"this kind too."
-msgstr ""
-"Con Flectar Mail Sync, tus otros dispositivos de este tipo también reciben "
-"estas claves."
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Save settings"
@@ -10495,18 +9400,7 @@ msgstr "Cuentas de correo, perfiles, firmas y preferencias"
 msgid "No account needed: a recovery code restores it"
 msgstr "No hace falta cuenta: un código de recuperación lo restaura"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Status"
-msgstr ""
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "{n} event"
-#| msgid_plural "{n} events"
-msgid "{n} device"
-msgid_plural "{n} devices"
-msgstr[0] "{n} evento"
-msgstr[1] "{n} eventos"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10520,11 +9414,6 @@ msgstr ""
 msgid "Set up"
 msgstr "Configurar"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Message appearance"
-msgid "Appearance"
-msgstr "Apariencia de los mensajes"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Reading"
@@ -10534,13 +9423,6 @@ msgstr "Lectura"
 msgid "Composing"
 msgstr "Redacción"
 
-#. The tab of General settings for language, startup and notifications.
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "System"
-msgctxt "settings tab"
-msgid "System"
-msgstr "Sistema"
 
 #: ui/dialogs/settings-dialog.slint
 msgctxt "list density"
@@ -10660,7 +9542,7 @@ msgstr "30 segundos"
 #: ui/dialogs/settings-dialog.slint
 msgctxt "font"
 msgid "Installed font"
-msgstr ""
+msgstr "Fuente instalada"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Important mail"
@@ -10906,15 +9788,7 @@ msgid "message list density compact comfortable rows preview lines"
 msgstr ""
 "densidad de la lista de mensajes compacta cómoda filas vista previa líneas"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Sidebar"
-msgstr ""
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"sidebar mailboxes show hide more if not empty starred snoozed sent scheduled "
-"archive spam junk trash drafts"
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Inbox behavior"
@@ -10964,21 +9838,8 @@ msgstr "Añadir las invitaciones a mi calendario"
 msgid "Remote images"
 msgstr "Imágenes remotas"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Link: {}"
-msgid "Links"
-msgstr "Enlace: {}"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Remove from Windows"
-msgid "Remove tracking from links"
-msgstr "Quitar de Windows"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "links tracking utm clicks"
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Send new messages from"
@@ -10986,7 +9847,7 @@ msgstr "Enviar mensajes nuevos desde"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Installed font"
-msgstr ""
+msgstr "Fuente instalada"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Write in a new window"
@@ -11041,33 +9902,10 @@ msgstr "Idioma de la interfaz"
 msgid "Time format"
 msgstr "Formato de hora"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "First day"
-msgid "First day of week"
-msgstr "Primer día"
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"first day of week start calendar date pickers message list sunday monday "
-"saturday"
-msgstr ""
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "System settings"
-msgid "System integration"
-msgstr "Configuración del sistema"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Show in"
-msgid "Show tray icon"
-msgstr "Mostrar en"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Minimize to tray on close"
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Keep running in the background"
@@ -11077,25 +9915,12 @@ msgstr "Seguir ejecutándose en segundo plano"
 msgid "Start automatically"
 msgstr "Iniciar automáticamente"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Start minimized to tray"
-msgstr ""
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Keep running in the background"
-msgid "Start in the background"
-msgstr "Seguir ejecutándose en segundo plano"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Default email app"
 msgstr "Aplicación de correo predeterminada"
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"system integration tray icon notification area close window minimized start "
-"automatically default email app mailto links"
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Sync and notifications"
@@ -11134,9 +9959,6 @@ msgstr ""
 "cuentas perfiles personal trabajo colores proveedores gmail outlook imap "
 "pop3 jmap caldav carddav correo historial servidor oauth seguridad firmas"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "signature separator line dashes --"
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -11392,11 +10214,6 @@ msgstr "Pequeñas"
 msgid "Minimal"
 msgstr "Mínimo"
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"Choose when the sidebar shows each mailbox, in every account. The Inbox "
-"always shows, and so does the mailbox you have open."
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "DEFAULT"
@@ -11492,12 +10309,6 @@ msgstr ""
 "Desactivadas de forma predeterminada para bloquear píxeles de seguimiento y "
 "reducir el uso de memoria."
 
-#. "utm_source" is part of web addresses; it stays as it is.
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"Links in mail open and copy without the codes senders add to track clicks, "
-"such as utm_source."
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Replies and forwards still go from the address the message reached."
@@ -11517,13 +10328,12 @@ msgstr ""
 msgid ""
 "Any font on this device. Readers who don't have it see a similar one of "
 "their own."
-msgstr ""
+msgstr "Cualquier fuente de este dispositivo. Los lectores que no la tengan verán una similar de las suyas."
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Choose a model first."
 msgid "Choose a font"
-msgstr "Elige primero un modelo."
+msgstr "Elige una fuente"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "New messages, replies and forwards start at this size."
@@ -11614,57 +10424,12 @@ msgstr "Sigue la convención de tu región, por ejemplo {}."
 msgid "Times appear as {}."
 msgstr "Las horas se muestran como {}."
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Follow your region, for example {}."
-msgid "Follow your region, which starts weeks on {}."
-msgstr "Sigue la convención de tu región, por ejemplo {}."
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Weeks start on this day in the calendar, date pickers and message list."
-msgstr ""
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Starts Flectar Mail in the system tray when you sign in."
-msgid "Keeps a Flectar Mail icon in the system tray with the unread count."
-msgstr "Inicia Flectar Mail en la bandeja del sistema al iniciar sesión."
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Closing the window hides Flectar Mail while mail continues syncing."
-msgid ""
-"Closing the window hides Flectar Mail while mail continues syncing. Quit "
-"from the tray menu stops the app."
-msgstr ""
-"Al cerrar la ventana, Flectar Mail se oculta mientras el correo sigue "
-"sincronizándose."
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Closing the window hides Flectar Mail while mail continues syncing."
-msgid ""
-"Closing the window hides Flectar Mail while mail continues syncing. Open "
-"Flectar Mail again to bring its window back."
-msgstr ""
-"Al cerrar la ventana, Flectar Mail se oculta mientras el correo sigue "
-"sincronizándose."
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Disabled by default; also listed in your system's startup apps."
-msgid ""
-"Opens Flectar Mail when you sign in. It's also listed in your system's "
-"startup apps."
-msgstr ""
-"Desactivado de forma predeterminada; también aparece en las aplicaciones de "
-"inicio del sistema."
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"When Flectar Mail starts automatically, its window stays closed while mail "
-"syncs. Opening it yourself always shows the window."
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Email links in browsers and other apps open in Flectar Mail."
@@ -12140,12 +10905,6 @@ msgstr "Eliminar perfil"
 msgid "Add Gmail"
 msgstr "Añadir Gmail"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "For Gmail with an app password, use Connect another provider."
-msgid "For Gmail with an app password, use Add mail account."
-msgstr ""
-"Para Gmail con una contraseña de aplicación, usa Conectar otro proveedor."
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Add Outlook"
@@ -12163,11 +10922,6 @@ msgstr "Cancelar inicio de sesión"
 msgid "Couldn't check mail · Retrying automatically"
 msgstr "No se pudo buscar correo · Reintentando automáticamente"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Connected · Gmail"
-msgid "Connected · Shared mailbox"
-msgstr "Conectado · Gmail"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Connected · Gmail"
@@ -12178,10 +10932,9 @@ msgid "Connected · JMAP"
 msgstr "Conectado · JMAP"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Connected · Gmail"
 msgid "Connected · Exchange"
-msgstr "Conectado · Gmail"
+msgstr "Conectado · Exchange"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Connected without encryption · POP3"
@@ -12219,12 +10972,6 @@ msgstr "Conectado · IMAP + SMTP"
 msgid "Account status: {}"
 msgstr "Estado de la cuenta: {}"
 
-#. A shared mailbox names the account whose sign-in opens it.
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Opened {}"
-msgid "Opened with {}"
-msgstr "Se abrió {}"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Reconnect"
@@ -12420,25 +11167,9 @@ msgstr "Qué carpetas se muestran en la barra lateral y se sincronizan"
 msgid "Which folders show in the sidebar"
 msgstr "Qué carpetas se muestran en la barra lateral"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Shared lock"
-msgid "Shared mailboxes"
-msgstr "Bloqueo compartido"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Mailboxes your organization shares with you, such as a team's"
-msgstr ""
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Add…"
-msgstr ""
 
-#: ui/dialogs/settings-dialog.slint ui/shared-mailboxes.slint
-#, fuzzy
-#| msgid "Add email"
-msgid "Add a shared mailbox"
-msgstr "Añadir correo"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Sync contacts with your Google account."
@@ -12502,13 +11233,6 @@ msgstr ""
 "Avanzado: usa tu propio registro de aplicación de Gmail o Microsoft en este "
 "dispositivo."
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Advanced: use your own Gmail or Microsoft desktop app registration."
-msgid "Advanced: use your own Microsoft app registration."
-msgstr ""
-"Avanzado: usa tu propio registro de aplicación de escritorio de Gmail o "
-"Microsoft."
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Custom desktop app credentials are configured."
@@ -12562,13 +11286,6 @@ msgstr ""
 "Consulta lo que Flectar Mail almacena localmente y gestiona los datos de "
 "este dispositivo."
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"Mail you imported or moved to this device. It is kept only here, so export "
-"it to keep a copy elsewhere."
-msgstr ""
-"Correo que importaste o moviste a este dispositivo. Solo se guarda aquí, así "
-"que expórtalo para conservar una copia en otro lugar."
 
 #: ui/dialogs/settings-dialog.slint
 msgid "One message"
@@ -12646,13 +11363,6 @@ msgstr ""
 "Elimina de este dispositivo las cuentas, el correo descargado, los "
 "calendarios, los contactos, las preferencias y las credenciales."
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"Mail on this device and the mail of any POP3 account are stored only here. "
-"Nothing is deleted from Gmail, Outlook, or IMAP servers."
-msgstr ""
-"El correo de este dispositivo y el de cualquier cuenta POP3 solo se guardan "
-"aquí. No se elimina nada de los servidores de Gmail, Outlook o IMAP."
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -12723,16 +11433,7 @@ msgstr "Atajos de teclado"
 msgid "Move through mail without leaving the keyboard."
 msgstr "Muévete por el correo sin apartar las manos del teclado."
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Keyboard shortcuts"
-msgid "Single-key shortcuts"
-msgstr "Atajos de teclado"
 
-#. The keys are A and S in every language.
-#: ui/dialogs/settings-dialog.slint
-msgid "Act on mail with one key, such as A to archive or S to star."
-msgstr ""
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Compose a new message"
@@ -12758,22 +11459,12 @@ msgstr "Buscar correo nuevo en todas las cuentas"
 msgid "Search mail"
 msgstr "Buscar correo"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Mark as unread"
-msgid "Mark as read or unread"
-msgstr "Marcar como no leído"
 
 #: ui/dialogs/settings-dialog.slint ui/views/mail-list-pane.slint
 #: ui/views/mail-reading-pane.slint
 msgid "Mark as unread"
 msgstr "Marcar como no leído"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Remove star"
-msgid "Star or remove star"
-msgstr "Quitar destacado"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Move to a folder"
@@ -13030,7 +11721,7 @@ msgstr "Usa JMAP para sincronizar y enviar correo, con detección automática."
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Uses Exchange Web Services on your organization's Exchange Server."
-msgstr ""
+msgstr "Usa Exchange Web Services en el Exchange Server de tu organización."
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -13048,10 +11739,9 @@ msgid "name@example.com"
 msgstr "nombre@ejemplo.com"
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
-#, fuzzy
 #| msgid "Email address"
 msgid "Email address or DOMAIN\\name"
-msgstr "Dirección de correo"
+msgstr "Dirección de correo o DOMINIO\\name"
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
 msgid "Password, app password, or API token"
@@ -13081,7 +11771,7 @@ msgstr "JMAP"
 #. The longest label, kept whole in one row.
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
 msgid "Exchange"
-msgstr ""
+msgstr "Exchange"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Server address · Optional"
@@ -13092,7 +11782,6 @@ msgid "Discovered from your email domain"
 msgstr "Se detecta a partir de tu dominio de correo"
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
-#, fuzzy
 #| msgid ""
 #| "For Proton Bridge, export its certificate from Bridge settings and import "
 #| "it here. Only trust certificates from your server administrator. Server "
@@ -13101,11 +11790,7 @@ msgid ""
 "If your organization signs its servers' certificates itself, import its "
 "certificate here. Only trust certificates from your server administrator. "
 "Server names and expiry dates are still checked."
-msgstr ""
-"Para Proton Bridge, exporta su certificado desde los ajustes de Bridge e "
-"impórtalo aquí. Confía solo en certificados del administrador de tu "
-"servidor. Se siguen comprobando los nombres del servidor y las fechas de "
-"caducidad."
+msgstr "Si tu organización firma ella misma los certificados de sus servidores, importa aquí su certificado. Confía solo en certificados del administrador de tu servidor. Se siguen comprobando los nombres de los servidores y las fechas de caducidad."
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
 msgid "POP3 server"
@@ -13213,15 +11898,6 @@ msgstr ""
 "contactos, preferencias y credenciales que Flectar Mail almacena en este "
 "dispositivo."
 
-#: ui/dialogs/settings-dialog.slint
-msgid ""
-"Mail on this device and the mail of any POP3 account are stored only here "
-"and will be deleted. Mail and events on Gmail, Outlook, and IMAP servers "
-"will not be deleted."
-msgstr ""
-"El correo de este dispositivo y el de cualquier cuenta POP3 solo se guardan "
-"aquí y se eliminarán. El correo y los eventos de los servidores de Gmail, "
-"Outlook e IMAP no se eliminarán."
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -13274,9 +11950,6 @@ msgstr "Retirar el consentimiento"
 msgid "Delete mail on this device?"
 msgstr "¿Eliminar el correo de este dispositivo?"
 
-#: ui/dialogs/settings-dialog.slint
-msgid "Delete this mail and its folders from this device."
-msgstr "Eliminar este correo y sus carpetas de este dispositivo."
 
 #: ui/dialogs/settings-dialog.slint
 msgid "It exists only here. Export it first to keep a copy."
@@ -13294,17 +11967,6 @@ msgstr "Conservar el correo"
 msgid "Remove account?"
 msgstr "¿Eliminar cuenta?"
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Remove this account and its downloaded mail from this device."
-msgid ""
-"Remove this account and its downloaded mail from this device, with the "
-"shared mailbox it opens."
-msgid_plural ""
-"Remove this account and its downloaded mail from this device, with the {n} "
-"shared mailboxes it opens."
-msgstr[0] "Elimina esta cuenta y su correo descargado de este dispositivo."
-msgstr[1] "Elimina esta cuenta y su correo descargado de este dispositivo."
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Remove this account and its downloaded mail from this device."
@@ -13422,17 +12084,6 @@ msgstr ""
 "Gmail necesita tus claves de aplicación para iniciar sesión en este "
 "dispositivo. Guárdalas para iniciar sesión."
 
-#: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid ""
-#| "Gmail also works without app keys. Close this, choose Connect another "
-#| "provider, and sign in with a Google app password."
-msgid ""
-"Gmail can’t sign in with Google in this copy of the app. To use this account "
-"here, remove it and add it again with a Google app password."
-msgstr ""
-"Gmail también funciona sin claves de aplicación. Cierra esto, elige Conectar "
-"otro proveedor e inicia sesión con una contraseña de aplicación de Google."
 
 #: ui/dialogs/unsubscribe-dialog.slint
 msgid "Could not unsubscribe"
@@ -13551,21 +12202,11 @@ msgstr "No me recuerdes"
 msgid "Date"
 msgstr "Fecha"
 
-#: ui/dialogs/when-dialog.slint
-#, fuzzy
-#| msgid "Choose folders"
-msgid "Choose date"
-msgstr "Elegir carpetas"
 
 #: ui/dialogs/when-dialog.slint
 msgid "Time"
 msgstr "Hora"
 
-#: ui/dialogs/when-dialog.slint
-#, fuzzy
-#| msgid "Choose folders"
-msgid "Choose time"
-msgstr "Elegir carpetas"
 
 #: ui/dialogs/when-dialog.slint
 msgid "Choose a time in the future."
@@ -13591,45 +12232,12 @@ msgstr "Posponer"
 msgid "Pick date and time"
 msgstr "Elegir fecha y hora"
 
-#: ui/event-reminders.slint
-msgid "At the time of the event"
-msgstr "A la hora del evento"
 
-#: ui/event-reminders.slint
-msgid "{n} minute before"
-msgid_plural "{n} minutes before"
-msgstr[0] "{n} minuto antes"
-msgstr[1] "{n} minutos antes"
 
-#: ui/event-reminders.slint
-msgid "{n} hour before"
-msgid_plural "{n} hours before"
-msgstr[0] "{n} hora antes"
-msgstr[1] "{n} horas antes"
 
-#: ui/event-reminders.slint
-msgid "{n} day before"
-msgid_plural "{n} days before"
-msgstr[0] "{n} día antes"
-msgstr[1] "{n} días antes"
 
-#: ui/event-reminders.slint
-msgid "{n} week before"
-msgid_plural "{n} weeks before"
-msgstr[0] "{n} semana antes"
-msgstr[1] "{n} semanas antes"
 
-#: ui/event-reminders.slint
-msgid "{n} minute"
-msgid_plural "{n} minutes"
-msgstr[0] "{n} minuto"
-msgstr[1] "{n} minutos"
 
-#: ui/event-reminders.slint
-msgid "{n} hour"
-msgid_plural "{n} hours"
-msgstr[0] "{n} hora"
-msgstr[1] "{n} horas"
 
 #: ui/folder-roles.slint
 msgid ""
@@ -14101,27 +12709,9 @@ msgid_plural "Show {n} more receipts"
 msgstr[0] "Mostrar una confirmación más"
 msgstr[1] "Mostrar {n} confirmaciones más"
 
-#: ui/shared-mailboxes.slint
-msgid ""
-"Open a mailbox your organization shares with you, such as a team's address. "
-"It signs in with this account."
-msgstr ""
 
-#: ui/shared-mailboxes.slint
-msgid ""
-"This account needs Full Access to the mailbox, and Send As to send from it. "
-"New permissions can take up to an hour to apply."
-msgstr ""
 
-#: ui/shared-mailboxes.slint
-#, fuzzy
-#| msgid "Sending…"
-msgid "Adding…"
-msgstr "Enviando…"
 
-#: ui/shared-mailboxes.slint
-msgid "Add"
-msgstr ""
 
 #: ui/translation.slint
 msgid "Choose a translation service in Settings to translate messages."
@@ -15151,13 +13741,6 @@ msgstr "Posponer…"
 msgid "Remove star"
 msgstr "Quitar destacado"
 
-#. Read out first for an unread message, as its dot comes first in the row.
-#: ui/views/mail-list-pane.slint
-#, fuzzy
-#| msgid "Unread"
-msgctxt "state of one message"
-msgid "Unread"
-msgstr "No leídos"
 
 #: ui/views/mail-list-pane.slint
 msgid "Profile: {}"
@@ -15271,12 +13854,6 @@ msgstr "Cerrar mensaje"
 msgid "May have gone out. Check Sent first."
 msgstr "Puede que haya salido. Comprueba Enviados primero."
 
-#. The send is tried again later. {} says why it hasn't gone out yet.
-#: ui/views/mail-reading-pane.slint
-#, fuzzy
-#| msgid "Not sent: {}"
-msgid "Not sent yet: {}"
-msgstr "No enviado: {}"
 
 #: ui/views/mail-reading-pane.slint
 msgid "Not sent: {}"
@@ -15358,11 +13935,6 @@ msgstr "Cambiar el recordatorio…"
 msgid "Remind me if no reply…"
 msgstr "Recuérdame si no hay respuesta…"
 
-#: ui/views/mail-reading-pane.slint
-#, fuzzy
-#| msgid "Create rule…"
-msgid "Create event…"
-msgstr "Crear regla…"
 
 #: ui/views/mail-reading-pane.slint
 msgid "Unsubscribe…"
@@ -15496,18 +14068,7 @@ msgstr "El mensaje tal como llegó"
 msgid "Save…"
 msgstr "Guardar…"
 
-#. A picture in the message, opened or saved like an attachment.
-#: ui/views/mail-reading-pane.slint
-#, fuzzy
-#| msgid "Open message"
-msgid "Open image"
-msgstr "Abrir mensaje"
 
-#: ui/views/mail-reading-pane.slint
-#, fuzzy
-#| msgid "Remove image"
-msgid "Save image"
-msgstr "Quitar imagen"
 
 #: ui/views/mail-reading-pane.slint
 msgid "Copy selected text"
@@ -15642,7 +14203,7 @@ msgstr "Conecta mediante JMAP para sincronizar y enviar correo."
 #: ui/views/onboarding-view.slint
 msgid ""
 "Connect to your organization's Exchange Server through Exchange Web Services."
-msgstr ""
+msgstr "Conecta con el Exchange Server de tu organización mediante Exchange Web Services."
 
 #: ui/views/onboarding-view.slint
 msgid ""
@@ -15670,12 +14231,9 @@ msgstr ""
 "correo."
 
 #: ui/views/onboarding-view.slint
-#, fuzzy
 #| msgid "Leave blank to discover /.well-known/jmap from your email domain."
 msgid "Leave blank to find it with Autodiscover from your email domain."
-msgstr ""
-"Déjalo vacío para detectar /.well-known/jmap a partir de tu dominio de "
-"correo."
+msgstr "Déjalo en blanco para detectarlo con Autodiscover a partir de tu dominio de correo."
 
 #: ui/window-chrome.slint
 msgid "Restore"
@@ -17163,3 +15721,124 @@ msgstr "Abrir imagen"
 #: ui/views/mail-reading-pane.slint
 msgid "Save image"
 msgstr "Guardar imagen"
+
+msgid "Address books"
+msgstr "Libretas de direcciones"
+
+msgid ""
+"The address books on this account's server. New contacts go to the default "
+"one, and contacts only in address books that don't sync stay on the server."
+msgstr ""
+"Las libretas de direcciones en el servidor de esta cuenta. Los contactos "
+"nuevos se guardan en la predeterminada, y los contactos que solo están en "
+"libretas que no se sincronizan permanecen en el servidor."
+
+msgid "Reading the address books…"
+msgstr "Leyendo las libretas de direcciones…"
+
+msgctxt "address book"
+msgid "Default"
+msgstr "Predeterminada"
+
+msgid "Shared"
+msgstr "Compartida"
+
+msgid "Actions for {}"
+msgstr "Acciones para {}"
+
+msgid "No address books"
+msgstr "No hay libretas de direcciones"
+
+msgid "New address book"
+msgstr "Nueva libreta de direcciones"
+
+msgid "Rename…"
+msgstr "Renombrar…"
+
+msgctxt "address book"
+msgid "Make default"
+msgstr "Hacer predeterminada"
+
+msgid "JMAP contacts sync enabled."
+msgstr "Sincronización de contactos por JMAP activada."
+
+msgid "JMAP contacts sync paused."
+msgstr "Sincronización de contactos por JMAP pausada."
+
+msgid "Could not update JMAP contacts sync: {}"
+msgstr "No se pudo actualizar la sincronización de contactos por JMAP: {}"
+
+msgid "Contacts now sync over JMAP."
+msgstr "Los contactos ahora se sincronizan por JMAP."
+
+msgid "Could not switch contacts to JMAP: {}"
+msgstr "No se pudo cambiar los contactos a JMAP: {}"
+
+msgid "Could not read the address books: {}"
+msgstr "No se pudieron leer las libretas de direcciones: {}"
+
+msgid "Could not create the address book: {}"
+msgstr "No se pudo crear la libreta de direcciones: {}"
+
+msgid "Could not rename the address book: {}"
+msgstr "No se pudo renombrar la libreta de direcciones: {}"
+
+msgid "Could not delete the address book: {}"
+msgstr "No se pudo eliminar la libreta de direcciones: {}"
+
+msgid "Could not sync the address book: {}"
+msgstr "No se pudo sincronizar la libreta de direcciones: {}"
+
+msgid "Could not stop syncing the address book: {}"
+msgstr "No se pudo detener la sincronización de la libreta de direcciones: {}"
+
+msgid "Could not make the address book the default: {}"
+msgstr "No se pudo hacer predeterminada la libreta de direcciones: {}"
+
+msgid "The server kept its default address book."
+msgstr "El servidor conservó su libreta de direcciones predeterminada."
+
+msgid "Couldn't check this folder"
+msgstr "No se pudo comprobar esta carpeta"
+
+msgid "Rename address book"
+msgstr "Renombrar libreta de direcciones"
+
+msgid "Delete address book?"
+msgstr "¿Eliminar libreta de direcciones?"
+
+msgid ""
+"Delete “{}” and its contacts from the server, for everyone it's shared with "
+"too? Contacts also in another address book stay there. This can't be undone."
+msgstr ""
+"¿Eliminar «{}» y sus contactos del servidor, también para quienes la tienen "
+"compartida? Los contactos que también están en otra libreta se conservan "
+"allí. Esta acción no se puede deshacer."
+
+msgid ""
+"Delete “{}” and its contacts from the server? Contacts also in another "
+"address book stay there. This can't be undone."
+msgstr ""
+"¿Eliminar «{}» y sus contactos del servidor? Los contactos que también están"
+" en otra libreta se conservan allí. Esta acción no se puede deshacer."
+
+msgid "Enter a new name for this address book."
+msgstr "Introduce un nombre nuevo para esta libreta de direcciones."
+
+msgid "Create an address book in “{}”."
+msgstr "Crear una libreta de direcciones en «{}»."
+
+msgid "Create address book"
+msgstr "Crear libreta de direcciones"
+
+msgid "From this account's JMAP server"
+msgstr "Del servidor JMAP de esta cuenta"
+
+msgid "Switch to JMAP"
+msgstr "Cambiar a JMAP"
+
+msgid "Address books of {}"
+msgstr "Libretas de direcciones de {}"
+
+msgid "Open to see the files inside."
+msgstr "Abre para ver los archivos que contiene."

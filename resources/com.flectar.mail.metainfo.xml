@@ -61,6 +61,9 @@
   <!-- Every published release, newest first. Preparing a release adds its
        entry here; packaging dates an unlisted version from its source. -->
   <releases>
+    <release version="0.1.2" date="2026-12-16" type="stable">
+      <url type="details">https://github.com/flectar/mail/releases/tag/v0.1.2</url>
+    </release>
     <release version="0.1.1" date="2026-12-15" type="stable">
       <url type="details">https://github.com/flectar/mail/releases/tag/v0.1.1</url>
     </release>
