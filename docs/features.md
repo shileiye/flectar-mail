@@ -755,10 +755,11 @@ macOS asks you to confirm the change.
 ## Calendar, contacts, and files
 
 Mail, calendars, and contacts sit side by side, synced over Google, Microsoft,
-CalDAV, and CardDAV. Mailbox and calendar data are stored locally, so synced
-data stays useful without a connection. Saving an event on a Google, Microsoft
-or CalDAV calendar changes only what you edited, so its time zone, its guests'
-details, its alarms and what other calendar apps keep in it stay as they were.
+CalDAV, CardDAV, and JMAP. Mailbox and calendar data are stored locally, so
+synced data stays useful without a connection. Saving an event on a Google,
+Microsoft or CalDAV calendar changes only what you edited, so its time zone,
+its guests' details, its alarms and what other calendar apps keep in it stay
+as they were.
 Besides the events you make here, you can edit the appointments in CalDAV and
 Google calendars you may write to, and the meetings you organize in your own
 CalDAV calendars. Invitations from others, events in a calendar you can only
@@ -813,12 +814,28 @@ in, or says it's no longer on this device.
 
 The Files view browses JMAP and WebDAV storage, searches mail attachments, keeps
 files offline, and previews PDFs, images and text.
-[Contacts and CardDAV](carddav-contacts.md) describes how contacts are stored
-and synced. To sync an account's contacts with a CardDAV server, open its card
-in Settings → Accounts and choose **Connect** under Contacts. A Gmail account
-that signs in with Google can sync its Google Contacts instead. Choose
+
+Outlook sometimes sends a message's files packed in one `winmail.dat`
+attachment. Opening the message unpacks it, up to 16 MB in all, and lists the
+files inside in its place with their own names and types, so they open,
+preview, forward and show in the Files view like any other. A larger one says
+**Open to see the files inside** until you open it, and one with no files
+inside, such as one that only carries formatting, stays a file.
+
+[Contacts, CardDAV and JMAP](carddav-contacts.md) describes how contacts are
+stored and synced. To sync an account's contacts with a CardDAV server, open its
+card in Settings → Accounts and choose **Connect** under Contacts. A Gmail
+account that signs in with Google can sync its Google Contacts instead. Choose
 **Connect Google Contacts** there and allow contacts access when Google asks in
 the browser.
+
+A JMAP account whose server offers contacts syncs them with nothing to set up,
+and the **Contacts** switch on its card turns that off on this device.
+**Address books** next to it lists the account's address books on the server.
+Choose which ones sync, make one the default for new contacts, or create,
+rename and delete them. An account that already syncs its contacts over CardDAV
+keeps doing so until you choose **Switch to JMAP** there, which moves them
+without making copies.
 
 To bring contacts from another address book, a phone or Google Contacts,
 export them there as a vCard file and choose **Import contacts…** in the menu
@@ -912,13 +929,17 @@ The composer's toolbar sets the font, size and color of text, a highlight
 behind it, and how each paragraph lines up, next to bold, italic, underline,
 strikethrough, lists, quotes, inline code and links. The font is **Default**,
 which names none so that each reader sees their own, as with plain text, or
-serif or fixed width. Sizes are small, normal, large or huge. Text color and
-highlight each offer 64 colors, and **Automatic** or **No highlight** takes a
-color off. New messages, replies and forwards start in the font and size set in
-Settings → General → Composing. **Remove formatting** returns the selection
-to that style and keeps its links and alignment. From the keyboard,
-Ctrl+Shift+L, Ctrl+Shift+E and Ctrl+Shift+R align paragraphs left, center and
-right, and Ctrl+\\ removes formatting (Command instead of Ctrl on a Mac).
+serif or fixed width. On a desktop it can also be any font installed there,
+which **Installed fonts…** finds by its name. A message names an installed font
+together with a sans-serif, serif or monospace family, so readers who don't
+have it see a similar font of their own. Sizes are small, normal, large or
+huge. Text color and highlight each offer 64 colors, and **Automatic** or **No
+highlight** takes a color off. New messages, replies and forwards start in the
+font and size set in Settings → General → Composing. **Remove formatting**
+returns the selection to that style and keeps its links and alignment. From
+the keyboard, Ctrl+Shift+L, Ctrl+Shift+E and Ctrl+Shift+R align paragraphs
+left, center and right, and Ctrl+\\ removes formatting (Command instead of
+Ctrl on a Mac).
 
 Text pasted from web pages, documents and other messages keeps the formatting
 the composer has: bold and the other marks, links, lists, quotes, headings,
