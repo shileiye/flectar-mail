@@ -1,0 +1,53 @@
+name: Manual release from built artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Run whose artifacts are published
+        required: true
+        type: string
+      tag:
+        description: Existing tag to release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish release without macOS
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+      - name: Download built packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          pattern: flectar-mail-*
+          path: release-assets
+      - name: Prepare release downloads
+        env:
+          RELEASE_VERSION: 0.1.2
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FLECTAR_SKIP_MACOS: "1"
+        run: python3 scripts/prepare-release.py
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          tag="$RELEASE_TAG"
+          gh release create "$tag" --verify-tag --draft \
+            --title "Flectar Mail ${tag#v}" --notes-file release-notes.md --generate-notes
+          gh release upload "$tag" dist/* --clobber
+          gh release edit "$tag" --draft=false --prerelease=false --latest=true

@@ -50,6 +50,12 @@ def prepare(source: Path, destination: Path, version: str, repository: str, date
         ("flectar-mail-ios-arm64", "flectar-mail-ios-arm64.ipa", ios_release.ipa_name(version)),
         ("flectar-mail-android-signed-arm64", "flectar-mail.apk", f"flectar-mail-{version}-android-arm64.apk"),
     )
+    # A fork may have no macOS arm64 runner. Its release can omit the macOS
+    # downloads when FLECTAR_SKIP_MACOS is set, while every other platform
+    # still gets the same verified staging and checksums.
+    if os.environ.get("FLECTAR_SKIP_MACOS") == "1":
+        packages = tuple(p for p in packages if "macos" not in p[0])
+
     # Validate every input before copying anything; unrelated benchmark files
     # are intentionally excluded from the public downloads.
     selected = []
@@ -75,6 +81,7 @@ def prepare(source: Path, destination: Path, version: str, repository: str, date
 
 
 def release_notes(version: str) -> str:
+    skip_macos = os.environ.get("FLECTAR_SKIP_MACOS") == "1"
     android = (
         "An Android arm64 APK (Android 8.0+) is included. "
         "Starting with beta 1, previews and stable releases share one signing "
@@ -83,10 +90,23 @@ def release_notes(version: str) -> str:
         "Android OAuth requires separate registrations tied to the APK signing "
         "identity; desktop keys alone do not enable it.\n"
     )
-    return (
+    intro = (
+        "Desktop builds for Linux and Windows on x64 and arm64. Linux testers "
+        "can choose AppImage, Debian, RPM, or Flatpak on either architecture."
+        if skip_macos else
         "Desktop builds for Linux and Windows on x64 and arm64, and macOS Apple "
         "silicon and Intel. Linux testers can choose AppImage, Debian, RPM, or "
-        "Flatpak on either architecture.\n\n"
+        "Flatpak on either architecture."
+    )
+    macos_note = (
+        ""
+        if skip_macos else
+        "Windows downloads are unsigned. macOS downloads are ad-hoc signed, "
+        "not Developer ID signed or notarized; OS security prompts are expected. "
+        "macOS requires version 14 or later. Updates are installed manually.\n\n"
+    )
+    return (
+        intro + "\n\n"
         "The Debian packages need Debian 12 or later, or Ubuntu 22.04 or later. "
         f"Install one with `sudo apt install ./flectar-mail-{version}-linux-x64.deb` "
         "(or `-linux-arm64.deb`).\n\n"
@@ -102,9 +122,7 @@ def release_notes(version: str) -> str:
         "Gmail and Outlook sign-in require a bundled OAuth registration or your own "
         "keys in **Sign-in settings** on the welcome screen. IMAP/SMTP and JMAP "
         "do not require Google or Microsoft app keys. Provider policies still apply.\n\n"
-        "Windows downloads are unsigned. macOS downloads are ad-hoc signed, "
-        "not Developer ID signed or notarized; OS security prompts are expected. "
-        "macOS requires version 14 or later. Updates are installed manually.\n\n"
+        + macos_note +
         "Download the installer for your platform, or use a ZIP for manual "
         "installation. The preview Flatpak is a sideloaded bundle and does not "
         "receive Flathub updates yet; close-to-tray is disabled in that package. "
