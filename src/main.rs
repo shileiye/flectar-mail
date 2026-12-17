@@ -4423,7 +4423,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let delete_runtime = runtime_for_tasks.clone();
         let delete_app = app.as_weak();
         let fill_for_delete = Rc::clone(&fill_rows);
-        app.global::<TaskUi>().on_delete(move |id| {
+        app.global::<TaskUi>().on_remove_task(move |id| {
             let Some(app) = delete_app.upgrade() else {
                 return;
             };
