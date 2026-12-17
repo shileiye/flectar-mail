@@ -314,9 +314,18 @@ mod tests {
     fn db() -> rusqlite::Connection {
         // Applies the standalone calendar schema, including calendar_015_tasks.
         let c = testutil::calendar_conn();
-        // calendar 5 is the target of the server-upsert test.
+        // A calendar must belong to a connection of the same account (trigger
+        // calendar_connection_account_insert). Calendar 5 is the target of the
+        // server-upsert test.
         c.execute(
-            "INSERT INTO calendars (id, account_id, url) VALUES (5, 1, 'https://dav.example/tasks/')",
+            "INSERT INTO calendar_connections (id, account_id, kind, base_url) \
+             VALUES (9, 1, 'generic', 'https://dav.example/')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO calendars (id, account_id, connection_id, url) \
+             VALUES (5, 1, 9, 'https://dav.example/tasks/')",
             [],
         )
         .unwrap();

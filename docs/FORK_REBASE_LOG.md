@@ -104,7 +104,23 @@
 
 ### 2.5 版本与翻译
 
-（版本升级时填写；任务 UI 未新增 i18n 字符串，故 es/ru 门禁不受影响。）
+- 版本 0.1.2 → 0.1.3：`Cargo.toml`、`Cargo.lock`（flectar-mail 包）、
+  `platform/android/Cargo.lock`、`platform/ohos/shell/AppScope/app.json5`
+  （versionName 0.1.3 / versionCode 1039999）、
+  `resources/com.flectar.mail.metainfo.xml`（顶部新增 0.1.3 release，日期 2026-12-17）。
+- `scripts/release-metadata.py` 校验输出：version=0.1.3 / native_version=0.1.3 /
+  msix_version=1.103.9999.0 / prerelease=false。
+- 任务 UI 文案用普通字符串，**未新增 i18n 字符串**，因此 pot 未变，tag 时的 es/ru 完整度门禁
+  不受影响。若上游改了 pot，仍按既有流程补齐 es/ru（见 F9）。
+
+---
+
+## 4. 服务端（同步服务器）
+
+- 经确认：本次**仅合并客户端上游**，`server/` 作为部署副本，不做上游合并。
+- 群晖任务走 CalDAV 直连，不经自建同步服务器，因此服务端**无功能性改造**；按要求
+  「与本次改造无关的 server 代码不要修改」，仅按「客户端+服务端都发」的计划做版本号递进
+  并发版（0.0.1 → 0.0.2，如发版时确认）。
 
 ---
 
