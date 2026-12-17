@@ -363,10 +363,13 @@ mod tests {
     use crate::caldav::http::DavResponse;
     use std::sync::Mutex;
 
+    // (method, url, headers) recorded for each request.
+    type SeenRequest = (String, String, Vec<(String, String)>);
+
     #[derive(Default)]
     struct RecordingTransport {
         responses: Mutex<Vec<DavResponse>>,
-        seen: Mutex<Vec<(String, String, Vec<(String, String)>)>>,
+        seen: Mutex<Vec<SeenRequest>>,
     }
 
     impl RecordingTransport {
