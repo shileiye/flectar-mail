@@ -46,17 +46,16 @@ fn unfold(text: &str) -> Vec<Cow<'_, str>> {
     let mut out: Vec<Cow<'_, str>> = Vec::new();
     for line in text.split('\n') {
         let line = line.strip_suffix('\r').unwrap_or(line);
-        if let Some((indent, rest)) = line.split_once(' ') {
-            if indent.is_empty()
-                && out
-                    .last()
-                    .is_some_and(|prev| !prev.is_empty() && !prev.starts_with([' ', '\t']))
-            {
-                let mut owned = out.pop().unwrap().into_owned();
-                owned.push_str(rest);
-                out.push(Cow::Owned(owned));
-                continue;
-            }
+        if let Some((indent, rest)) = line.split_once(' ')
+            && indent.is_empty()
+            && out
+                .last()
+                .is_some_and(|prev| !prev.is_empty() && !prev.starts_with([' ', '\t']))
+        {
+            let mut owned = out.pop().unwrap().into_owned();
+            owned.push_str(rest);
+            out.push(Cow::Owned(owned));
+            continue;
         }
         if line.starts_with([' ', '\t'])
             && let Some(prev) = out.last_mut()
@@ -71,7 +70,10 @@ fn unfold(text: &str) -> Vec<Cow<'_, str>> {
     out
 }
 
-fn split_prop(line: &str) -> Option<(&str, Vec<(String, String)>, &str)> {
+/// One parsed iCalendar content line: key, parameters, value.
+type Property<'a> = (&'a str, Vec<(String, String)>, &'a str);
+
+fn split_prop(line: &str) -> Option<Property<'_>> {
     let (left, value) = line.split_once(':')?;
     let mut segments = left.split(';');
     let key = segments.next()?;

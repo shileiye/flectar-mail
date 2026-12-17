@@ -4241,6 +4241,268 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         }
     });
 
+    // ---- CalDAV task list UI (fork change C9) -----------------------------
+    // A self-contained bridge over the TaskUi global. The task's account is
+    // the first connected account; a real deployment with several accounts
+    // can extend the picker later without touching the core protocol layer.
+    {
+        let app_weak = app.as_weak();
+        let inbox_for_tasks = Rc::clone(&state);
+        let runtime_for_tasks = runtime.clone();
+        let task_account = Rc::new(Cell::new(0i64));
+
+        // Convert core tasks to the Slint rows, fetching task-list names from
+        // the calendar state where available.
+        let fill_rows = Rc::new(
+            move |app: &AppWindow, tasks: Vec<flectar_mail_core::models::CalendarTask>| {
+                use slint::Model;
+                let rows: Vec<CalendarTaskRow> = tasks
+                    .into_iter()
+                    .map(|task| {
+                        let due_label = task.due_at.map_or_else(String::new, |ms| {
+                            chrono::DateTime::<chrono::Utc>::from_timestamp_millis(ms)
+                                .map(|d| d.format("%Y-%m-%d").to_string())
+                                .unwrap_or_default()
+                        });
+                        let detail = task.description.clone().unwrap_or_default();
+                        CalendarTaskRow {
+                            id: task.id,
+                            uid: task.uid.into(),
+                            title: task.summary.clone().unwrap_or_default().into(),
+                            detail: detail.into(),
+                            status: task.status.clone().into(),
+                            due_label: due_label.into(),
+                            completed: task.status.eq_ignore_ascii_case("COMPLETED"),
+                            editable: task.editable,
+                            calendar: String::new().into(),
+                        }
+                    })
+                    .collect();
+                let model = Rc::new(slint::VecModel::from(rows));
+                app.global::<TaskUi>()
+                    .set_tasks(slint::ModelRc::from(model));
+            },
+        );
+
+        let fill_for_open = Rc::clone(&fill_rows);
+        let open_inbox = Rc::clone(&inbox_for_tasks);
+        let open_runtime = runtime_for_tasks.clone();
+        let open_account = Rc::clone(&task_account);
+        let open_app = app.as_weak();
+        app.on_calendar_open_tasks(move || {
+            let Some(app) = open_app.upgrade() else {
+                return;
+            };
+            let state = open_inbox.borrow();
+            let Some(core) = state.core.clone() else {
+                return;
+            };
+            let Some(account_id) = state.connected_accounts.first().map(|a| a.id) else {
+                return;
+            };
+            drop(state);
+            open_account.set(account_id);
+            let weak = app.as_weak();
+            let fill = Rc::clone(&fill_for_open);
+            open_runtime.spawn(async move {
+                // Pull tasks from Synology/other CalDAV servers on open.
+                let _ = core.sync_tasks(account_id).await;
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                let _ = weak.upgrade_in_event_loop(move |app| {
+                    fill(&app, tasks);
+                    app.global::<TaskUi>().set_status("".into());
+                    app.global::<TaskUi>().set_open(true);
+                });
+            });
+        });
+
+        let close_app = app.as_weak();
+        app.global::<TaskUi>().on_close(move || {
+            if let Some(app) = close_app.upgrade() {
+                app.global::<TaskUi>().set_open(false);
+            }
+        });
+
+        let refresh_inbox = Rc::clone(&inbox_for_tasks);
+        let refresh_runtime = runtime_for_tasks.clone();
+        let refresh_account = Rc::clone(&task_account);
+        let refresh_app = app.as_weak();
+        let fill_for_refresh = Rc::clone(&fill_rows);
+        app.global::<TaskUi>().on_refresh(move || {
+            let Some(app) = refresh_app.upgrade() else {
+                return;
+            };
+            let Some(core) = refresh_inbox.borrow().core.clone() else {
+                return;
+            };
+            let account_id = refresh_account.get();
+            let weak = app.as_weak();
+            let fill = Rc::clone(&fill_for_refresh);
+            refresh_runtime.spawn(async move {
+                let status = match core.sync_tasks(account_id).await {
+                    Ok((pulled, pushed)) => format!("Synced: {} pulled, {} pushed", pulled, pushed),
+                    Err(error) => format!("Sync error: {}", error),
+                };
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                let _ = weak.upgrade_in_event_loop(move |app| {
+                    fill(&app, tasks);
+                    app.global::<TaskUi>().set_status(status.into());
+                });
+            });
+        });
+
+        let select_app = app.as_weak();
+        app.global::<TaskUi>().on_select(move |id| {
+            if let Some(app) = select_app.upgrade() {
+                app.global::<TaskUi>().set_selected_id(id);
+            }
+        });
+
+        let new_app = app.as_weak();
+        app.global::<TaskUi>().on_new_task(move || {
+            if let Some(app) = new_app.upgrade() {
+                let ui = app.global::<TaskUi>();
+                ui.set_selected_id(0);
+                ui.set_title_input("".into());
+                ui.set_detail_input("".into());
+                ui.set_due_input("".into());
+            }
+        });
+
+        let toggle_inbox = Rc::clone(&inbox_for_tasks);
+        let toggle_runtime = runtime_for_tasks.clone();
+        let toggle_app = app.as_weak();
+        let fill_for_toggle = Rc::clone(&fill_rows);
+        app.global::<TaskUi>().on_toggle_done(move |id, checked| {
+            let Some(app) = toggle_app.upgrade() else {
+                return;
+            };
+            let Some(core) = toggle_inbox.borrow().core.clone() else {
+                return;
+            };
+            let account_id = match task_account.get() {
+                0 => return,
+                id => id,
+            };
+            let status = if checked {
+                "COMPLETED".to_string()
+            } else {
+                "NEEDS-ACTION".to_string()
+            };
+            let patch = flectar_mail_core::models::CreateTaskArgs {
+                account_id,
+                calendar_id: None,
+                summary: String::new(),
+                description: None,
+                status: Some(status),
+                priority: None,
+                due_at: None,
+                due_all_day: false,
+            };
+            let weak = app.as_weak();
+            let fill = Rc::clone(&fill_for_toggle);
+            toggle_runtime.spawn(async move {
+                // A toggle must keep the task's title/due; fetch then patch.
+                let mut args = patch;
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                if let Some(task) = tasks.into_iter().find(|t| t.id == id) {
+                    args.summary = task.summary.unwrap_or_default();
+                    args.description = task.description;
+                    args.due_at = task.due_at;
+                    args.due_all_day = task.due_all_day;
+                    args.calendar_id = task.calendar_id;
+                }
+                let _ = core.update_task(id, args).await;
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                let _ = weak.upgrade_in_event_loop(move |app| {
+                    fill(&app, tasks);
+                });
+            });
+        });
+
+        let delete_inbox = Rc::clone(&inbox_for_tasks);
+        let delete_runtime = runtime_for_tasks.clone();
+        let delete_app = app.as_weak();
+        let fill_for_delete = Rc::clone(&fill_rows);
+        app.global::<TaskUi>().on_delete(move |id| {
+            let Some(app) = delete_app.upgrade() else {
+                return;
+            };
+            let Some(core) = delete_inbox.borrow().core.clone() else {
+                return;
+            };
+            let account_id = task_account.get();
+            let weak = app.as_weak();
+            let fill = Rc::clone(&fill_for_delete);
+            delete_runtime.spawn(async move {
+                let _ = core.delete_task(id).await;
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                let _ = weak.upgrade_in_event_loop(move |app| {
+                    fill(&app, tasks);
+                    app.global::<TaskUi>().set_selected_id(0);
+                });
+            });
+        });
+
+        let save_inbox = Rc::clone(&inbox_for_tasks);
+        let save_runtime = runtime_for_tasks.clone();
+        let save_app = app.as_weak();
+        let fill_for_save = Rc::clone(&fill_rows);
+        app.global::<TaskUi>().on_save(move || {
+            let Some(app) = save_app.upgrade() else {
+                return;
+            };
+            let Some(core) = save_inbox.borrow().core.clone() else {
+                return;
+            };
+            let account_id = match task_account.get() {
+                0 => return,
+                id => id,
+            };
+            let ui = app.global::<TaskUi>();
+            let selected = ui.get_selected_id();
+            let title = ui.get_title_input().to_string();
+            let detail_text = ui.get_detail_input().to_string();
+            let due_text = ui.get_due_input().to_string();
+            let description = if detail_text.is_empty() {
+                None
+            } else {
+                Some(detail_text)
+            };
+            let due_at = chrono::NaiveDate::parse_from_str(&due_text, "%Y-%m-%d")
+                .ok()
+                .and_then(|d| d.and_hms_opt(0, 0, 0))
+                .map(|d| d.and_utc().timestamp_millis());
+            let weak = app.as_weak();
+            let fill = Rc::clone(&fill_for_save);
+            save_runtime.spawn(async move {
+                let args = flectar_mail_core::models::CreateTaskArgs {
+                    account_id,
+                    calendar_id: None,
+                    summary: title,
+                    description,
+                    status: None,
+                    priority: None,
+                    due_at,
+                    due_all_day: due_at.is_some(),
+                };
+                if selected > 0 {
+                    let _ = core.update_task(selected, args).await;
+                } else {
+                    let _ = core.create_task(args).await;
+                }
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                let _ = weak.upgrade_in_event_loop(move |app| {
+                    fill(&app, tasks);
+                    app.global::<TaskUi>().set_selected_id(0);
+                    app.global::<TaskUi>().set_title_input("".into());
+                    app.global::<TaskUi>().set_detail_input("".into());
+                    app.global::<TaskUi>().set_due_input("".into());
+                });
+            });
+        });
+    }
+
     // Blitz wakes Slint only when a decoded image/font resource is ready. A
     // coalesced one-shot gives its message queue time to settle and prevents a
     // renderer feedback loop; unlike the old repeated timer it has no idle

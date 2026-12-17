@@ -559,6 +559,21 @@ export struct CalendarEventRow {
     recurrence_id: string,
 }
 
+// A CalDAV task (VTODO) from a task list such as Synology Calendar.
+// Fork change C8: task-list UI data row, separate from CalendarEventRow.
+export struct CalendarTaskRow {
+    id: int,
+    uid: string,
+    title: string,
+    detail: string,
+    status: string,
+    due_label: string,
+    completed: bool,
+    editable: bool,
+    // The calendar/task-list name this task belongs to.
+    calendar: string,
+}
+
 // A day in the month grid, the mini calendar and the phone's month strip.
 export struct CalendarDay {
     day: string,

@@ -136,7 +136,7 @@ pub async fn pull_collection(
         .read(move |conn| repo::todo::hrefs_for_calendar(conn, calendar_id))
         .await?;
     let server_set: HashSet<&str> = changed.iter().map(|(h, _)| h.as_str()).collect();
-    for (href, _) in &local {
+    for href in local.keys() {
         if !server_set.contains(href.as_str()) {
             removed.push(href.clone());
         }

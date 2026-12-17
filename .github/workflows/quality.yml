@@ -12,6 +12,12 @@ on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
+    # Fork change P3: Apple lints are off by default; opt in explicitly.
+    inputs:
+      include_apple:
+        description: Lint the macOS and iOS targets
+        type: boolean
+        default: false
   workflow_call:
 
 permissions:
@@ -337,10 +343,10 @@ jobs:
         run: cargo clippy -p flectar-mail --features look-windows --locked -- -D warnings
 
   apple:
-    # Main, release tags and dispatched runs lint the Apple targets every time.
-    # A pull request runs apple-lints.yml by itself, and only when it changes
-    # Apple code or the build.
-    if: github.event_name != 'pull_request' && github.event_name != 'schedule'
+    # Fork change P3: Apple targets are not compiled until explicitly asked
+    # for via workflow_dispatch (include_apple). PRs, main pushes and release
+    # tags skip them, so scarce macOS runners never block a fork release.
+    if: github.event_name == 'workflow_dispatch' && inputs.include_apple
     name: Apple lints
     uses: ./.github/workflows/apple-lints.yml
     permissions:

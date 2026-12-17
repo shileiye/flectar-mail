@@ -895,7 +895,10 @@ jobs:
 
   macos:
     needs: metadata
-    if: github.event_name == 'push' || inputs.include_macos
+    # Fork change P1: Apple platforms are not compiled until explicitly
+    # requested via workflow_dispatch (include_macos). Push/tag builds skip
+    # them so fork releases are not blocked by scarce macOS runners.
+    if: github.event_name == 'workflow_dispatch' && inputs.include_macos
     name: macOS application (${{ matrix.name }})
     strategy:
       fail-fast: false
@@ -1074,7 +1077,8 @@ jobs:
 
   ios:
     needs: metadata
-    if: github.event_name == 'push' || inputs.include_ios
+    # Fork change P1: Apple platforms compiled only on explicit request.
+    if: github.event_name == 'workflow_dispatch' && inputs.include_ios
     name: iOS app (arm64, unsigned)
     runs-on: macos-15
     env:
@@ -1129,8 +1133,9 @@ jobs:
       needs.flatpak.result == 'success' && needs.flathub.result == 'success' &&
       needs.windows.result == 'success' &&
       needs.microsoft-store.result == 'success' &&
-      needs.macos.result == 'success' && needs.android.result == 'success' &&
-      needs.ios.result == 'success'
+      (needs.macos.result == 'success' || needs.macos.result == 'skipped') &&
+      needs.android.result == 'success' &&
+      (needs.ios.result == 'success' || needs.ios.result == 'skipped')
     needs: [metadata, quality, linux, rpm, rpm-release, rpm-test, flatpak, flathub, windows, microsoft-store, macos, android, ios]
     runs-on: ubuntu-24.04
     permissions:
@@ -1153,6 +1158,9 @@ jobs:
       - name: Prepare release downloads
         env:
           RELEASE_VERSION: ${{ needs.metadata.outputs.version }}
+          # Fork change P2: Apple jobs are skipped on tag builds, so omit
+          # their artifacts from the release.
+          FLECTAR_SKIP_MACOS: "1"
         run: python3 scripts/prepare-release.py
 
       - name: Attest release downloads

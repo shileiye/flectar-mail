@@ -10369,7 +10369,8 @@ impl Core {
     pub async fn sync_tasks(&self, account_id: i64) -> Result<(usize, usize)> {
         use crate::models::CalendarConnectionKind;
         // (connection id, base url, username, [(calendar id, calendar url)])
-        let conns: Vec<(i64, String, String, Vec<(i64, String)>)> = self
+        type TaskConnection = (i64, String, String, Vec<(i64, String)>);
+        let conns: Vec<TaskConnection> = self
             .calendar_db
             .read(move |conn| {
                 let configs = repo::caldav::account_connections(conn, account_id)?;

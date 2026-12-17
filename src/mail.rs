@@ -3630,6 +3630,54 @@ impl CoreMailSource {
             .map_err(|error| error.to_string())
     }
 
+    // ---- CalDAV task passthrough (fork change C9) -------------------------
+    pub async fn load_tasks(
+        &self,
+        account_id: i64,
+        calendar_id: Option<i64>,
+    ) -> Result<Vec<flectar_mail_core::models::CalendarTask>, String> {
+        self.core
+            .list_tasks(account_id, calendar_id)
+            .await
+            .map_err(|error| error.to_string())
+    }
+
+    pub async fn create_task(
+        &self,
+        args: flectar_mail_core::models::CreateTaskArgs,
+    ) -> Result<flectar_mail_core::models::CalendarTask, String> {
+        self.core
+            .create_task(args)
+            .await
+            .map_err(|error| error.to_string())
+    }
+
+    pub async fn update_task(
+        &self,
+        id: i64,
+        patch: flectar_mail_core::models::CreateTaskArgs,
+    ) -> Result<flectar_mail_core::models::CalendarTask, String> {
+        self.core
+            .update_task(id, patch)
+            .await
+            .map_err(|error| error.to_string())
+    }
+
+    pub async fn delete_task(&self, id: i64) -> Result<(), String> {
+        self.core
+            .delete_task(id)
+            .await
+            .map_err(|error| error.to_string())
+    }
+
+    /// Pull and push tasks with the account's CalDAV servers.
+    pub async fn sync_tasks(&self, account_id: i64) -> Result<(usize, usize), String> {
+        self.core
+            .sync_tasks(account_id)
+            .await
+            .map_err(|error| error.to_string())
+    }
+
     pub async fn event_editor_details(
         &self,
         id: i64,

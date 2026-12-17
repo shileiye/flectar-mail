@@ -1,6 +1,9 @@
 export { AccountMailPreferences, SignatureChoice } from "components/account-mail-preferences.slint";
 export { CalendarEditorForm } from "components/calendar-editor-extras.slint";
 import { CalendarEditorForm } from "components/calendar-editor-extras.slint";
+// Fork change C8: CalDAV task list dialog.
+export { TaskUi } from "dialogs/task-list-dialog.slint";
+import { TaskUi, TaskListDialog } from "dialogs/task-list-dialog.slint";
 export { CalendarDescription } from "components/calendar-description.slint";
 export { CalendarEditorCalendars, CalendarEditorProblem, CalendarEditorTarget, CalendarEditorTimes } from "dialogs/calendar-event-dialog.slint";
 export { DateGridDay, DateStep, DateTimeFields } from "components/date-time-fields.slint";
@@ -1412,6 +1415,8 @@ export component AppWindow inherits Window {
     callback calendar-clear-agenda-filters();
     callback calendar-today();
     callback calendar-open-editor();
+    // Fork change C8: open the CalDAV task list dialog.
+    callback calendar-open-tasks();
     // An event by its id, and one occurrence of a repeating event by its
     // RECURRENCE-ID (else empty).
     callback calendar-edit-event(int, string);
@@ -2715,6 +2720,15 @@ export component AppWindow inherits Window {
             reveal-request: root.calendar-reveal-request;
             open-link(url) => { root.open_email_link(url); }
         }
+
+        // Fork change C8: open the CalDAV task list from the calendar view.
+        if !root.compact-layout : Button {
+            text: "Tasks";
+            x: 16px;
+            y: 12px;
+            z: 2;
+            clicked => { root.calendar-open-tasks(); }
+        }
         }
 
         if root.active_view == "contacts" && root.startup_ready : WorkspaceFrame {
@@ -3220,6 +3234,14 @@ export component AppWindow inherits Window {
             live-title: root.active_view != "mail" ? ""
                 : root.has_selected && ReaderUi.selected_subject != "" ? ReaderUi.selected_subject
                 : root.display_scope_title;
+        }
+
+        // Fork change C8: CalDAV task list dialog, opened from the calendar.
+        if TaskUi.open : TaskListDialog {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+            height: parent.height;
         }
 
         if root.calendar-editor-shown : CalendarEventDialog {
