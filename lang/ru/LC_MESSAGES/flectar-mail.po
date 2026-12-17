@@ -15847,3 +15847,342 @@ msgstr "Адресные книги {}"
 
 msgid "Open to see the files inside."
 msgstr "Откройте, чтобы увидеть файлы внутри."
+
+# Fork translation added for v0.1.3 upstream sync
+
+msgid "Saved an attachment"
+msgstr "Вложение сохранено"
+
+
+msgid "Could not save the look: {}"
+msgstr "Не удалось сохранить внешний вид: {}"
+
+
+msgid ""
+"The mail database on this device is damaged. Mail on your mail servers is "
+"not affected. A repair keeps everything the database holds."
+msgstr ""
+"База данных почты на этом устройстве повреждена. Почта на ваших почтовых "
+"серверах не затронута. Восстановление сохраняет всё, что содержится в базе "
+"данных."
+
+
+msgid "Repairing the mail database"
+msgstr "Восстановление базы данных почты"
+
+
+msgid ""
+"Flectar Mail is rebuilding the mail database from everything it holds. Keep "
+"the app open until it is done."
+msgstr ""
+"Flectar Mail пересоздаёт базу данных почты из всех имеющихся данных. Не "
+"закрывайте приложение, пока процесс не завершится."
+
+
+msgid ""
+"Part of the mail database cannot be read, and a repair would lose what is in"
+" it. Flectar Mail left the database as it is. Mail on your mail servers is "
+"not affected. Copy the diagnostics for support."
+msgstr ""
+"Часть базы данных почты невозможно прочитать, и восстановление приведёт к "
+"потере содержащихся в ней данных. Flectar Mail оставил базу данных без "
+"изменений. Почта на ваших почтовых серверах не затронута. Скопируйте "
+"диагностические данные для поддержки."
+
+
+msgid ""
+"Something else on this device has the mail database open, so Flectar Mail "
+"did not repair it. Close other apps that use Flectar Mail's data, then "
+"repair again."
+msgstr ""
+"Другое приложение на этом устройстве держит базу данных почты открытой, "
+"поэтому Flectar Mail не стал её восстанавливать. Закройте другие приложения,"
+" использующие данные Flectar Mail, и повторите восстановление."
+
+
+msgid ""
+"A repair writes a new copy of the mail database before it replaces the "
+"damaged one, and this device has no room for it. Free up space on this "
+"device, then repair again."
+msgstr ""
+"Восстановление сначала создаёт новую копию базы данных почты, а затем "
+"заменяет повреждённую, но на этом устройстве нет места. Освободите место на "
+"устройстве и повторите восстановление."
+
+
+msgid ""
+"Something stopped the repair. Flectar Mail left the mail database as it is. "
+"Copy the diagnostics for support."
+msgstr ""
+"Восстановление было прервано. Flectar Mail оставил базу данных почты без "
+"изменений. Скопируйте диагностические данные для поддержки."
+
+
+msgid "Repair"
+msgstr "Восстановить"
+
+
+msgid ""
+"Agents can attach files from your computer to their drafts. Links, hidden "
+"files and folders, and the files of Flectar Mail stay closed to them."
+msgstr ""
+"Агенты могут прикреплять файлы с вашего компьютера к своим черновикам. "
+"Ссылки, скрытые файлы и папки, а также файлы Flectar Mail остаются для них "
+"недоступными."
+
+
+msgid "Save attachments"
+msgstr "Сохранить вложения"
+
+
+msgid ""
+"Agents can save the files attached to messages as new files on your "
+"computer. They never replace a file, and never save in hidden folders or in "
+"folders that start programs."
+msgstr ""
+"Агенты могут сохранять файлы, прикреплённые к сообщениям, как новые файлы на"
+" вашем компьютере. Они никогда не заменяют файлы и не сохраняют в скрытых "
+"папках или папках, запускающих программы."
+
+
+msgid "Edit address"
+msgstr "Изменить адрес"
+
+
+msgid ""
+"This is not a supported settings export or mail file. Choose a .k9s file, a "
+"Thunderbird profile export or prefs.js, a Flectar Mail backup, or mail saved"
+" as .mbox, .eml or .msg files."
+msgstr ""
+"Это неподдерживаемый экспорт настроек или файл почты. Выберите файл .k9s, "
+"экспорт профиля Thunderbird или prefs.js, резервную копию Flectar Mail или "
+"почту, сохранённую в файлах .mbox, .eml или .msg."
+
+
+msgid ""
+"Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird"
+" profile exports (.zip), profile folders and prefs.js, Flectar Mail backups "
+"(.json), and mail saved as .mbox, .eml or .msg files, in maildir folders, or"
+" in ZIP archives of them."
+msgstr ""
+"Поддерживаются: настройки Thunderbird для Android и K-9 Mail (.k9s), экспорт"
+" профиля Thunderbird (.zip), папки профиля и prefs.js, резервные копии "
+"Flectar Mail (.json), а также почта, сохранённая в файлах .mbox, .eml или "
+".msg, в папках maildir или в ZIP-архивах."
+
+
+msgid ""
+"Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird"
+" profile exports (.zip) and prefs.js, Flectar Mail backups (.json), and mail"
+" saved as .mbox, .eml or .msg files or in ZIP archives of them."
+msgstr ""
+"Поддерживаются: настройки Thunderbird для Android и K-9 Mail (.k9s), экспорт"
+" профиля Thunderbird (.zip) и prefs.js, резервные копии Flectar Mail "
+"(.json), а также почта, сохранённая в файлах .mbox, .eml или .msg или в ZIP-"
+"архивах."
+
+
+msgid "Look"
+msgstr "Внешний вид"
+
+
+msgid ""
+"Omarchy shows the colors of the system's theme, with square corners and "
+"sidebar icons of one color."
+msgstr ""
+"Omarchy использует цвета системной темы с прямыми углами и одноцветными "
+"значками боковой панели."
+
+
+msgid "The database is in use"
+msgstr "База данных используется"
+
+
+msgid "Not enough free space for the repair"
+msgstr "Недостаточно свободного места для восстановления"
+
+
+msgid "The repair did not finish"
+msgstr "Восстановление не завершилось"
+
+
+msgid "The calendar database could not be repaired"
+msgstr "Не удалось восстановить базу данных календаря"
+
+
+msgid "The files database could not be repaired"
+msgstr "Не удалось восстановить базу данных файлов"
+
+
+msgid "The mail database could not be repaired"
+msgstr "Не удалось восстановить базу данных почты"
+
+
+msgid "The calendar database is damaged"
+msgstr "База данных календаря повреждена"
+
+
+msgid "The files database is damaged"
+msgstr "База данных файлов повреждена"
+
+
+msgid "The mail database is damaged"
+msgstr "База данных почты повреждена"
+
+
+msgid ""
+"Something else on this device has the database open, so Flectar Mail did not"
+" repair it."
+msgstr ""
+"Другое приложение на этом устройстве держит базу данных открытой, поэтому "
+"Flectar Mail не стал её восстанавливать."
+
+
+msgid ""
+"A repair writes a new copy of the database before it replaces the damaged "
+"one, and this device has no room for it."
+msgstr ""
+"Восстановление сначала создаёт новую копию базы данных, а затем заменяет "
+"повреждённую, но на этом устройстве нет места."
+
+
+msgid "Something stopped the repair. Flectar Mail left the database as it is."
+msgstr ""
+"Восстановление было прервано. Flectar Mail оставил базу данных без "
+"изменений."
+
+
+msgid ""
+"Part of the database cannot be read, and a repair would lose what is in it. "
+"Flectar Mail left the database as it is."
+msgstr ""
+"Часть базы данных невозможно прочитать, и восстановление приведёт к потере "
+"данных. Flectar Mail оставил базу данных без изменений."
+
+
+msgid ""
+"Flectar Mail found damage in its calendar database on this device. Some "
+"events may not show or save until it is repaired."
+msgstr ""
+"Flectar Mail обнаружил повреждения базы данных календаря на этом устройстве."
+" Некоторые события могут не отображаться или не сохраняться до "
+"восстановления."
+
+
+msgid ""
+"Flectar Mail found damage in its files database on this device. Offline "
+"files and transfers may not show or save until it is repaired."
+msgstr ""
+"Flectar Mail обнаружил повреждения базы данных файлов на этом устройстве. "
+"Автономные файлы и передачи могут не отображаться или не сохраняться до "
+"восстановления."
+
+
+msgid ""
+"Flectar Mail found damage in its mail database on this device. Some mail may"
+" not show or save until it is repaired."
+msgstr ""
+"Flectar Mail обнаружил повреждения базы данных почты на этом устройстве. "
+"Некоторые сообщения могут не отображаться или не сохраняться до "
+"восстановления."
+
+
+msgid "Close other apps that use Flectar Mail's data, then repair again."
+msgstr ""
+"Закройте другие приложения, использующие данные Flectar Mail, и повторите "
+"восстановление."
+
+
+msgid "Free up space on this device, then repair again."
+msgstr "Освободите место на этом устройстве и повторите восстановление."
+
+
+msgid ""
+"Calendars on your servers are not affected. A repair keeps everything the "
+"database holds."
+msgstr ""
+"Календари на ваших серверах не затронуты. Восстановление сохраняет всё, что "
+"содержится в базе данных."
+
+
+msgid ""
+"Files on your servers are not affected. A repair keeps everything the "
+"database holds."
+msgstr ""
+"Файлы на ваших серверах не затронуты. Восстановление сохраняет всё, что "
+"содержится в базе данных."
+
+
+msgid ""
+"Mail on your mail servers is not affected. A repair keeps everything the "
+"database holds."
+msgstr ""
+"Почта на ваших почтовых серверах не затронута. Восстановление сохраняет всё,"
+" что содержится в базе данных."
+
+
+msgid ""
+"Calendars on your servers are not affected. Copy the diagnostics for "
+"support."
+msgstr ""
+"Календари на ваших серверах не затронуты. Скопируйте диагностические данные "
+"для поддержки."
+
+
+msgid ""
+"Files on your servers are not affected. Copy the diagnostics for support."
+msgstr ""
+"Файлы на ваших серверах не затронуты. Скопируйте диагностические данные для "
+"поддержки."
+
+
+msgid ""
+"Mail on your mail servers is not affected. Copy the diagnostics for support."
+msgstr ""
+"Почта на ваших почтовых серверах не затронута. Скопируйте диагностические "
+"данные для поддержки."
+
+
+msgid "The calendar database is repaired"
+msgstr "База данных календаря восстановлена"
+
+
+msgid "The files database is repaired"
+msgstr "База данных файлов восстановлена"
+
+
+msgid "The mail database is repaired"
+msgstr "База данных почты восстановлена"
+
+
+msgid "Repairing the calendar database"
+msgstr "Восстановление базы данных календаря"
+
+
+msgid "Repairing the files database"
+msgstr "Восстановление базы данных файлов"
+
+
+msgid ""
+"Flectar Mail is rebuilding the database from everything it holds. Keep the "
+"app open until it is done."
+msgstr ""
+"Flectar Mail пересоздаёт базу данных из всех имеющихся данных. Не закрывайте"
+" приложение, пока процесс не завершится."
+
+
+msgid "No mail was lost. Search is reading the text inside attachments again."
+msgstr "Почта не потеряна. Поиск снова читает текст внутри вложений."
+
+
+msgid "Nothing was lost."
+msgstr "Ничего не потеряно."
+
+
+msgid "The damaged file stays on this device for one day."
+msgstr "Повреждённый файл остаётся на этом устройстве в течение одного дня."
+
+
+msgid "Open to see the message inside."
+msgstr "Откройте, чтобы увидеть сообщение внутри."
+
