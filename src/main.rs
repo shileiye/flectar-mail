@@ -4246,7 +4246,6 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
     // the first connected account; a real deployment with several accounts
     // can extend the picker later without touching the core protocol layer.
     {
-        let app_weak = app.as_weak();
         let inbox_for_tasks = Rc::clone(&state);
         let runtime_for_tasks = runtime.clone();
         let task_account = Rc::new(Cell::new(0i64));
