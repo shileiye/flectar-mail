@@ -4369,6 +4369,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let toggle_runtime = runtime_for_tasks.clone();
         let toggle_app = app.as_weak();
         let fill_for_toggle = fill_rows;
+        let toggle_account = Rc::clone(&task_account);
         app.global::<TaskUi>().on_toggle_done(move |id, checked| {
             let Some(app) = toggle_app.upgrade() else {
                 return;
@@ -4376,7 +4377,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             let Some(core) = toggle_inbox.borrow().core.clone() else {
                 return;
             };
-            let account_id = match task_account.get() {
+            let account_id = match toggle_account.get() {
                 0 => return,
                 id => id,
             };
@@ -4420,6 +4421,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let delete_runtime = runtime_for_tasks.clone();
         let delete_app = app.as_weak();
         let fill_for_delete = fill_rows;
+        let delete_account = Rc::clone(&task_account);
         app.global::<TaskUi>().on_remove_task(move |id| {
             let Some(app) = delete_app.upgrade() else {
                 return;
@@ -4427,7 +4429,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             let Some(core) = delete_inbox.borrow().core.clone() else {
                 return;
             };
-            let account_id = task_account.get();
+            let account_id = delete_account.get();
             let weak = app.as_weak();
             let fill = fill_for_delete;
             delete_runtime.spawn(async move {
@@ -4444,6 +4446,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let save_runtime = runtime_for_tasks.clone();
         let save_app = app.as_weak();
         let fill_for_save = fill_rows;
+        let save_account = Rc::clone(&task_account);
         app.global::<TaskUi>().on_save(move || {
             let Some(app) = save_app.upgrade() else {
                 return;
@@ -4451,7 +4454,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             let Some(core) = save_inbox.borrow().core.clone() else {
                 return;
             };
-            let account_id = match task_account.get() {
+            let account_id = match save_account.get() {
                 0 => return,
                 id => id,
             };
