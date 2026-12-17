@@ -15,6 +15,7 @@
 | 上游合并提交 | `d7e7d738`（`Merge upstream/main into fork before v0.1.3 task-list rework`） |
 | 备份 tag | `pre-v0.1.3-backup`（指向 `f632867f`，可随时回退） |
 | 改造目标版本 | v0.1.3 |
+| 最终验证 | GitHub Actions `quality.yml` run `50014014312` 全部 success（Apple lints 按 P3 跳过）；核心单测 2580 passed |
 
 ---
 
