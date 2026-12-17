@@ -4278,9 +4278,8 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                         }
                     })
                     .collect();
-                let model = Rc::new(slint::VecModel::from(rows));
                 app.global::<TaskUi>()
-                    .set_tasks(slint::ModelRc::from(model));
+                    .set_tasks(slint::ModelRc::new(slint::VecModel::from(rows)));
             },
         );
 
