@@ -370,15 +370,27 @@ mod tests {
             ..VTodo::default()
         };
         upsert_from_server(&c, 1, 5, "/cal/tasks/srv.ics", Some("e1"), &t, "raw1").unwrap();
-        let rows = list(&c, 1, Some(5)).unwrap();
+        let mut rows = list(&c, 1, Some(5)).unwrap();
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].summary.as_deref(), Some("Server"));
-        // A local edit makes the row dirty.
-        c.execute("UPDATE calendar_tasks SET dirty=1 WHERE id=1", [])
-            .unwrap();
-        let mut changed = t.clone();
-        changed.summary = Some("Local edit".into());
-        upsert_from_server(&c, 1, 5, "/cal/tasks/srv.ics", Some("e2"), &changed, "raw2").unwrap();
+        // A local edit makes the row dirty and holds the user's text.
+        let local_id = rows[0].id;
+        let mut local = t.clone();
+        local.summary = Some("Local edit".into());
+        update_local(&c, local_id, &local).unwrap();
+        // A fresh server copy must not overwrite that pending local edit.
+        let mut server_v2 = t.clone();
+        server_v2.summary = Some("Server v2".into());
+        upsert_from_server(
+            &c,
+            1,
+            5,
+            "/cal/tasks/srv.ics",
+            Some("e2"),
+            &server_v2,
+            "raw2",
+        )
+        .unwrap();
         let rows = list(&c, 1, Some(5)).unwrap();
         assert_eq!(rows[0].summary.as_deref(), Some("Local edit"));
     }
