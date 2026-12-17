@@ -370,7 +370,7 @@ mod tests {
             ..VTodo::default()
         };
         upsert_from_server(&c, 1, 5, "/cal/tasks/srv.ics", Some("e1"), &t, "raw1").unwrap();
-        let mut rows = list(&c, 1, Some(5)).unwrap();
+        let rows = list(&c, 1, Some(5)).unwrap();
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].summary.as_deref(), Some("Server"));
         // A local edit makes the row dirty and holds the user's text.
