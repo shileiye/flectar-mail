@@ -16178,7 +16178,9 @@ msgstr "No se perdió nada."
 
 
 msgid "The damaged file stays on this device for one day."
-msgstr "El archivo dañado permanece en este dispositivo durante un día."
+msgid_plural "The damaged file stays on this device for {n} days."
+msgstr[0] "El archivo dañado permanece en este dispositivo durante un día."
+msgstr[1] "Los archivos dañados permanecen en este dispositivo durante {n} días."
 
 
 msgid "Open to see the message inside."
