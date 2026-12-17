@@ -31,7 +31,9 @@ fn from_row(row: &Row<'_>) -> rusqlite::Result<CalendarTask> {
         uid: row.get("ical_uid")?,
         summary: row.get("summary")?,
         description: row.get("description")?,
-        status: row.get::<_, Option<String>>("status")?.unwrap_or_else(|| "NEEDS-ACTION".into()),
+        status: row
+            .get::<_, Option<String>>("status")?
+            .unwrap_or_else(|| "NEEDS-ACTION".into()),
         priority: row.get("priority")?,
         percent_complete: row.get("percent_complete")?,
         starts_at: row.get("starts_at")?,
@@ -64,7 +66,9 @@ pub fn list(
 /// One task by its local id, if it is not deleted.
 pub fn get(conn: &Connection, id: i64) -> Result<Option<CalendarTask>> {
     let sql = format!("SELECT {SELECT_COLUMNS} FROM calendar_tasks WHERE id = ?1 AND deleted = 0");
-    conn.query_row(&sql, params![id], from_row).optional().map_err(Into::into)
+    conn.query_row(&sql, params![id], from_row)
+        .optional()
+        .map_err(Into::into)
 }
 
 /// The sync row behind a task, used by the CalDAV pull/push layer.
@@ -100,7 +104,10 @@ const SYNC_SELECT: &str = "id, account_id, calendar_id, ical_uid, summary, \
 
 /// href -> etag of every server-backed task in one calendar, used to skip
 /// unchanged tasks on a pull and to detect removals.
-pub fn hrefs_for_calendar(conn: &Connection, calendar_id: i64) -> Result<HashMap<String, Option<String>>> {
+pub fn hrefs_for_calendar(
+    conn: &Connection,
+    calendar_id: i64,
+) -> Result<HashMap<String, Option<String>>> {
     let mut stmt = conn.prepare(
         "SELECT caldav_href, etag FROM calendar_tasks \
          WHERE calendar_id=?1 AND caldav_href IS NOT NULL",
@@ -130,7 +137,12 @@ fn categories_json(categories: &[String]) -> Option<String> {
 }
 
 /// Insert a task created locally, marked dirty so the next sync pushes it.
-pub fn insert_local(conn: &Connection, task: &VTodo, account_id: i64, calendar_id: Option<i64>) -> Result<i64> {
+pub fn insert_local(
+    conn: &Connection,
+    task: &VTodo,
+    account_id: i64,
+    calendar_id: Option<i64>,
+) -> Result<i64> {
     let now = now_ms();
     let raw = crate::calendar::todo::serialize_vtodo(task);
     conn.execute(
@@ -214,11 +226,7 @@ pub fn upsert_from_server(
 }
 
 /// Update an existing task from a local edit, marking it dirty.
-pub fn update_local(
-    conn: &Connection,
-    id: i64,
-    task: &VTodo,
-) -> Result<()> {
+pub fn update_local(conn: &Connection, id: i64, task: &VTodo) -> Result<()> {
     let now = now_ms();
     let raw = crate::calendar::todo::serialize_vtodo(task);
     conn.execute(
@@ -357,7 +365,8 @@ mod tests {
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].summary.as_deref(), Some("Server"));
         // A local edit makes the row dirty.
-        c.execute("UPDATE calendar_tasks SET dirty=1 WHERE id=1", []).unwrap();
+        c.execute("UPDATE calendar_tasks SET dirty=1 WHERE id=1", [])
+            .unwrap();
         let mut changed = t.clone();
         changed.summary = Some("Local edit".into());
         upsert_from_server(&c, 1, 5, "/cal/tasks/srv.ics", Some("e2"), &changed, "raw2").unwrap();

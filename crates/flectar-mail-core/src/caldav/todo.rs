@@ -14,7 +14,7 @@ use std::collections::{HashMap, HashSet};
 
 use crate::calendar::todo::{VTodo, parse_vtodos, serialize_vtodo};
 use crate::db::repo;
-use crate::error::{CoreError, Result};
+use crate::error::Result;
 use crate::models::{CalendarTask, now_ms};
 
 use super::http::{DavAuth, DavResponse, HttpTransport, Transport};
@@ -82,7 +82,7 @@ pub fn todo_collections(body: &str, base: &str) -> Result<Vec<TodoCollection>> {
         let url = super::discovery::resolve(base, &item.href)?;
         out.push(TodoCollection {
             url,
-            display_name: item.display_name.clone(),
+            display_name: item.displayname.clone(),
             read_only: item
                 .privileges
                 .as_ref()
@@ -102,7 +102,13 @@ pub async fn pull_collection(
     calendar_url: &str,
 ) -> Result<usize> {
     let resp = t
-        .request("REPORT", calendar_url, Some("1"), &[], Some(report_todo_query()))
+        .request(
+            "REPORT",
+            calendar_url,
+            Some("1"),
+            &[],
+            Some(report_todo_query()),
+        )
         .await?;
     if !resp.ok() && resp.status != 207 {
         return Err(super::err(format!(
@@ -233,7 +239,10 @@ pub async fn push_task(
             .unwrap_or_default();
         let resp = t.request("DELETE", &abs_url, None, &headers, None).await?;
         if !resp.ok() && resp.status != 404 {
-            return Err(super::err(format!("DELETE {abs_url}: HTTP {}", resp.status)));
+            return Err(super::err(format!(
+                "DELETE {abs_url}: HTTP {}",
+                resp.status
+            )));
         }
         return Ok(PushOutcome::Deleted);
     }
@@ -285,7 +294,11 @@ pub fn task_href(calendar_url: &str, existing: &Option<String>, uid: &str) -> St
         Some(href) => href.clone(),
         None => match url::Url::parse(calendar_url) {
             Ok(u) => format!("{}{}.ics", u.path(), sanitize_uid(uid)),
-            Err(_) => format!("{}/{}.ics", calendar_url.trim_end_matches('/'), sanitize_uid(uid)),
+            Err(_) => format!(
+                "{}/{}.ics",
+                calendar_url.trim_end_matches('/'),
+                sanitize_uid(uid)
+            ),
         },
     }
 }
@@ -416,7 +429,10 @@ mod tests {
         assert!(supports_vtodo(&ms.items[0]));
         let lists = todo_collections(&body, "https://synology.example/caldav/me/").unwrap();
         assert_eq!(lists.len(), 1);
-        assert_eq!(lists[0].url, "https://synology.example/caldav/me/calendars/tasks/");
+        assert_eq!(
+            lists[0].url,
+            "https://synology.example/caldav/me/calendars/tasks/"
+        );
         assert_eq!(lists[0].display_name.as_deref(), Some("Tasks"));
         assert!(!lists[0].read_only);
     }
@@ -471,6 +487,11 @@ mod tests {
         assert_eq!(outcome, PushOutcome::Created);
         let seen = transport.seen.lock().unwrap();
         assert_eq!(seen[0].0, "PUT");
-        assert!(seen[0].2.iter().any(|(k, v)| k == "If-None-Match" && v == "*"));
+        assert!(
+            seen[0]
+                .2
+                .iter()
+                .any(|(k, v)| k == "If-None-Match" && v == "*")
+        );
     }
 }

@@ -10244,7 +10244,9 @@ impl Core {
 
         let id = self
             .calendar_db
-            .write(move |conn| repo::todo::insert_local(conn, &todo, args.account_id, args.calendar_id))
+            .write(move |conn| {
+                repo::todo::insert_local(conn, &todo, args.account_id, args.calendar_id)
+            })
             .await?;
         self.nudge_calendar_sync(args.account_id);
         self.calendar_db
@@ -10276,8 +10278,12 @@ impl Core {
                                 summary: row.get("summary")?,
                                 description: row.get("description")?,
                                 status: row.get("status")?,
-                                priority: row.get::<_, Option<i64>>("priority")?.and_then(|p| u8::try_from(p).ok()),
-                                percent_complete: row.get::<_, Option<i64>>("percent_complete")?.and_then(|p| u8::try_from(p).ok()),
+                                priority: row
+                                    .get::<_, Option<i64>>("priority")?
+                                    .and_then(|p| u8::try_from(p).ok()),
+                                percent_complete: row
+                                    .get::<_, Option<i64>>("percent_complete")?
+                                    .and_then(|p| u8::try_from(p).ok()),
                                 starts_at_ms: row.get("starts_at")?,
                                 due_ms: row.get("due_at")?,
                                 due_all_day: row.get::<_, i64>("due_all_day")? != 0,
@@ -10426,14 +10432,22 @@ impl Core {
                     let all = repo::todo::dirty_rows(conn, account_id)?;
                     Ok(all
                         .into_iter()
-                        .filter(|r| r.task.calendar_id.is_some_and(|id| calendar_ids.contains(&id)))
+                        .filter(|r| {
+                            r.task
+                                .calendar_id
+                                .is_some_and(|id| calendar_ids.contains(&id))
+                        })
                         .collect::<Vec<_>>())
                 })
                 .await?;
             let urls: HashMap<i64, String> = calendars.iter().cloned().collect();
             for row in rows {
-                let Some(calendar_id) = row.task.calendar_id else { continue };
-                let Some(url) = urls.get(&calendar_id).cloned() else { continue };
+                let Some(calendar_id) = row.task.calendar_id else {
+                    continue;
+                };
+                let Some(url) = urls.get(&calendar_id).cloned() else {
+                    continue;
+                };
                 match caldav::todo::push_task(&transport, &url, &row).await {
                     Ok(outcome) => {
                         let id = row.task.id;

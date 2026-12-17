@@ -71,7 +71,7 @@ fn unfold(text: &str) -> Vec<Cow<'_, str>> {
     out
 }
 
-fn split_prop(line: &str) -> Option<(&str, &[(String, String)], &str)> {
+fn split_prop(line: &str) -> Option<(&str, Vec<(String, String)>, &str)> {
     let (left, value) = line.split_once(':')?;
     let mut segments = left.split(';');
     let key = segments.next()?;
@@ -81,7 +81,7 @@ fn split_prop(line: &str) -> Option<(&str, &[(String, String)], &str)> {
             params.push((name.to_ascii_uppercase(), v.to_string()));
         }
     }
-    Some((key, &params, value))
+    Some((key, params, value))
 }
 
 fn unescape(value: &str) -> String {
@@ -129,7 +129,9 @@ pub fn parse_vtodos(text: &str) -> Vec<VTodo> {
             }
             _ if nested > 0 => {}
             _ => {
-                let Some(todo) = current.as_mut() else { continue };
+                let Some(todo) = current.as_mut() else {
+                    continue;
+                };
                 match key {
                     "UID" => todo.uid = value.trim().to_string(),
                     "SUMMARY" => todo.summary = Some(unescape(value.trim())),
@@ -184,7 +186,9 @@ fn format_day(ms: i64) -> String {
 /// line endings, VERSION and PRODID are what Synology Calendar expects for
 /// PUT.
 pub fn serialize_vtodo(todo: &VTodo) -> String {
-    let mut out = String::from("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Flectar Mail//Task//EN\r\nBEGIN:VTODO\r\n");
+    let mut out = String::from(
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Flectar Mail//Task//EN\r\nBEGIN:VTODO\r\n",
+    );
     out.push_str("DTSTAMP:");
     out.push_str(&format_utc(now_ms()));
     out.push_str("\r\nUID:");
@@ -216,12 +220,13 @@ pub fn serialize_vtodo(todo: &VTodo) -> String {
         out.push_str(&format_utc(starts));
     }
     if let Some(due) = todo.due_ms {
-        out.push_str("\r\nDUE:");
-        out.push_str(if todo.due_all_day {
-            &format_day(due)
+        let due_value = if todo.due_all_day {
+            format_day(due)
         } else {
-            &format_utc(due)
-        });
+            format_utc(due)
+        };
+        out.push_str("\r\nDUE:");
+        out.push_str(&due_value);
     }
     if let Some(completed) = todo.completed_ms {
         out.push_str("\r\nCOMPLETED:");
