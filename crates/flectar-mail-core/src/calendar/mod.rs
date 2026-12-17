@@ -11,6 +11,10 @@ use std::{borrow::Cow, collections::HashMap};
 pub mod alarms;
 pub(crate) mod edit;
 pub mod editor;
+// CalDAV VTODO task codec. Kept in its own file so upstream changes to this
+// VEVENT-focused module do not conflict with the task-list feature; see
+// docs/FORK_REBASE_LOG.md (fork change C1).
+pub mod todo;
 mod timezones;
 pub use timezones::{WrittenZone, written_zone};
 mod windows_zones;

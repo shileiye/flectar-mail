@@ -4796,6 +4796,53 @@ pub struct Calendar {
     pub last_synced_at: Option<i64>,
 }
 
+/// A CalDAV task (VTODO), from a task list such as Synology Calendar.
+///
+/// Fork change C3: the task-list feature lives in its own model so the
+/// VEVENT model above is never edited for tasks, keeping upstream merges
+/// conflict-free.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CalendarTask {
+    pub id: i64,
+    pub account_id: i64,
+    pub calendar_id: Option<i64>,
+    pub uid: String,
+    pub summary: Option<String>,
+    pub description: Option<String>,
+    /// NEEDS-ACTION | IN-PROCESS | COMPLETED | CANCELLED.
+    pub status: String,
+    pub priority: Option<i64>,
+    pub percent_complete: Option<i64>,
+    pub starts_at: Option<i64>,
+    pub due_at: Option<i64>,
+    pub due_all_day: bool,
+    pub completed_at: Option<i64>,
+    pub categories: Vec<String>,
+    /// Whether the user can change this task (writable calendar).
+    pub editable: bool,
+}
+
+/// Arguments for creating a CalDAV task.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreateTaskArgs {
+    pub account_id: i64,
+    #[serde(default)]
+    pub calendar_id: Option<i64>,
+    pub summary: String,
+    #[serde(default)]
+    pub description: Option<String>,
+    #[serde(default)]
+    pub status: Option<String>,
+    #[serde(default)]
+    pub priority: Option<i64>,
+    #[serde(default)]
+    pub due_at: Option<i64>,
+    #[serde(default)]
+    pub due_all_day: bool,
+}
+
 /// A calendar server connected to an account, shown in account settings.
 /// Events created in its calendars use the account's address as organizer.
 #[derive(Debug, Clone, Serialize)]

@@ -28,6 +28,9 @@ pub struct DavItem {
     pub calendar_user_addresses: Vec<String>,
     pub is_calendar: bool,
     pub supports_vevent: bool,
+    /// Fork change C5: whether the collection's component set advertises
+    /// VTODO (Synology Calendar tasks). Additive to the VEVENT field above.
+    pub supports_vtodo: bool,
     /// whether a supported-calendar-component-set was present at all (absent
     /// means the server didn't say; treat as VEVENT-capable)
     pub saw_component_set: bool,
@@ -166,13 +169,16 @@ pub fn parse_multistatus(body: &str) -> Result<Multistatus> {
                         }
                     }
                     "comp" => {
-                        // <C:comp name="VEVENT"/>
+                        // <C:comp name="VEVENT"/> / <C:comp name="VTODO"/>
                         if let Some(item) = cur.as_mut() {
                             for attr in e.attributes().flatten() {
-                                if local_name(attr.key.as_ref()) == "name"
-                                    && attr.value.eq_ignore_ascii_case("VEVENT")
-                                {
-                                    item.supports_vevent = true;
+                                if local_name(attr.key.as_ref()) == "name" {
+                                    if attr.value.eq_ignore_ascii_case("VEVENT") {
+                                        item.supports_vevent = true;
+                                    } else if attr.value.eq_ignore_ascii_case("VTODO") {
+                                        // Fork change C5.
+                                        item.supports_vtodo = true;
+                                    }
                                 }
                             }
                         }
@@ -331,6 +337,13 @@ impl DavItem {
     /// A collection we can sync VEVENTs with.
     pub fn is_vevent_calendar(&self) -> bool {
         self.is_calendar && (self.supports_vevent || !self.saw_component_set)
+    }
+
+    /// Fork change C7: a collection we can sync VTODO tasks with. Kept as a
+    /// sibling of `is_vevent_calendar` so discovery can persist task lists
+    /// (such as Synology Calendar tasks) as calendar rows.
+    pub fn is_vtodo_calendar(&self) -> bool {
+        self.is_calendar && (self.supports_vtodo || !self.saw_component_set)
     }
 }
 

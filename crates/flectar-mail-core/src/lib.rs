@@ -10193,6 +10193,280 @@ impl Core {
         Ok(events)
     }
 
+    // ---- CalDAV tasks (VTODO), fork change C6 -----------------------------
+    // These methods live in one block next to the event API. They use the
+    // separate calendar_tasks table and the caldav::todo transport, so the
+    // VEVENT code above is never edited for tasks (upstream merges stay clean).
+
+    /// List an account's tasks, optionally in one task list (calendar).
+    pub async fn list_tasks(
+        &self,
+        account_id: i64,
+        calendar_id: Option<i64>,
+    ) -> Result<Vec<crate::models::CalendarTask>> {
+        let calendars = self
+            .calendar_db
+            .read(move |conn| repo::caldav::list_calendars(conn, Some(account_id)))
+            .await?;
+        let writable: HashSet<i64> = calendars
+            .iter()
+            .filter(|c| !c.read_only && c.enabled)
+            .map(|c| c.id)
+            .collect();
+        let mut tasks = self
+            .calendar_db
+            .read(move |conn| repo::todo::list(conn, account_id, calendar_id))
+            .await?;
+        for task in &mut tasks {
+            task.editable = task.calendar_id.is_some_and(|id| writable.contains(&id));
+        }
+        Ok(tasks)
+    }
+
+    /// Create a task locally. It is marked dirty so the next CalDAV sync
+    /// pushes it to its task list; a task with no calendar stays local.
+    pub async fn create_task(
+        &self,
+        args: crate::models::CreateTaskArgs,
+    ) -> Result<crate::models::CalendarTask> {
+        let mut todo = crate::calendar::todo::new_todo();
+        todo.summary = Some(args.summary);
+        todo.description = args.description;
+        todo.status = Some(
+            args.status
+                .unwrap_or_else(|| "NEEDS-ACTION".to_string())
+                .to_ascii_uppercase(),
+        );
+        todo.priority = args.priority.and_then(|p| u8::try_from(p).ok());
+        todo.starts_at_ms = None;
+        todo.due_ms = args.due_at;
+        todo.due_all_day = args.due_all_day;
+
+        let id = self
+            .calendar_db
+            .write(move |conn| repo::todo::insert_local(conn, &todo, args.account_id, args.calendar_id))
+            .await?;
+        self.nudge_calendar_sync(args.account_id);
+        self.calendar_db
+            .read(move |conn| repo::todo::get(conn, id))
+            .await?
+            .ok_or_else(|| crate::error::CoreError::CalDav("task vanished after create".into()))
+    }
+
+    /// Update a task's fields locally and queue it for the next sync.
+    pub async fn update_task(
+        &self,
+        id: i64,
+        patch: crate::models::CreateTaskArgs,
+    ) -> Result<crate::models::CalendarTask> {
+        let account_id = patch.account_id;
+        let mut todo = self
+            .calendar_db
+            .read(move |conn| {
+                let row = conn
+                    .query_row(
+                        "SELECT ical_uid, summary, description, status, priority, \
+                         percent_complete, starts_at, due_at, due_all_day, completed_at, \
+                         categories_json, sequence FROM calendar_tasks WHERE id=?1 AND deleted=0",
+                        rusqlite::params![id],
+                        |row| {
+                            let cats: Option<String> = row.get("categories_json")?;
+                            Ok(crate::calendar::todo::VTodo {
+                                uid: row.get("ical_uid")?,
+                                summary: row.get("summary")?,
+                                description: row.get("description")?,
+                                status: row.get("status")?,
+                                priority: row.get::<_, Option<i64>>("priority")?.and_then(|p| u8::try_from(p).ok()),
+                                percent_complete: row.get::<_, Option<i64>>("percent_complete")?.and_then(|p| u8::try_from(p).ok()),
+                                starts_at_ms: row.get("starts_at")?,
+                                due_ms: row.get("due_at")?,
+                                due_all_day: row.get::<_, i64>("due_all_day")? != 0,
+                                completed_ms: row.get("completed_at")?,
+                                categories: cats
+                                    .and_then(|c| serde_json::from_str(&c).ok())
+                                    .unwrap_or_default(),
+                                sequence: row.get("sequence")?,
+                            })
+                        },
+                    )
+                    .optional()
+                    .map_err(crate::error::CoreError::from)?;
+                Ok(row)
+            })
+            .await?
+            .ok_or_else(|| crate::error::CoreError::CalDav("task not found".into()))?;
+
+        todo.summary = Some(patch.summary);
+        todo.description = patch.description;
+        todo.status = Some(
+            patch
+                .status
+                .unwrap_or_else(|| "NEEDS-ACTION".to_string())
+                .to_ascii_uppercase(),
+        );
+        todo.priority = patch.priority.and_then(|p| u8::try_from(p).ok());
+        todo.due_ms = patch.due_at;
+        todo.due_all_day = patch.due_all_day;
+        if todo.status.as_deref() == Some("COMPLETED") && todo.completed_ms.is_none() {
+            todo.completed_ms = Some(crate::models::now_ms());
+        }
+
+        self.calendar_db
+            .write(move |conn| repo::todo::update_local(conn, id, &todo))
+            .await?;
+        self.nudge_calendar_sync(account_id);
+        self.calendar_db
+            .read(move |conn| repo::todo::get(conn, id))
+            .await?
+            .ok_or_else(|| crate::error::CoreError::CalDav("task vanished after update".into()))
+    }
+
+    /// Delete a task. A task that never reached a server is removed outright;
+    /// one on a server is tombstoned so the next sync sends a CalDAV DELETE.
+    pub async fn delete_task(&self, id: i64) -> Result<()> {
+        let account_id = self
+            .calendar_db
+            .read(move |conn| {
+                conn.query_row(
+                    "SELECT account_id FROM calendar_tasks WHERE id=?1",
+                    rusqlite::params![id],
+                    |row| row.get::<_, i64>(0),
+                )
+                .optional()
+                .map_err(crate::error::CoreError::from)
+            })
+            .await?;
+        self.calendar_db
+            .write(move |conn| {
+                let on_server: bool = conn.query_row(
+                    "SELECT caldav_href IS NOT NULL FROM calendar_tasks WHERE id=?1",
+                    rusqlite::params![id],
+                    |row| row.get::<_, i64>(0),
+                )? != 0;
+                if on_server {
+                    repo::todo::soft_delete(conn, id)
+                } else {
+                    repo::todo::remove_never_synced(conn, id)
+                }
+            })
+            .await?;
+        if let Some(account_id) = account_id {
+            self.nudge_calendar_sync(account_id);
+        }
+        Ok(())
+    }
+
+    /// Pull tasks from all of an account's VTODO-capable CalDAV collections
+    /// and push local task edits. Returns (pulled, pushed) counts. Safe to
+    /// call on demand (e.g. a "refresh tasks" action) and from the calendar
+    /// sync loop.
+    pub async fn sync_tasks(&self, account_id: i64) -> Result<(usize, usize)> {
+        use crate::models::CalendarConnectionKind;
+        // (connection id, base url, username, [(calendar id, calendar url)])
+        let conns: Vec<(i64, String, String, Vec<(i64, String)>)> = self
+            .calendar_db
+            .read(move |conn| {
+                let configs = repo::caldav::account_connections(conn, account_id)?;
+                let calendars = repo::caldav::list_calendars(conn, Some(account_id))?;
+                let mut out = Vec::new();
+                for cfg in configs {
+                    if cfg.kind != CalendarConnectionKind::Generic || !cfg.enabled {
+                        continue;
+                    }
+                    let lists: Vec<(i64, String)> = calendars
+                        .iter()
+                        .filter(|c| c.connection_id == cfg.id && c.enabled)
+                        .map(|c| (c.id, c.url.clone()))
+                        .collect();
+                    if lists.is_empty() {
+                        continue;
+                    }
+                    out.push((cfg.id, cfg.base_url.clone(), cfg.username.clone(), lists));
+                }
+                Ok(out)
+            })
+            .await?;
+
+        let mut pulled = 0usize;
+        let mut pushed = 0usize;
+        for (connection_id, base_url, username, calendars) in conns {
+            let transport = caldav::todo::generic_transport(
+                &self.calendar_db,
+                self.credentials.clone(),
+                account_id,
+                &base_url,
+                &username,
+                connection_id,
+            )
+            .await?;
+
+            // Pull tasks from each of this connection's calendars. A calendar
+            // without a VTODO component set simply returns no tasks.
+            for (calendar_id, url) in &calendars {
+                match caldav::todo::pull_collection(
+                    &self.calendar_db,
+                    &transport,
+                    account_id,
+                    *calendar_id,
+                    url,
+                )
+                .await
+                {
+                    Ok(n) => pulled += n,
+                    Err(error) => tracing::warn!(%error, "task pull failed for {url}"),
+                }
+            }
+
+            // Push this connection's dirty tasks (those whose calendar belongs
+            // to it) and record the server's href/etag on success.
+            let calendar_ids: HashSet<i64> = calendars.iter().map(|(id, _)| *id).collect();
+            let rows = self
+                .calendar_db
+                .read(move |conn| {
+                    let all = repo::todo::dirty_rows(conn, account_id)?;
+                    Ok(all
+                        .into_iter()
+                        .filter(|r| r.task.calendar_id.is_some_and(|id| calendar_ids.contains(&id)))
+                        .collect::<Vec<_>>())
+                })
+                .await?;
+            let urls: HashMap<i64, String> = calendars.iter().cloned().collect();
+            for row in rows {
+                let Some(calendar_id) = row.task.calendar_id else { continue };
+                let Some(url) = urls.get(&calendar_id).cloned() else { continue };
+                match caldav::todo::push_task(&transport, &url, &row).await {
+                    Ok(outcome) => {
+                        let id = row.task.id;
+                        let href = caldav::todo::task_href(&url, &row.caldav_href, &row.ical_uid);
+                        self.calendar_db
+                            .write(move |conn| {
+                                if outcome == caldav::todo::PushOutcome::Deleted {
+                                    repo::todo::remove_synced(conn, id)
+                                } else {
+                                    repo::todo::mark_synced(conn, id, &href, None, "")
+                                }
+                            })
+                            .await?;
+                        pushed += 1;
+                    }
+                    Err(error) => tracing::warn!(%error, "task push failed for {}", row.ical_uid),
+                }
+            }
+        }
+        Ok((pulled, pushed))
+    }
+
+    /// Wake the account's calendar worker so queued task edits go up at once
+    /// instead of waiting for the next poll.
+    fn nudge_calendar_sync(&self, account_id: i64) {
+        let handles = self.cal_handles.clone();
+        tokio::spawn(async move {
+            if let Some(handle) = handles.read().await.get(&account_id).cloned() {
+                handle.nudge();
+            }
+        });
+    }
+
     /// Create a meeting. The event lands on the local calendar immediately,
     /// in the calendar chosen for it or else the account's default, and goes
     /// up to that calendar's server. Its guests hear of it once: from that

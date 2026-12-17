@@ -10,6 +10,8 @@ pub mod route;
 pub mod rrule;
 pub mod sync;
 pub mod task;
+// Fork change C5: CalDAV VTODO task lists (Synology Calendar).
+pub mod todo;
 pub mod xml;
 
 pub use http::{DavAuth, DavResponse, HttpTransport, Transport};
