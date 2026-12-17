@@ -120,8 +120,21 @@
 
 - 经确认：本次**仅合并客户端上游**，`server/` 作为部署副本，不做上游合并。
 - 群晖任务走 CalDAV 直连，不经自建同步服务器，因此服务端**无功能性改造**；按要求
-  「与本次改造无关的 server 代码不要修改」，仅按「客户端+服务端都发」的计划做版本号递进
-  并发版（0.0.1 → 0.0.2，如发版时确认）。
+  「与本次改造无关的 server 代码不要修改」，仅按「客户端+服务端都发」的计划做版本号递进。
+- 服务端 `shileiye/flectar-mail-sync-server`：仅 `[package]` 版本 0.0.1 → 0.0.2
+  （`Cargo.toml` + `Cargo.lock` 的 flectar-mail-sync-server 包条目），vendor 子 crate 版本不变；
+  本地 `server/` 工作副本同步该版本改动。tag `v0.0.2` 已推送，release.yml 构建 Linux/Windows
+  二进制并发布。
+
+### 2.6 发布过程注意事项（v0.1.3）
+
+- 合并上游后 pot 从 3324 → 3373 条，tag 门禁要求 es/ru 100%。补齐 53 条新译文（es/ru 各
+  53 条），并修正 1 条复数形式（`"The damaged file stays on this device for one day."` 在 pot 中
+  是带 `msgid_plural` 的复数条目，须写 `msgstr[0..]` 而非 `msgstr`，否则 msgmerge 判 fuzzy）。
+- 本地无 gettext，用 portable GNU gettext（msgmerge/msgfmt/msgattrib）复现门禁，确认
+  es/ru 均 3372 translated、0 untranslated、0 fuzzy。
+- tag 因翻译补齐移动过两次，最终 tag `v0.1.3` 指向 `f39fa8aa`（main）。**后续合并上游若再改
+  pot，必须重跑翻译门禁**。
 
 ---
 
