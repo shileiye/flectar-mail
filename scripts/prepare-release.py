@@ -50,11 +50,12 @@ def prepare(source: Path, destination: Path, version: str, repository: str, date
         ("flectar-mail-ios-arm64", "flectar-mail-ios-arm64.ipa", ios_release.ipa_name(version)),
         ("flectar-mail-android-signed-arm64", "flectar-mail.apk", f"flectar-mail-{version}-android-arm64.apk"),
     )
-    # A fork may have no macOS arm64 runner. Its release can omit the macOS
-    # downloads when FLECTAR_SKIP_MACOS is set, while every other platform
-    # still gets the same verified staging and checksums.
+    # A fork may have no Apple runners. Its release can omit the macOS and
+    # iOS downloads when FLECTAR_SKIP_MACOS is set, while every other platform
+    # still gets the same verified staging and checksums. Fork change P2:
+    # Apple builds are off by default, so skip the IPA here too.
     if os.environ.get("FLECTAR_SKIP_MACOS") == "1":
-        packages = tuple(p for p in packages if "macos" not in p[0])
+        packages = tuple(p for p in packages if "macos" not in p[0] and "ios" not in p[0])
 
     # Validate every input before copying anything; unrelated benchmark files
     # are intentionally excluded from the public downloads.
@@ -65,13 +66,18 @@ def prepare(source: Path, destination: Path, version: str, repository: str, date
             raise ValueError(f"Expected exactly one nonempty {artifact}/{name}, found {len(matches)}")
         selected.append((matches[0], output_name))
     # AltStore and SideStore read the newest IPA's description from the
-    # latest release, at a fixed address (scripts/ios-release.py).
-    ipa = next(path for path, name in selected if name == ios_release.ipa_name(version))
-    altstore_source = json.dumps(ios_release.source(ipa, version, repository, date), indent=2, ensure_ascii=False)
+    # latest release, at a fixed address (scripts/ios-release.py). Fork P2:
+    # when Apple platforms are skipped there is no IPA or AltStore source.
+    ipa = next((path for path, name in selected if name == ios_release.ipa_name(version)), None)
+    altstore_source = (
+        json.dumps(ios_release.source(ipa, version, repository, date), indent=2, ensure_ascii=False)
+        if ipa is not None else None
+    )
     destination.mkdir()  # Refuse to mix new artifacts with a stale dist folder.
     for path, name in selected:
         shutil.copyfile(path, destination / name)
-    (destination / ios_release.SOURCE_NAME).write_text(altstore_source + "\n", encoding="utf-8")
+    if altstore_source is not None:
+        (destination / ios_release.SOURCE_NAME).write_text(altstore_source + "\n", encoding="utf-8")
     checksums = []
     for output in sorted(destination.iterdir()):
         with output.open("rb") as stream:
@@ -128,11 +134,12 @@ def release_notes(version: str) -> str:
         "receive Flathub updates yet; close-to-tray is disabled in that package. "
         "SHA256SUMS covers every download, and GitHub "
         "records signed build-provenance attestations.\n\n"
-        "The iOS app (iOS 17 or later) is unsigned. Sideload it with AltStore, "
-        "SideStore, or Sideloadly, which sign it with your Apple ID; see "
-        "https://github.com/flectar/mail/blob/main/docs/install.md#ios. In AltStore "
-        "or SideStore, add the source "
-        f"{ios_release.source_address('flectar/mail')} to receive updates.\n\n"
+        + ("" if skip_macos else
+           "The iOS app (iOS 17 or later) is unsigned. Sideload it with AltStore, "
+           "SideStore, or Sideloadly, which sign it with your Apple ID; see "
+           "https://github.com/flectar/mail/blob/main/docs/install.md#ios. In AltStore "
+           "or SideStore, add the source "
+           f"{ios_release.source_address('flectar/mail')} to receive updates.\n\n")
         + android
     )
 

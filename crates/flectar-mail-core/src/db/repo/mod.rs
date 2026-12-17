@@ -38,6 +38,8 @@ pub mod snoozes;
 pub mod sync_failures;
 pub mod synced_sends;
 pub mod threads;
+// Fork change C4: CalDAV VTODO tasks (Synology Calendar).
+pub mod todo;
 pub mod transfers;
 
 use crate::models::{Address, AuthKind, CalendarConnectionKind, MailProtocol, Provider};

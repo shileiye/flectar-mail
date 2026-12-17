@@ -243,7 +243,8 @@ pub async fn discover(t: &dyn Transport, base_url: &str) -> Result<Discovery> {
     // Shortcut: the URL is itself a calendar collection.
     if let Ok(ms) = propfind(t, base_url, "0", xml::propfind_collections()).await
         && let Some(item) = ms.items.first()
-        && item.is_vevent_calendar()
+        && (item.is_vevent_calendar() || item.is_vtodo_calendar())
+    // fork C7: allow task lists
     {
         return Ok(Discovery {
             principal_url: None,
@@ -296,7 +297,8 @@ pub async fn discover(t: &dyn Transport, base_url: &str) -> Result<Discovery> {
     let calendars: Vec<DiscoveredCalendar> = ms
         .items
         .iter()
-        .filter(|i| i.is_vevent_calendar() && !i.href.is_empty())
+        // fork C7: persist VTODO task lists too (Synology Calendar tasks).
+        .filter(|i| (i.is_vevent_calendar() || i.is_vtodo_calendar()) && !i.href.is_empty())
         .map(|i| {
             let url = resolve(&home, &i.href)?;
             Ok(DiscoveredCalendar {

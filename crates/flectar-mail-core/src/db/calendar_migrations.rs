@@ -162,6 +162,8 @@ CREATE INDEX idx_calendar_actions_due
     Migration::Plain(include_str!("migrations/calendar_012_shared_calendars.sql")),
     Migration::Plain(include_str!("migrations/calendar_013_server_copies.sql")),
     Migration::Plain(include_str!("migrations/calendar_014_editor_metadata.sql")),
+    // Fork change C2: CalDAV VTODO task lists (Synology Calendar tasks).
+    Migration::Plain(include_str!("migrations/calendar_015_tasks.sql")),
 ];
 pub const LATEST_VERSION: i64 = MIGRATIONS.len() as i64;
 
@@ -240,7 +242,10 @@ mod tests {
 
     #[test]
     fn editor_refresh_preserves_events_and_pending_changes() {
-        let mut conn = staged(LATEST_VERSION - 1);
+        // Fork change C2: stage just before the editor-metadata migration
+        // (014). Using LATEST_VERSION-1 would now stage before the tasks
+        // migration (015) and this test would not exercise 014 at all.
+        let mut conn = staged(14);
         conn.execute_batch(
             "INSERT INTO calendar_connections (id,account_id,kind,base_url)
              VALUES (1,7,'microsoft','https://graph.test/'), (2,7,'generic','https://dav.test/');
@@ -298,6 +303,7 @@ mod tests {
             "calendar_handed_reminders",
             "calendar_reminders",
             "calendar_secret_moves",
+            "calendar_tasks", // fork change C2
             "calendars",
             "message_calendars",
             "pending_actions",

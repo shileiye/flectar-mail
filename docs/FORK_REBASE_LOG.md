@@ -1,0 +1,135 @@
+# Fork 改造与上游合并日志
+
+本文件记录本 fork（`shileiye/flectar-mail`，上游 `flectar/mail`）相对上游的所有改造点、改造原因，以及后续再次合并上游代码时的注意事项。**每次合并上游或改动改造功能后都必须更新本文件**，以确保改造功能不会被后续合并覆盖或破坏。
+
+若合并出现冲突，原则：**调整改造功能代码以适配上游代码**，而不是回退上游改动；调整后在本文件登记新的适配点。
+
+---
+
+## 0. 基线
+
+| 项目 | 值 |
+|---|---|
+| 本次改造起始提交（fork v0.1.2 发布点） | `f632867f` |
+| 合并的上游版本 | `f30efacf`（`upstream/main`，179 个提交） |
+| 上游合并提交 | `d7e7d738`（`Merge upstream/main into fork before v0.1.3 task-list rework`） |
+| 备份 tag | `pre-v0.1.3-backup`（指向 `f632867f`，可随时回退） |
+| 改造目标版本 | v0.1.3 |
+| 最终验证 | GitHub Actions `quality.yml` run `50014014312` 全部 success（Apple lints 按 P3 跳过）；核心单测 2580 passed |
+
+---
+
+## 1. Fork 既有定制（必须长期保留）
+
+这些是 fork 为 Release/合规/翻译门禁做的既有改造。**每次合并上游后逐条核对**，发现被上游覆盖必须恢复。
+
+| # | 文件 | 改造内容 | 原因 | 合并注意 |
+|---|---|---|---|---|
+| F1 | `Cargo.toml`、`Cargo.lock`、`platform/android/Cargo.lock` | 包版本由 fork 独立递进（当前 0.1.2→0.1.3） | 上游版本与 fork Release 版本不同步 | 上游改版本时以 fork 版本号为准 |
+| F2 | `resources/com.flectar.mail.metainfo.xml` | 顶部保留 fork 的 `<release>` 条目 | AppStream 发布元数据 | 上游新增 release 时保留 fork 历史条目 |
+| F3 | `platform/ohos/shell/AppScope/app.json5` | versionName / versionCode 由 fork 独立递进 | 鸿蒙版本号 | 同 F1 |
+| F4 | `platform/android/app-signing-certificate.{pem,sha256}`、`src/platform/android_signing.rs`、`scripts/test-release.py` | fork 临时签名证书、pin `b70667a4…`、SHA-1 / redirect 断言 | fork 无上游 Android 签名密钥 | 上游若更新证书断言，改回 fork 值 |
+| F5 | `.github/workflows/quality.yml` | `SYNC_SERVER_OPTIONAL` 门禁（fork push tag 跳过私有镜像 e2e） | fork 拉不到私有同步服务器镜像 | 上游改动该 job 时保留 fork 条件 |
+| F6 | `.github/workflows/native-platforms.yml` | `rpm-pages` job 增加 `!github.event.repository.fork` | fork 无 Pages 与上游发布密钥 | 保留该条件 |
+| F7 | `.github/workflows/manual-release.yml` | 手动发布路径（workflow_dispatch） | fork 跳过 macOS 后用该路径发布 | 上游不删则保留 |
+| F8 | `scripts/prepare-release.py`、`scripts/test-release.py` | `FLECTAR_SKIP_MACOS` 支持 | fork 跳过 macOS 产物打包 | 保留 |
+| F9 | `lang/es`、`lang/ru` | fork 补齐的西/俄译文（翻译门禁要求 tag 时 100%） | 上游 pot 更新后门禁会失败 | 每次 pot 变更需重新补齐 es/ru |
+
+---
+
+## 2. 本次改造（v0.1.3 任务列表 / Apple 平台跳过）
+
+> 改造进行中，逐项填写。每条记录：文件、改造内容、原因、冲突处理、重新合并注意。
+
+### 2.1 上游合并
+
+- `d7e7d738`：合并 `upstream/main`（179 提交），**无冲突**。
+- 合并后逐条核对 F1–F9，全部保留（核对方式见第 1 节表格中对应文件）。
+
+### 2.2 流水线：Apple 平台默认关闭
+
+- **`native-platforms.yml`**
+  - P1：`macos` / `ios` job 的 `if` 从 `github.event_name == 'push' || inputs.include_*` 改为
+    `github.event_name == 'workflow_dispatch' && inputs.include_*`。原因：fork 无稳定 macOS arm64
+    runner，Apple 平台默认不编译，仅显式 dispatch 时编译。
+  - P1：`release` job 的条件对 `needs.macos.result` / `needs.ios.result` 增加 `== 'skipped'` 分支，
+    否则 Apple job 被跳过时 Release 永不触发。
+  - P2：`Prepare release downloads` 步骤增加 `FLECTAR_SKIP_MACOS: "1"`，使 tag 构建跳过 Apple 产物。
+- **`quality.yml`**
+  - P3：新增 `workflow_dispatch.inputs.include_apple`（默认 false）；`apple` job 的 `if` 改为仅
+    `workflow_dispatch && inputs.include_apple`。PR/main/tag 不再编译 Apple lint。
+- **`scripts/prepare-release.py`**
+  - P2：`FLECTAR_SKIP_MACOS=1` 时同时过滤 `macos` 与 `ios` 产物；IPA 缺失时不再 `StopIteration`，
+    且不生成 AltStore source；发布说明按 skip 状态省略 iOS/macOS 段落。
+
+**冲突注意**：上游若调整这些 job 的依赖或输入，`release` 条件的 skipped 分支与 `FLECTAR_SKIP_MACOS`
+环境变量必须保留；Apple job 默认关闭的语义不要被恢复成 push 触发。
+
+### 2.3 CalDAV 任务列表核心层（全部新增/最小侵入）
+
+- **新增 `crates/flectar-mail-core/src/calendar/todo.rs`**（C1）：VTODO 的 iCalendar 解析与序列化，
+  自包含，仅依赖稳定的 `calendar::parse_dt`。含单测。
+- **新增 `db/migrations/calendar_015_tasks.sql`**（C2）：`calendar_tasks` 表与索引，独立表，不动
+  `calendar_events`。在 `db/calendar_migrations.rs` 末尾追加一条 `Migration::Plain`。
+- **`models.rs`**（C3）：新增 `CalendarTask`（camelCase 序列化）、`CreateTaskArgs`。
+- **新增 `db/repo/todo.rs`**（C4）：任务 CRUD、dirty 队列、server upsert（保留本地未同步编辑）、
+  href/etag 辅助；在 `db/repo/mod.rs` 注册 `pub mod todo`。
+- **新增 `caldav/todo.rs`**（C5）：VTODO `calendar-query`/`multiget` 拉取、PUT/DELETE 推送（If-Match /
+  If-None-Match: *），`generic_transport`（Synology 为 generic CalDAV）；含单测。
+- **`caldav/xml.rs`**：`DavItem` 增加 `supports_vtodo` 字段与 `is_vtodo_calendar()`（C5/C7），解析
+  `<comp name="VTODO"/>`；纯新增字段，不改 VEVENT 逻辑。
+- **`caldav/discovery.rs`**（C7）：发现过滤由 `is_vevent_calendar()` 放宽为
+  `is_vevent_calendar() || is_vtodo_calendar()`，使群晖任务集合被保存为 calendar 行。
+- **`lib.rs`**（C6）：`Core` 新增 `list_tasks` / `create_task` / `update_task` / `delete_task` /
+  `sync_tasks` 和 `nudge_calendar_sync`，集中在 `list_events` 之后的一个代码块。
+
+**冲突注意**：以上除 `xml.rs`/`discovery.rs` 的两处小改与 `lib.rs` 的一个代码块外，全部是独立新文件。
+上游若重构 `caldav::xml::DavItem`，需保留 `supports_vtodo`；若改 discovery 过滤，需保留
+`|| is_vtodo_calendar()`；若改 `list_events` 周边，任务代码块整体平移即可。新文件不会与上游冲突。
+
+### 2.4 CalDAV 任务列表 UI（fork change C8/C9）
+
+- **新增 `ui/dialogs/task-list-dialog.slint`**（C8）：独立任务对话框 + `TaskUi` global（列表、勾选
+  完成、新建/保存/删除、刷新、状态行）。任务相关文案用普通字符串，不进 i18n 目录，避免 tag 时
+  es/ru 完整度门禁需要新译文。
+- **`ui/models.slint`**（C8）：新增 `CalendarTaskRow` 结构体。
+- **`ui/app.slint`**（C8）：导入并渲染 `TaskListDialog`；新增 `calendar-open-tasks` 回调；日历视图
+  增加 “Tasks” 按钮。
+- **`src/mail.rs`**（C9）：`CoreMailSource` 增加 `load_tasks` / `create_task` / `update_task` /
+  `delete_task` / `sync_tasks` 直通方法。
+- **`src/main.rs`**（C9）：`run()` 内新增一个代码块，桥接 `TaskUi` 的全部回调与 Core；打开对话框时
+  先 `sync_tasks` 再加载；任务账户取第一个已连接账户（多账户选择留待后续）。
+
+**冲突注意**：上游大幅改动 `app.slint`/`main.rs` 时，按 `fork change C8/C9` 注释定位整块重放；
+新对话框文件与 `CalendarTaskRow` 独立，不会冲突。
+
+### 2.5 版本与翻译
+
+- 版本 0.1.2 → 0.1.3：`Cargo.toml`、`Cargo.lock`（flectar-mail 包）、
+  `platform/android/Cargo.lock`、`platform/ohos/shell/AppScope/app.json5`
+  （versionName 0.1.3 / versionCode 1039999）、
+  `resources/com.flectar.mail.metainfo.xml`（顶部新增 0.1.3 release，日期 2026-12-17）。
+- `scripts/release-metadata.py` 校验输出：version=0.1.3 / native_version=0.1.3 /
+  msix_version=1.103.9999.0 / prerelease=false。
+- 任务 UI 文案用普通字符串，**未新增 i18n 字符串**，因此 pot 未变，tag 时的 es/ru 完整度门禁
+  不受影响。若上游改了 pot，仍按既有流程补齐 es/ru（见 F9）。
+
+---
+
+## 4. 服务端（同步服务器）
+
+- 经确认：本次**仅合并客户端上游**，`server/` 作为部署副本，不做上游合并。
+- 群晖任务走 CalDAV 直连，不经自建同步服务器，因此服务端**无功能性改造**；按要求
+  「与本次改造无关的 server 代码不要修改」，仅按「客户端+服务端都发」的计划做版本号递进
+  并发版（0.0.1 → 0.0.2，如发版时确认）。
+
+---
+
+## 3. 后续合并上游的标准流程
+
+1. `git fetch upstream --tags`，在改造分支上 `git merge --no-ff upstream/main`。
+2. 按第 1 节表格逐条核对 fork 既有定制（F1–F9）。
+3. 按第 2 节逐条核对本次改造点（2.2–2.5），确认未被覆盖。
+4. 若上游改动了同一文件导致冲突：**保留上游的通用改进，调整 fork 改造代码适配之**；适配后在对应条目登记。
+5. 跑翻译门禁等价校验（es/ru pot 变更后必须补齐）。
+6. 更新本文件基线表与改造条目。
