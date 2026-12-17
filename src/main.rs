@@ -4251,38 +4251,36 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let runtime_for_tasks = runtime.clone();
         let task_account = Rc::new(Cell::new(0i64));
 
-        // Convert core tasks to the Slint rows, fetching task-list names from
-        // the calendar state where available.
-        let fill_rows = Rc::new(
-            move |app: &AppWindow, tasks: Vec<flectar_mail_core::models::CalendarTask>| {
-                let rows: Vec<CalendarTaskRow> = tasks
-                    .into_iter()
-                    .map(|task| {
-                        let due_label = task.due_at.map_or_else(String::new, |ms| {
-                            chrono::DateTime::<chrono::Utc>::from_timestamp_millis(ms)
-                                .map(|d| d.format("%Y-%m-%d").to_string())
-                                .unwrap_or_default()
-                        });
-                        let detail = task.description.clone().unwrap_or_default();
-                        CalendarTaskRow {
-                            id: task.id as i32,
-                            uid: task.uid.into(),
-                            title: task.summary.clone().unwrap_or_default().into(),
-                            detail: detail.into(),
-                            status: task.status.clone().into(),
-                            due_label: due_label.into(),
-                            completed: task.status.eq_ignore_ascii_case("COMPLETED"),
-                            editable: task.editable,
-                            calendar: String::new().into(),
-                        }
-                    })
-                    .collect();
-                app.global::<TaskUi>()
-                    .set_tasks(slint::ModelRc::new(slint::VecModel::from(rows)));
-            },
-        );
+        // Convert core tasks to the Slint rows. A plain function pointer is
+        // Send/Copy, so it can be moved into the runtime's async closures.
+        fn fill_rows(app: &AppWindow, tasks: Vec<flectar_mail_core::models::CalendarTask>) {
+            let rows: Vec<CalendarTaskRow> = tasks
+                .into_iter()
+                .map(|task| {
+                    let due_label = task.due_at.map_or_else(String::new, |ms| {
+                        chrono::DateTime::<chrono::Utc>::from_timestamp_millis(ms)
+                            .map(|d| d.format("%Y-%m-%d").to_string())
+                            .unwrap_or_default()
+                    });
+                    let detail = task.description.clone().unwrap_or_default();
+                    CalendarTaskRow {
+                        id: task.id as i32,
+                        uid: task.uid.into(),
+                        title: task.summary.clone().unwrap_or_default().into(),
+                        detail: detail.into(),
+                        status: task.status.clone().into(),
+                        due_label: due_label.into(),
+                        completed: task.status.eq_ignore_ascii_case("COMPLETED"),
+                        editable: task.editable,
+                        calendar: String::new().into(),
+                    }
+                })
+                .collect();
+            app.global::<TaskUi>()
+                .set_tasks(slint::ModelRc::new(slint::VecModel::from(rows)));
+        }
 
-        let fill_for_open = Rc::clone(&fill_rows);
+        let fill_for_open = fill_rows;
         let open_inbox = Rc::clone(&inbox_for_tasks);
         let open_runtime = runtime_for_tasks.clone();
         let open_account = Rc::clone(&task_account);
@@ -4301,7 +4299,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             drop(state);
             open_account.set(account_id);
             let weak = app.as_weak();
-            let fill = Rc::clone(&fill_for_open);
+            let fill = fill_for_open;
             open_runtime.spawn(async move {
                 // Pull tasks from Synology/other CalDAV servers on open.
                 let _ = core.sync_tasks(account_id).await;
@@ -4325,7 +4323,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let refresh_runtime = runtime_for_tasks.clone();
         let refresh_account = Rc::clone(&task_account);
         let refresh_app = app.as_weak();
-        let fill_for_refresh = Rc::clone(&fill_rows);
+        let fill_for_refresh = fill_rows;
         app.global::<TaskUi>().on_refresh(move || {
             let Some(app) = refresh_app.upgrade() else {
                 return;
@@ -4335,7 +4333,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             };
             let account_id = refresh_account.get();
             let weak = app.as_weak();
-            let fill = Rc::clone(&fill_for_refresh);
+            let fill = fill_for_refresh;
             refresh_runtime.spawn(async move {
                 let status = match core.sync_tasks(account_id).await {
                     Ok((pulled, pushed)) => format!("Synced: {} pulled, {} pushed", pulled, pushed),
@@ -4370,7 +4368,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let toggle_inbox = Rc::clone(&inbox_for_tasks);
         let toggle_runtime = runtime_for_tasks.clone();
         let toggle_app = app.as_weak();
-        let fill_for_toggle = Rc::clone(&fill_rows);
+        let fill_for_toggle = fill_rows;
         app.global::<TaskUi>().on_toggle_done(move |id, checked| {
             let Some(app) = toggle_app.upgrade() else {
                 return;
@@ -4398,7 +4396,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 due_all_day: false,
             };
             let weak = app.as_weak();
-            let fill = Rc::clone(&fill_for_toggle);
+            let fill = fill_for_toggle;
             toggle_runtime.spawn(async move {
                 // A toggle must keep the task's title/due; fetch then patch.
                 let mut args = patch;
@@ -4421,7 +4419,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let delete_inbox = Rc::clone(&inbox_for_tasks);
         let delete_runtime = runtime_for_tasks.clone();
         let delete_app = app.as_weak();
-        let fill_for_delete = Rc::clone(&fill_rows);
+        let fill_for_delete = fill_rows;
         app.global::<TaskUi>().on_remove_task(move |id| {
             let Some(app) = delete_app.upgrade() else {
                 return;
@@ -4431,7 +4429,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             };
             let account_id = task_account.get();
             let weak = app.as_weak();
-            let fill = Rc::clone(&fill_for_delete);
+            let fill = fill_for_delete;
             delete_runtime.spawn(async move {
                 let _ = core.delete_task(i64::from(id)).await;
                 let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
@@ -4445,7 +4443,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let save_inbox = Rc::clone(&inbox_for_tasks);
         let save_runtime = runtime_for_tasks.clone();
         let save_app = app.as_weak();
-        let fill_for_save = Rc::clone(&fill_rows);
+        let fill_for_save = fill_rows;
         app.global::<TaskUi>().on_save(move || {
             let Some(app) = save_app.upgrade() else {
                 return;
@@ -4472,7 +4470,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 .and_then(|d| d.and_hms_opt(0, 0, 0))
                 .map(|d| d.and_utc().timestamp_millis());
             let weak = app.as_weak();
-            let fill = Rc::clone(&fill_for_save);
+            let fill = fill_for_save;
             save_runtime.spawn(async move {
                 let args = flectar_mail_core::models::CreateTaskArgs {
                     account_id,
