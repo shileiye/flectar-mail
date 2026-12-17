@@ -4255,7 +4255,6 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         // the calendar state where available.
         let fill_rows = Rc::new(
             move |app: &AppWindow, tasks: Vec<flectar_mail_core::models::CalendarTask>| {
-                use slint::Model;
                 let rows: Vec<CalendarTaskRow> = tasks
                     .into_iter()
                     .map(|task| {
@@ -4266,7 +4265,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                         });
                         let detail = task.description.clone().unwrap_or_default();
                         CalendarTaskRow {
-                            id: task.id,
+                            id: task.id as i32,
                             uid: task.uid.into(),
                             title: task.summary.clone().unwrap_or_default().into(),
                             detail: detail.into(),
@@ -4404,14 +4403,14 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 // A toggle must keep the task's title/due; fetch then patch.
                 let mut args = patch;
                 let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
-                if let Some(task) = tasks.into_iter().find(|t| t.id == id) {
+                if let Some(task) = tasks.into_iter().find(|t| t.id == i64::from(id)) {
                     args.summary = task.summary.unwrap_or_default();
                     args.description = task.description;
                     args.due_at = task.due_at;
                     args.due_all_day = task.due_all_day;
                     args.calendar_id = task.calendar_id;
                 }
-                let _ = core.update_task(id, args).await;
+                let _ = core.update_task(i64::from(id), args).await;
                 let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
                 let _ = weak.upgrade_in_event_loop(move |app| {
                     fill(&app, tasks);
@@ -4434,7 +4433,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             let weak = app.as_weak();
             let fill = Rc::clone(&fill_for_delete);
             delete_runtime.spawn(async move {
-                let _ = core.delete_task(id).await;
+                let _ = core.delete_task(i64::from(id)).await;
                 let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
                 let _ = weak.upgrade_in_event_loop(move |app| {
                     fill(&app, tasks);
@@ -4486,7 +4485,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     due_all_day: due_at.is_some(),
                 };
                 if selected > 0 {
-                    let _ = core.update_task(selected, args).await;
+                    let _ = core.update_task(i64::from(selected), args).await;
                 } else {
                     let _ = core.create_task(args).await;
                 }
