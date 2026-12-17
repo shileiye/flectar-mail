@@ -18,10 +18,12 @@ use crate::{
 };
 use flectar_mail_core::{
     config::Paths,
+    db::StoreKind,
     events::{CoreEvent, TransferReport},
     models::{
         Account, AccountConfig, CalendarConnection, CardDavConnection, JmapContacts, ListOrder,
-        MailGrouping, MessageCursor, Settings, ThreadCursor, normalized_workspace_list_pane_width,
+        Look, MailGrouping, MessageCursor, Settings, ThreadCursor,
+        normalized_workspace_list_pane_width,
     },
 };
 use serde::{Deserialize, Serialize};
@@ -616,7 +618,7 @@ pub(crate) enum StartupUpdate {
         snapshot: Box<WarmStartSnapshot>,
         applied: tokio::sync::oneshot::Sender<()>,
     },
-    Ready(Result<Box<StartupSnapshot>, String>),
+    Ready(Result<Box<StartupSnapshot>, mail::StartFailure>),
     MailMetadata(Result<mail::MailMetadata, String>),
     Calendar {
         generation: u64,
@@ -668,6 +670,8 @@ pub(crate) struct PendingCoreUpdates {
     pub(crate) calendar_changed: bool,
     pub(crate) contacts_changed: bool,
     pub(crate) device_sync: DeviceSyncUpdates,
+    /// The stores SQLite called damaged, with its words for each.
+    pub(crate) damaged_stores: Vec<(StoreKind, String)>,
 }
 
 /// What Flectar Mail Sync reported since the window last looked.
@@ -690,6 +694,15 @@ pub(crate) struct DeviceSyncUpdates {
 }
 
 impl PendingCoreUpdates {
+    /// The core's damaged stores, each kept once.
+    fn record_damaged(&mut self, stores: Vec<(StoreKind, String)>) {
+        for (store, words) in stores {
+            if !self.damaged_stores.iter().any(|(known, _)| *known == store) {
+                self.damaged_stores.push((store, words));
+            }
+        }
+    }
+
     fn record_threads(&mut self, thread_ids: Vec<i64>) {
         if self.all_mail_changed {
             return;
@@ -712,7 +725,7 @@ pub(crate) async fn load_startup_snapshot(
     oauth_redirects: flectar_mail_core::oauth::redirect::OAuthRedirectBrokerHandle,
     preferred_scope: Scope,
     metrics: &StartupMetrics,
-) -> Result<StartupSnapshot, String> {
+) -> Result<StartupSnapshot, mail::StartFailure> {
     let core = CoreMailSource::start(paths, credentials, oauth_redirects).await?;
     metrics.emit("core_opened", serde_json::Value::Null);
     // The first page shows only the active profile's accounts.
@@ -816,6 +829,16 @@ pub(crate) fn spawn_core_event_listener(
     wake: UiWake,
 ) {
     let mut events = core.subscribe_events();
+    // A store found damaged before anyone listened, as by a query of the
+    // launch, was told of to no one.
+    let damaged = core.file_core().damaged_stores();
+    if !damaged.is_empty() {
+        pending
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .record_damaged(damaged);
+        wake.wake();
+    }
     // Weak, so the loop still ends when the core and its event bus are gone.
     let stores = Arc::downgrade(&core.file_core());
     let accounts_changed = core.account_change_notice();
@@ -986,6 +1009,17 @@ pub(crate) fn spawn_core_event_listener(
                         .blocked_changed = true;
                     true
                 }
+                Ok(CoreEvent::StoreDamaged { .. }) => {
+                    let damaged = stores
+                        .upgrade()
+                        .map(|core| core.damaged_stores())
+                        .unwrap_or_default();
+                    pending
+                        .lock()
+                        .unwrap_or_else(|poisoned| poisoned.into_inner())
+                        .record_damaged(damaged);
+                    true
+                }
                 Ok(CoreEvent::AccountsChanged) => {
                     // Before the window reads the accounts again, so a
                     // snapshot read earlier can't put back what changed.
@@ -1001,10 +1035,13 @@ pub(crate) fn spawn_core_event_listener(
                     // Settings and accounts may have changed by sync, and
                     // the status it reported is lost: read them again.
                     accounts_changed.note();
-                    let status = stores.upgrade().map(|core| core.device_sync_status());
+                    let core = stores.upgrade();
+                    let status = core.as_ref().map(|core| core.device_sync_status());
+                    let damaged = core.map(|core| core.damaged_stores()).unwrap_or_default();
                     let mut pending = pending
                         .lock()
                         .unwrap_or_else(|poisoned| poisoned.into_inner());
+                    pending.record_damaged(damaged);
                     pending.changed_threads.clear();
                     pending.all_mail_changed = true;
                     pending.calendar_changed = true;
@@ -1121,8 +1158,6 @@ pub(crate) fn apply_presentation(app: &AppWindow, settings: &Settings, change: S
     } else if formats_changed {
         crate::date_format::reload(app);
     }
-    app.set_monochrome_sidebar_icons(settings.monochrome_sidebar_icons);
-    crate::corners::apply(app, settings.corners);
     app.set_show_avatars(settings.show_avatars);
     crate::apply_list_rows(app, settings);
     app.set_group_mail_by_date(settings.group_mail_by_date);
@@ -1136,7 +1171,23 @@ pub(crate) fn apply_presentation(app: &AppWindow, settings: &Settings, change: S
         }
         .into(),
     );
+    // The look stays on each device, where another device's choices show
+    // under the one in use.
+    let look = if change.includes_device_choices() {
+        settings.look
+    } else {
+        crate::look::shown(app)
+    };
+    apply_look(app, settings, look);
+}
+
+/// The saved theme, corners and sidebar icons, and `look` over them, which
+/// sets its own where it follows the system (src/look.rs).
+pub(crate) fn apply_look(app: &AppWindow, settings: &Settings, look: Look) {
+    app.set_monochrome_sidebar_icons(settings.monochrome_sidebar_icons);
+    crate::corners::apply(app, settings.corners);
     apply_theme(app, settings);
+    crate::look::apply(app, look);
 }
 
 /// Shows saved settings: at startup once the mail store opens, after a
@@ -1684,6 +1735,7 @@ mod warm_start_tests {
                 is_inline: false,
                 in_body: false,
                 holds_files: false,
+                inside_message: false,
             }),
             attachment_total: 1,
             detached: false,
