@@ -586,6 +586,7 @@ export component SettingsDialog inherits Rectangle {
     in-out property <string> theme_mode: "system";
     in-out property <bool> show_avatars: true;
     in-out property <bool> show_tabs: true;
+    in-out property <bool> show_completed_tasks: false;
     in property <bool> spelling_available: false;
     in-out property <bool> spelling_enabled: true;
     in property <bool> spelling_installed: false;
@@ -766,6 +767,7 @@ export component SettingsDialog inherits Rectangle {
     callback save_custom_theme(color, color, color, color, color, color, color, color, color, color) -> bool;
     callback save_avatar_visibility(bool);
     callback save_show_tabs(bool);
+    callback save_show_completed_tasks(bool);
     callback save_spelling_enabled(bool);
     callback save_group_mail_by_date(bool);
     callback save_conversation_view(bool);
@@ -2633,6 +2635,19 @@ export component SettingsDialog inherits Rectangle {
                                             title-color: root.body-text;
                                             description-color: root.faint-text;
                                             selected(index, value) => { root.select-first-weekday(index); }
+                                        }
+                                        Rectangle { height: SettingsMetrics.row-line-width; background: root.border-subtle; }
+                                        SettingsSwitchRow {
+                                            compact: root.compact;
+                                            title: "显示已完成任务";
+                                            description: "勾选后，已完成的任务仍会显示在日历上";
+                                            checked: root.show_completed_tasks;
+                                            title-color: root.body-text;
+                                            description-color: root.faint-text;
+                                            toggled(checked) => {
+                                                root.show_completed_tasks = checked;
+                                                root.save_show_completed_tasks(checked);
+                                            }
                                         }
                                     }
                                 }

@@ -3801,14 +3801,31 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
     let form_for_edit = Rc::clone(&calendar_editor_form);
     let inbox_for_editor_details = Rc::clone(&state);
     let runtime_for_editor_details = runtime.clone();
+
+    // Shared task-editor reminder models, created before the calendar edit
+    // callback so both it and the task dialog callbacks can use them.
+    let task_choices_mrc: slint::ModelRc<slint::SharedString> =
+        slint::ModelRc::new(slint::VecModel::from(task_reminder_choices(&app)));
+    let task_rows_mrc: slint::ModelRc<i32> =
+        slint::ModelRc::new(slint::VecModel::from(Vec::<i32>::new()));
+    {
+        let ui = app.global::<TaskUi>();
+        ui.set_reminder_choices(task_choices_mrc.clone());
+        ui.set_reminder_rows(task_rows_mrc.clone());
+    }
+
     app.on_calendar_edit_event(move |event_id, occurrence| {
         let Some(app) = app_weak.upgrade() else {
             return;
         };
         // A task was clicked on the calendar: open the task dialog instead.
-        if event_id <= calendar::TASK_ID_OFFSET {
+        // Tasks occupy negative calendar ids: TASK_ID_OFFSET + task.id, with
+        // task.id >= 1, so they are strictly greater than TASK_ID_OFFSET.
+        // Event ids come from the database and are always positive, so any
+        // negative id is a task. Using <= here missed every real task and
+        // sent it to the event editor, which failed with "not found:event".
+        if let Some(task_id) = calendar::task_id_from_calendar_id(event_id) {
             if let Some(core) = inbox_for_edit.borrow().core.clone() {
-                let task_id = (event_id as i64) - (calendar::TASK_ID_OFFSET as i64);
                 // Load the task's fields into the dialog so it can be edited.
                 let account_id = inbox_for_edit
                     .borrow()
@@ -3823,32 +3840,12 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                         .await
                         .unwrap_or_default();
                     let _ = weak.upgrade_in_event_loop(move |app| {
-                        let ui = app.global::<TaskUi>();
                         if let Some(task) = tasks.iter().find(|t| t.id == task_id) {
-                            ui.set_title_input(task.summary.clone().unwrap_or_default().into());
-                            ui.set_detail_input(
-                                task.description.clone().unwrap_or_default().into(),
-                            );
-                            ui.set_due_input(
-                                task.due_at
-                                    .and_then(|ms| {
-                                        chrono::DateTime::<chrono::Utc>::from_timestamp_millis(ms)
-                                    })
-                                    .map(|d| d.format("%Y-%m-%d").to_string())
-                                    .unwrap_or_default()
-                                    .into(),
-                            );
-                            ui.set_reminders_input(
-                                task.reminders
-                                    .iter()
-                                    .map(|m| m.to_string())
-                                    .collect::<Vec<_>>()
-                                    .join(",")
-                                    .into(),
-                            );
+                            fill_task_dialog(&app, task);
                         }
-                        ui.set_selected_id(i32::try_from(task_id).unwrap_or(0));
-                        ui.set_open(true);
+                        app.global::<TaskUi>()
+                            .set_selected_id(i32::try_from(task_id).unwrap_or(0));
+                        app.global::<TaskUi>().set_open(true);
                     });
                 });
             }
@@ -3996,9 +3993,9 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let Some(app) = app_weak.upgrade() else {
             return;
         };
-        // A task on the calendar routes to the task dialog for deletion.
-        if event_id <= calendar::TASK_ID_OFFSET {
-            let task_id = (event_id as i64) - (calendar::TASK_ID_OFFSET as i64);
+        // A task on the calendar routes to task deletion. See the edit
+        // callback: task ids are negative but strictly above TASK_ID_OFFSET.
+        if let Some(task_id) = calendar::task_id_from_calendar_id(event_id) {
             if let Some(core) = inbox_for_calendar_delete.borrow().core.clone() {
                 let weak = app.as_weak();
                 runtime_for_calendar_delete.spawn(async move {
@@ -4339,6 +4336,10 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 .set_tasks(slint::ModelRc::new(slint::VecModel::from(rows)));
         }
 
+        // Reuse the same reminder row model the calendar edit callback fills,
+        // so every path into the task dialog edits one shared row model.
+        let reminder_rows_model: slint::ModelRc<i32> = task_rows_mrc.clone();
+
         let fill_for_open = fill_rows;
         let open_inbox = Rc::clone(&inbox_for_tasks);
         let open_runtime = runtime_for_tasks.clone();
@@ -4369,6 +4370,97 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     app.global::<TaskUi>().set_open(true);
                 });
             });
+        });
+
+        // Open a task by its negative calendar id, from a calendar row: a
+        // month bar, a week block or the "+N more" day list. All three end up
+        // here, so a folded task opens just like a visible one.
+        let open_task_inbox = Rc::clone(&inbox_for_tasks);
+        let open_task_runtime = runtime_for_tasks.clone();
+        let open_task_app = app.as_weak();
+        let open_task_account = Rc::clone(&task_account);
+        app.on_calendar_open_task(move |calendar_id| {
+            let Some(task_id) = calendar::task_id_from_calendar_id(calendar_id) else {
+                return;
+            };
+            let Some(app) = open_task_app.upgrade() else {
+                return;
+            };
+            let Some(core) = open_task_inbox.borrow().core.clone() else {
+                return;
+            };
+            let account_id = open_task_inbox
+                .borrow()
+                .connected_accounts
+                .first()
+                .map(|a| a.id)
+                .unwrap_or(0);
+            open_task_account.set(account_id);
+            let weak = app.as_weak();
+            open_task_runtime.spawn(async move {
+                let _ = core.sync_tasks(account_id).await;
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                let _ = weak.upgrade_in_event_loop(move |app| {
+                    if let Some(task) = tasks.iter().find(|t| t.id == task_id) {
+                        fill_task_dialog(&app, task);
+                        app.global::<TaskUi>()
+                            .set_selected_id(i32::try_from(task_id).unwrap_or(0));
+                        app.global::<TaskUi>().set_status("".into());
+                        app.global::<TaskUi>().set_open(true);
+                    }
+                });
+            });
+        });
+
+        // The checkbox on a calendar task row marks it complete in place.
+        // The callback runs on the main thread, so update the core and refresh
+        // synchronously, exactly as the calendar-source toggle does.
+        let toggle_cal_inbox = Rc::clone(&inbox_for_tasks);
+        let toggle_cal_runtime = runtime_for_tasks.clone();
+        let toggle_cal_app = app.as_weak();
+        let toggle_cal_account = Rc::clone(&task_account);
+        let toggle_cal_calendar = Rc::clone(&calendar_state);
+        app.on_calendar_toggle_task(move |calendar_id, done| {
+            let Some(task_id) = calendar::task_id_from_calendar_id(calendar_id) else {
+                return;
+            };
+            let Some(app) = toggle_cal_app.upgrade() else {
+                return;
+            };
+            let Some(core) = toggle_cal_inbox.borrow().core.clone() else {
+                return;
+            };
+            let account_id = toggle_cal_account.get();
+            let status = if done {
+                "COMPLETED".to_string()
+            } else {
+                "NEEDS-ACTION".to_string()
+            };
+            let tasks = toggle_cal_runtime.block_on(core.load_tasks(account_id, None))
+                .unwrap_or_default();
+            if let Some(task) = tasks.into_iter().find(|t| t.id == task_id) {
+                let args = flectar_mail_core::models::CreateTaskArgs {
+                    account_id,
+                    calendar_id: task.calendar_id,
+                    summary: task.summary.unwrap_or_default(),
+                    description: task.description,
+                    status: Some(status),
+                    priority: task.priority,
+                    due_at: task.due_at,
+                    due_all_day: task.due_all_day,
+                    reminders: task.reminders,
+                };
+                let _ = toggle_cal_runtime.block_on(core.update_task(task_id, args));
+            }
+            if let Ok(mut state) = toggle_cal_calendar.try_borrow_mut() {
+                let _ = refresh_calendar_events(
+                    &core,
+                    &toggle_cal_runtime,
+                    &mut state,
+                    &toggle_cal_inbox.borrow().connected_accounts,
+                );
+                apply_calendar(&app, &state, Local::now().date_naive());
+            }
         });
 
         let close_app = app.as_weak();
@@ -4406,14 +4498,32 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             });
         });
 
+        let select_inbox = Rc::clone(&inbox_for_tasks);
+        let select_runtime = runtime_for_tasks.clone();
+        let select_account = Rc::clone(&task_account);
         let select_app = app.as_weak();
         app.global::<TaskUi>().on_select(move |id| {
-            if let Some(app) = select_app.upgrade() {
-                app.global::<TaskUi>().set_selected_id(id);
-            }
+            let Some(app) = select_app.upgrade() else {
+                return;
+            };
+            app.global::<TaskUi>().set_selected_id(id);
+            let Some(core) = select_inbox.borrow().core.clone() else {
+                return;
+            };
+            let account_id = select_account.get();
+            let weak = app.as_weak();
+            select_runtime.spawn(async move {
+                let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
+                let _ = weak.upgrade_in_event_loop(move |app| {
+                    if let Some(task) = tasks.iter().find(|t| t.id == i64::from(id)) {
+                        fill_task_dialog(&app, task);
+                    }
+                });
+            });
         });
 
         let new_app = app.as_weak();
+        let new_rows = task_rows_mrc.clone();
         app.global::<TaskUi>().on_new_task(move || {
             if let Some(app) = new_app.upgrade() {
                 let ui = app.global::<TaskUi>();
@@ -4421,8 +4531,38 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 ui.set_title_input("".into());
                 ui.set_detail_input("".into());
                 ui.set_due_input("".into());
-                ui.set_reminders_input("".into());
+                ui.set_due_time_input("".into());
+                ui.set_selected_completed(false);
+                ui.set_status("".into());
+                replace_model_rows(&new_rows, vec![]);
             }
+        });
+
+        // Reminder rows are indexes into the preset choices, as in the event
+        // editor. Keep them in the shared model so the dialog re-renders.
+        let add_app = app.as_weak();
+        let add_rows = task_rows_mrc.clone();
+        let add_choices = task_choices_mrc.clone();
+        app.global::<TaskUi>().on_add_reminder(move || {
+            if let Some(app) = add_app.upgrade() {
+                let presets = task_reminder_presets();
+                let choices = task_reminder_choices(&app);
+                if add_choices.iter().ne(choices.iter().cloned()) {
+                    replace_model_rows(&add_choices, choices);
+                }
+                // Default a new reminder to "15 minutes before" when offered.
+                let default = presets.iter().position(|p| *p == 15).unwrap_or(0);
+                let _ = add_rows.push_row(default as i32);
+            }
+        });
+        let change_rows = task_rows_mrc.clone();
+        app.global::<TaskUi>()
+            .on_change_reminder(move |index, choice| {
+                change_rows.set_row_data(usize::try_from(index).unwrap_or(0), choice);
+            });
+        let remove_rows = task_rows_mrc.clone();
+        app.global::<TaskUi>().on_remove_reminder(move |index| {
+            let _ = remove_rows.remove_row(usize::try_from(index).unwrap_or(0));
         });
 
         let toggle_inbox = Rc::clone(&inbox_for_tasks);
@@ -4469,6 +4609,8 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     args.due_at = task.due_at;
                     args.due_all_day = task.due_all_day;
                     args.calendar_id = task.calendar_id;
+                    // Keep the task's reminders when only toggling completion.
+                    args.reminders = task.reminders;
                 }
                 let _ = core.update_task(i64::from(id), args).await;
                 let tasks = core.load_tasks(account_id, None).await.unwrap_or_default();
@@ -4508,6 +4650,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let save_app = app.as_weak();
         let fill_for_save = fill_rows;
         let save_account = Rc::clone(&task_account);
+        let save_rows = reminder_rows_model.clone();
         app.global::<TaskUi>().on_save(move || {
             let Some(app) = save_app.upgrade() else {
                 return;
@@ -4524,7 +4667,8 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             let title = ui.get_title_input().to_string();
             let detail_text = ui.get_detail_input().to_string();
             let due_text = ui.get_due_input().to_string();
-            let reminders_text = ui.get_reminders_input().to_string();
+            let time_text = ui.get_due_time_input().to_string();
+            let completed = ui.get_selected_completed();
             let description = if detail_text.is_empty() {
                 None
             } else {
@@ -4532,8 +4676,20 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             };
             let due_at = chrono::NaiveDate::parse_from_str(&due_text, "%Y-%m-%d")
                 .ok()
-                .and_then(|d| d.and_hms_opt(0, 0, 0))
+                .and_then(|d| {
+                    let (h, m) = chrono::NaiveTime::parse_from_str(&time_text, "%H:%M")
+                        .map(|t| (t.hour(), t.minute()))
+                        .unwrap_or((0, 0));
+                    d.and_hms_opt(h, m, 0)
+                })
                 .map(|d| d.and_utc().timestamp_millis());
+            let has_time = !time_text.is_empty();
+            // Reminder rows are preset indexes; map them back to minutes.
+            let presets = task_reminder_presets();
+            let reminders: Vec<i64> = save_rows
+                .iter()
+                .filter_map(|index| presets.get(usize::try_from(index).ok()?).copied())
+                .collect();
             let weak = app.as_weak();
             let fill = fill_for_save;
             save_runtime.spawn(async move {
@@ -4542,15 +4698,15 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     calendar_id: None,
                     summary: title,
                     description,
-                    status: None,
+                    status: if completed {
+                        Some("COMPLETED".to_string())
+                    } else {
+                        None
+                    },
                     priority: None,
                     due_at,
-                    due_all_day: due_at.is_some(),
-                    reminders: reminders_text
-                        .split(',')
-                        .filter_map(|v| v.trim().parse::<i64>().ok())
-                        .filter(|v| *v >= 0)
-                        .collect(),
+                    due_all_day: due_at.is_some() && !has_time,
+                    reminders,
                 };
                 if selected > 0 {
                     let _ = core.update_task(i64::from(selected), args).await;
@@ -4564,7 +4720,8 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     app.global::<TaskUi>().set_title_input("".into());
                     app.global::<TaskUi>().set_detail_input("".into());
                     app.global::<TaskUi>().set_due_input("".into());
-                    app.global::<TaskUi>().set_reminders_input("".into());
+                    app.global::<TaskUi>().set_due_time_input("".into());
+                    app.global::<TaskUi>().set_selected_completed(false);
                 });
             });
         });
@@ -9653,6 +9810,81 @@ fn configure_emoji_font_fallback() -> Result<(), Box<dyn std::error::Error>> {
         .ok_or_else(|| std::io::Error::other("bundled Noto Emoji font is invalid"))?;
     fonts.set_generic_families(GenericFamily::Emoji, std::iter::once(noto_emoji));
     Ok(())
+}
+
+/// The reminder presets a task editor offers, shared with the event editor
+/// and the settings screen (the indexes match `EventReminders.lead-choices`).
+fn task_reminder_presets() -> &'static [i64] {
+    &settings_controller::REMINDER_LEADS
+}
+
+/// Labels for the task reminder choices, in the same order as the presets.
+/// Uses the app's own reminder wording, so tasks read exactly like events.
+fn task_reminder_choices(app: &AppWindow) -> Vec<slint::SharedString> {
+    let words = app.global::<EventReminders>();
+    task_reminder_presets()
+        .iter()
+        .map(|m| words.invoke_lead_label(*m as i32))
+        .collect()
+}
+
+/// Fill the task dialog's fields from a core task. Every caller (list click,
+/// calendar click, open-task) uses this so the editor always shows the full
+/// task, including its reminders and completion state.
+/// Replace a Slint model's rows with `values`, using only Model trait methods
+/// so the model can be a `ModelRc` (Send + Sync) passed into event callbacks.
+fn replace_model_rows<T: Clone + 'static>(model: &slint::ModelRc<T>, values: Vec<T>) {
+    let len = model.row_count();
+    for (index, value) in values.iter().enumerate() {
+        if index < len {
+            let _ = model.set_row_data(index, value.clone());
+        } else {
+            let _ = model.push_row(value.clone());
+        }
+    }
+    for index in (values.len()..len).rev() {
+        let _ = model.remove_row(index);
+    }
+}
+
+fn fill_task_dialog(app: &AppWindow, task: &flectar_mail_core::models::CalendarTask) {
+    let ui = app.global::<TaskUi>();
+    ui.set_title_input(task.summary.clone().unwrap_or_default().into());
+    ui.set_detail_input(task.description.clone().unwrap_or_default().into());
+    let (date, time) = task
+        .due_at
+        .and_then(chrono::DateTime::<chrono::Utc>::from_timestamp_millis)
+        .map(|d| {
+            let local = d.with_timezone(&chrono::Local);
+            (
+                local.format("%Y-%m-%d").to_string(),
+                local.format("%H:%M").to_string(),
+            )
+        })
+        .unwrap_or_default();
+    ui.set_due_input(date.into());
+    ui.set_due_time_input(time.into());
+    ui.set_selected_completed(task.status.eq_ignore_ascii_case("COMPLETED"));
+    // Map each stored reminder (minutes) to its preset index. A custom value
+    // not among the presets is shown as the nearest preset; the first preset
+    // (0) is the "at the time" choice.
+    let rows: Vec<i32> = task
+        .reminders
+        .iter()
+        .map(|m| {
+            let presets = task_reminder_presets();
+            presets
+                .iter()
+                .position(|p| p == m)
+                .or_else(|| presets.iter().position(|p| p >= m))
+                .unwrap_or(presets.len().saturating_sub(1))
+                as i32
+        })
+        .collect();
+    // Get the models from the UI here, on the main thread: ModelRc is not
+    // Send, so it must never be captured by an event-loop callback.
+    replace_model_rows(&ui.get_reminder_choices(), task_reminder_choices(app));
+    replace_model_rows(&ui.get_reminder_rows(), rows);
 }
 
 /// Failed loads leave the editor closed and use a persistent main-window

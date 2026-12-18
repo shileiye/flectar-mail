@@ -6,20 +6,30 @@
 
 import { ScrollView } from "std-widgets.slint";
 import { Button } from "../components/button.slint";
-import { CheckBox, LineEdit } from "../components/controls.slint";
+import { CheckBox, LineEdit, TextEdit } from "../components/controls.slint";
+import { Select } from "../components/select.slint";
 import { AppTheme, LayoutMetrics } from "../design-system.slint";
 import { TypeScale } from "../typography.slint";
 import { CalendarTaskRow } from "../models.slint";
+import { EventReminders } from "../event-reminders.slint";
 
 export global TaskUi {
     in-out property <bool> open: false;
     in property <[CalendarTaskRow]> tasks: [];
-    in property <string> title-input: "";
-    in property <string> detail-input: "";
-    in property <string> due-input: "";
-    // Comma-separated minutes before due, e.g. "15,60"; empty = global default.
-    in property <string> reminders-input: "";
+    in-out property <string> title-input: "";
+    in-out property <string> detail-input: "";
+    // Date (YYYY-MM-DD) and time (HH:MM). Empty date means no due date.
+    in-out property <string> due-input: "";
+    in-out property <string> due-time-input: "";
+    // Reminder rows are indexes into `reminder-choices`, like the event
+    // editor: each row is one reminder, so a task can have several.
+    in property <[string]> reminder-choices: [];
+    in property <[int]> reminder-rows: [];
+    callback add-reminder();
+    callback change-reminder(int, int);
+    callback remove-reminder(int);
     in-out property <int> selected-id: 0;
+    in-out property <bool> selected-completed: false;
     // Feedback line, e.g. pull/push counts or an error.
     in property <string> status: "";
 
@@ -89,9 +99,9 @@ export component TaskListDialog inherits Rectangle {
                         border-radius: LayoutMetrics.corner-base;
                         TouchArea {
                             clicked => {
+                                // Rust loads every field of the task into the
+                                // editor, including its reminders and status.
                                 TaskUi.select(task.id);
-                                TaskUi.title-input = task.title;
-                                TaskUi.detail-input = task.detail;
                             }
                         }
                         HorizontalLayout {
@@ -136,17 +146,44 @@ export component TaskListDialog inherits Rectangle {
                     placeholder-text: "任务标题";
                     text <=> TaskUi.title-input;
                 }
-                LineEdit {
+                TextEdit {
+                    height: 64px;
                     placeholder-text: "备注（可选）";
                     text <=> TaskUi.detail-input;
                 }
-                LineEdit {
-                    placeholder-text: "截止日期（YYYY-MM-DD，可选）";
-                    text <=> TaskUi.due-input;
+                HorizontalLayout {
+                    spacing: 8px;
+                    LineEdit {
+                        placeholder-text: "截止日期（YYYY-MM-DD）";
+                        text <=> TaskUi.due-input;
+                    }
+                    LineEdit {
+                        placeholder-text: "时间（HH:MM）";
+                        text <=> TaskUi.due-time-input;
+                    }
                 }
-                LineEdit {
-                    placeholder-text: "提醒时间（提前分钟，逗号分隔，如 15,60；留空用默认）";
-                    text <=> TaskUi.reminders-input;
+                CheckBox {
+                    text: "已完成";
+                    checked: TaskUi.selected-completed;
+                    toggled => { if TaskUi.selected-id > 0 { TaskUi.toggle-done(TaskUi.selected-id, self.checked); } }
+                }
+                Text { text: "提醒（可添加多个）"; color: AppTheme.muted; font-size: TypeScale.caption; font-weight: 700; }
+                if TaskUi.reminder-rows.length == 0 : Text { text: "无提醒（到点不通知）"; color: AppTheme.muted; font-size: TypeScale.body; }
+                for row[index] in TaskUi.reminder-rows : HorizontalLayout {
+                    spacing: 8px;
+                    Select {
+                        model: TaskUi.reminder-choices;
+                        current-index <=> row;
+                        selected => { TaskUi.change-reminder(index, self.current-index); }
+                    }
+                    Button {
+                        text: "删除";
+                        clicked => { TaskUi.remove-reminder(index); }
+                    }
+                }
+                Button {
+                    text: "添加提醒";
+                    clicked => { TaskUi.add-reminder(); }
                 }
                 HorizontalLayout {
                     spacing: 10px;

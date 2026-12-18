@@ -2671,6 +2671,12 @@ impl CoreMailSource {
             .await
     }
 
+    /// Whether completed CalDAV tasks still appear on the calendar.
+    pub async fn set_show_completed_tasks(&self, enabled: bool) -> Result<(), String> {
+        self.update_settings(move |settings| settings.show_completed_tasks = enabled)
+            .await
+    }
+
     pub async fn set_compose_in_window(&self, enabled: bool) -> Result<(), String> {
         self.update_settings(move |settings| settings.compose_in_window = enabled)
             .await

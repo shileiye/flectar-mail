@@ -3,7 +3,7 @@ import { SidebarAccountHeading, SidebarColorToggle, SidebarGroupLabel } from "si
 import { CalendarBar, CalendarDay, CalendarEventRow, CalendarSourceRow, CalendarTimedBlock, CalendarWeekDay } from "../models.slint";
 import { Button } from "button.slint";
 import { Tabs } from "tabs.slint";
-import { FloatingActionButton, IconButton, ToolbarIconButton } from "controls.slint";
+import { CheckBox, FloatingActionButton, IconButton, ToolbarIconButton } from "controls.slint";
 import { CalendarDetailsDialog } from "../dialogs/calendar-details-dialog.slint";
 import { EventReminderChoice } from "../event-reminders.slint";
 import { ConfirmationDialog } from "confirmation-dialog.slint";
@@ -510,6 +510,11 @@ export component FunctionalCalendarView inherits Rectangle {
     // repeating event the occurrence its RECURRENCE-ID names (else empty).
     callback edit-event(int, string);
     callback delete-event(int, string);
+    // A task on the calendar (negative id) opens the task dialog instead of
+    // the event details dialog. The parameter is the task's local id.
+    callback open-task(int);
+    // Mark a calendar task (negative id) complete or not, from its row checkbox.
+    callback toggle-task(int, bool);
     // Answer the invitation with this id: "accepted", "tentative" or
     // "declined", and for one occurrence its RECURRENCE-ID (else empty).
     callback answer-event(int, string, string);
@@ -638,6 +643,14 @@ export component FunctionalCalendarView inherits Rectangle {
     }
 
     function show-event(event: CalendarEventRow) {
+        // Tasks share the event list but carry negative calendar ids. They
+        // must open the task dialog, never the event detail panel: loading a
+        // task through the event path fails with "not found:event" and the
+        // event reminder loader cannot find it either.
+        if event.id < 0 {
+            root.open-task(event.id);
+            return;
+        }
         root.detail-kind = "event";
         root.detail-title = event.title;
         root.detail-subtitle = event.source == "local" ? @tr("Created in Flectar Mail") : @tr("Synced provider event");
@@ -1209,9 +1222,9 @@ export component FunctionalCalendarView inherits Rectangle {
                     opacity: root.faded(event) ? 0.55 : 1;
                     background: root.event-fill(event);
                     Rectangle { x: 0px; width: 4px; height: parent.height; border-radius: self.width / 2; background: parent.border-color; }
-                    agenda-title := Text { x: 14px; y: 8px; width: parent.width - 28px; height: max(24px, self.preferred-height); text: event.title; color: root.title-color; font-size: TypeScale.body-large; font-weight: 700; overflow: elide; vertical-alignment: center; }
+                    agenda-title := Text { x: event.id < 0 ? 46px : 14px; y: 8px; width: parent.width - self.x - 14px; height: max(24px, self.preferred-height); text: event.title; color: root.title-color; font-size: TypeScale.body-large; font-weight: 700; overflow: elide; vertical-alignment: center; }
                     if root.faded(event) : Rectangle { x: agenda-title.x; y: agenda-title.y + agenda-title.height / 2; width: min(agenda-title.width, agenda-title.preferred-width); height: 1px; background: root.title-color; }
-                    agenda-detail := Text { x: 14px; y: agenda-title.y + agenda-title.height + 2px; width: parent.width - 28px; height: max(20px, self.preferred-height); text: root.state(event) != "" ? root.state(event) + " · " + event.detail : event.detail; color: root.secondary-color; font-size: TypeScale.secondary; overflow: elide; vertical-alignment: center; }
+                    agenda-detail := Text { x: agenda-title.x; y: agenda-title.y + agenda-title.height + 2px; width: parent.width - self.x - 14px; height: max(20px, self.preferred-height); text: root.state(event) != "" ? root.state(event) + " · " + event.detail : event.detail; color: root.secondary-color; font-size: TypeScale.secondary; overflow: elide; vertical-alignment: center; }
                     TouchArea {
                         accessible-role: button;
                         accessible-label: @tr("View details for {}", event.title);
@@ -1219,6 +1232,13 @@ export component FunctionalCalendarView inherits Rectangle {
                         accessible-action-default => { root.show-event(event); }
                         clicked => { root.show-event(event); }
                         mouse-cursor: pointer;
+                    }
+                    if event.id < 0 : CheckBox {
+                        x: 12px;
+                        y: (parent.height - self.height) / 2;
+                        checked: event.status == "COMPLETED";
+                        accessible-label: "标记任务已完成";
+                        toggled => { root.toggle-task(event.id, !self.checked); }
                     }
                 }
                 Rectangle {
@@ -1326,9 +1346,9 @@ export component FunctionalCalendarView inherits Rectangle {
                         background: day-list-hit.has-hover ? root.control-hover-color : transparent;
                         opacity: root.faded(event) ? 0.55 : 1;
                         Rectangle { x: 8px; y: 10px; width: 4px; height: parent.height - 20px; border-radius: self.width / 2; background: root.event-color(event); }
-                        day-list-name := Text { x: 20px; y: 8px; width: parent.width - 28px; height: max(20px, self.preferred-height); text: event.title; color: root.title-color; font-size: TypeScale.secondary; font-weight: 700; overflow: elide; vertical-alignment: center; }
+                        day-list-name := Text { x: event.id < 0 ? 50px : 20px; y: 8px; width: parent.width - self.x - 8px; height: max(20px, self.preferred-height); text: event.title; color: root.title-color; font-size: TypeScale.secondary; font-weight: 700; overflow: elide; vertical-alignment: center; }
                         if root.faded(event) : Rectangle { x: day-list-name.x; y: day-list-name.y + day-list-name.height / 2; width: min(day-list-name.width, day-list-name.preferred-width); height: 1px; background: root.title-color; }
-                        day-list-detail := Text { x: 20px; y: day-list-name.y + day-list-name.height + 2px; width: parent.width - 28px; height: max(16px, self.preferred-height); text: root.state(event) != "" ? root.state(event) + " · " + event.detail : event.detail; color: root.secondary-color; font-size: TypeScale.caption; overflow: elide; vertical-alignment: center; }
+                        day-list-detail := Text { x: day-list-name.x; y: day-list-name.y + day-list-name.height + 2px; width: parent.width - self.x - 8px; height: max(16px, self.preferred-height); text: root.state(event) != "" ? root.state(event) + " · " + event.detail : event.detail; color: root.secondary-color; font-size: TypeScale.caption; overflow: elide; vertical-alignment: center; }
                         day-list-hit := TouchArea {
                             accessible-role: button;
                             accessible-label: @tr("View details for {}", event.title);
@@ -1336,6 +1356,13 @@ export component FunctionalCalendarView inherits Rectangle {
                             accessible-action-default => { day-list.close(); root.show-event(event); }
                             clicked => { day-list.close(); root.show-event(event); }
                             mouse-cursor: pointer;
+                        }
+                        if event.id < 0 : CheckBox {
+                            x: 18px;
+                            y: (parent.height - self.height) / 2;
+                            checked: event.status == "COMPLETED";
+                            accessible-label: "标记任务已完成";
+                            toggled => { root.toggle-task(event.id, !self.checked); }
                         }
                     }
                 }

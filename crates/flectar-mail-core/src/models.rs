@@ -4221,6 +4221,10 @@ pub struct Settings {
     /// Which invitations found in mail join the calendar before an answer.
     #[serde(default)]
     pub add_invitations: AddInvitations,
+    /// Show completed CalDAV tasks on the calendar. Off by default so a
+    /// finished task stops occupying a day; the task list always shows them.
+    #[serde(default)]
+    pub show_completed_tasks: bool,
     /// Desktop notification on new mail.
     #[serde(default = "default_true")]
     pub notifications_enabled: bool,
@@ -4666,6 +4670,7 @@ impl Default for Settings {
             reminder_snooze_minutes: default_reminder_snooze_minutes(),
             reminder_sound: String::new(),
             add_invitations: AddInvitations::default(),
+            show_completed_tasks: false,
             notifications_enabled: true,
             sync_interval_minutes: default_sync_interval_minutes(),
             sound_enabled: true,

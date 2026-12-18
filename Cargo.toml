@@ -44,7 +44,7 @@ web_atoms = { path = "crates/web_atoms" }
 
 [package]
 name = "flectar-mail"
-version = "0.1.3"
+version = "0.1.4"
 description = "A native email client built with Rust, Slint, and Blitz"
 license = "AGPL-3.0-only"
 repository = "https://github.com/flectar/mail"

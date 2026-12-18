@@ -1304,6 +1304,7 @@ export component AppWindow inherits Window {
     callback save_custom_theme(color, color, color, color, color, color, color, color, color, color) -> bool;
     callback save_avatar_visibility(bool);
     callback save_show_tabs(bool);
+    callback save_show_completed_tasks(bool);
     callback save_spelling_enabled(bool);
     callback save_conversation_view(bool);
     callback save_keep_messages_open(bool);
@@ -1415,6 +1416,10 @@ export component AppWindow inherits Window {
     callback calendar-open-editor();
     // Fork change C8: open the CalDAV task list dialog.
     callback calendar-open-tasks();
+    // Open a task from a calendar row by its negative calendar id.
+    callback calendar-open-task(int);
+    // Mark a calendar task complete from its row checkbox.
+    callback calendar-toggle-task(int, bool);
     // An event by its id, and one occurrence of a repeating event by its
     // RECURRENCE-ID (else empty).
     callback calendar-edit-event(int, string);
@@ -1757,6 +1762,8 @@ export component AppWindow inherits Window {
     in-out property <bool> show_avatars: true;
     // Show tabs: the desktop tab strip, or the compact tab switcher.
     in-out property <bool> show_tabs: true;
+    // Whether completed CalDAV tasks stay visible on the calendar.
+    in-out property <bool> show_completed_tasks: false;
     // Spelling: whether this platform checks it, whether the user wants it, and whether any
     // dictionary is installed to check with.
     in property <bool> spelling_available: false;
@@ -2714,6 +2721,8 @@ export component AppWindow inherits Window {
             today => { root.calendar-today(); }
             new-event => { root.calendar-open-editor(); }
             new-tasks => { root.calendar-open-tasks(); }
+            open-task(calendar-id) => { root.calendar-open-task(calendar-id); }
+            toggle-task(calendar-id, done) => { root.calendar-toggle-task(calendar-id, done); }
             edit-event(event-id, occurrence) => { root.calendar-edit-event(event-id, occurrence); }
             delete-event(event-id, occurrence) => { root.calendar-delete-event(event-id, occurrence); }
             answer-event(event-id, response, occurrence) => { root.calendar-answer-event(event-id, response, occurrence); }
@@ -2970,6 +2979,7 @@ export component AppWindow inherits Window {
             compact_rows <=> root.mail_compact_rows;
             preview_lines <=> root.mail_preview_lines;
             show_tabs <=> root.show_tabs;
+            show_completed_tasks <=> root.show_completed_tasks;
             spelling_available: root.spelling_available;
             spelling_enabled <=> root.spelling_enabled;
             spelling_installed: root.spelling_installed;
@@ -3093,6 +3103,7 @@ export component AppWindow inherits Window {
             save_avatar_visibility(enabled) => { root.save_avatar_visibility(enabled); }
             save_list_rows => { root.save_list_rows(); }
             save_show_tabs(enabled) => { root.save_show_tabs(enabled); }
+            save_show_completed_tasks(enabled) => { root.save_show_completed_tasks(enabled); }
             save_spelling_enabled(enabled) => { root.save_spelling_enabled(enabled); }
             prepare_profile_members(profile-id, account-id) => {
                 root.prepare_profile_members(profile-id, account-id);

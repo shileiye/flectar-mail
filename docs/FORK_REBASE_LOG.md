@@ -47,6 +47,34 @@ calendar_017/018，需继续给 fork 的提醒迁移让号。**
 - **长期注意**：fork 迁移一律写成幂等。改号（让上游占用）会让老库重跑改名后的步骤，任何裸 `CREATE TABLE` /
   `ALTER TABLE ADD COLUMN` 都会在老用户机上启动崩溃。
 
+### 第四轮（任务编辑修复 + 编辑器增强 + v0.1.4，2026-12-18）
+
+- **现象**：编辑/查看任务报 `无法加载活动的提醒：not found:event` 与 `无法加载日程详情：not found:event`，打不开。
+- **根因**：任务在日历上用负 id `TASK_ID_OFFSET + task.id` 表示（`task.id>=1`，故 `-999999` 等）。
+  路由判断写成 `event_id <= TASK_ID_OFFSET(-1000000)`，对真实任务恒假 → 任务行被当成日程加载 →
+  `CoreError::NotFound("event")`；`show-event` 还无条件调 `EventReminderChoice.load(负id)` 同样报错。
+- **修复**：
+  - `calendar.rs::task_id_from_calendar_id(calendar_id)`：`event_id < 0` 即任务（日程 id 恒正），
+    编辑回调与删除回调都用它；新增 `task_id_tests` 覆盖 "task.id=1 → -999999" 这个曾失败的边界。
+  - `calendar.slint::show-event`：负 id 改走 `open-task` 回调，直接打开任务对话框，不再进日程详情、
+    不再加载日程提醒；月历/周视图/agenda/`+N more` 日列表的任务点击统一走这条路径，折叠任务详情修复。
+  - `app.slint` 新增 `calendar-open-task(int)` / `calendar-toggle-task(int,bool)` 回调转发。
+- **任务编辑器增强（对齐日程体验）**：
+  - `task-list-dialog.slint`：多行备注（TextEdit）、截止日期+时间（HH:MM）、完成勾选、可增删的多个提醒
+    （`[int] reminder-rows` 索引到 `reminder-choices`，与日程编辑器同款 Select + Add/Remove）。
+  - main.rs：`fill_task_dialog` 统一填充全部字段；提醒在 VTODO VALARM 与编辑器间双向映射（用
+    `settings_controller::REMINDER_LEADS` 预设 + `EventReminders.lead_label` 标签）；保存时行索引还原为分钟。
+  - 注意：Slint 的 `ModelRc` 非 Send，不能进 `upgrade_in_event_loop` 闭包；`fill_task_dialog` 在闭包内
+    从 `app.global::<TaskUi>()` 现取 model，用 `replace_model_rows` 经 Model trait 改行。
+  - `on_toggle_done` 与日历勾选框都保留任务原有提醒（不再清空）。
+- **完成任务显示开关**：`Settings.show_completed_tasks`（`#[serde(default)]`，默认 false，兼容旧数据）；
+  设置→日历加"显示已完成任务"开关（中文硬编码，避免新增 @tr 触发翻译门禁）；
+  `refresh_calendar_events` 读取该设置，关闭时过滤 COMPLETED 任务。
+- **日历任务行勾选框**：agenda 与 `+N more` 日列表的任务行前加 CheckBox，勾选走 `calendar-toggle-task`，
+  主线程 block_on 更新 status 并刷新日历。
+- **发版**：版本号全量升到 0.1.4（Cargo.toml / Cargo.lock / android Cargo.lock / ohos app.json5 /
+  metainfo release 条目）；走 fork 既定 tag 流程，Apple 平台跳过。
+
 ---
 
 ## 1. Fork 既有定制（必须长期保留）

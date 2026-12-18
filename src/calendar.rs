@@ -551,6 +551,39 @@ pub(crate) fn core_calendar_event(event: CalendarEvent) -> LocalCalendarEvent {
 /// callbacks detect `id < 0` and route to the task dialog instead.
 pub(crate) const TASK_ID_OFFSET: i32 = -1_000_000;
 
+/// A local calendar id that belongs to a task, or None for a real event.
+/// Tasks are stored as `TASK_ID_OFFSET + task.id` with `task.id >= 1`, so
+/// their ids are negative but strictly greater than the offset. Real events
+/// come from the database with positive ids. Test the sign, not `<= offset`:
+/// a task with id 1 becomes -999999, which is greater than -1000000.
+pub(crate) fn task_id_from_calendar_id(calendar_id: i32) -> Option<i64> {
+    if calendar_id < 0 {
+        Some(i64::from(calendar_id) - i64::from(TASK_ID_OFFSET))
+    } else {
+        None
+    }
+}
+
+#[cfg(test)]
+mod task_id_tests {
+    use super::*;
+
+    #[test]
+    fn every_task_id_routes_back_and_events_do_not() {
+        for id in [1_i64, 2, 7, 999_999] {
+            let calendar_id = TASK_ID_OFFSET.saturating_add(i32::try_from(id).unwrap_or(0));
+            assert!(calendar_id < 0, "task {id} must map to a negative id");
+            assert_eq!(task_id_from_calendar_id(calendar_id), Some(id));
+        }
+        // The old `<= TASK_ID_OFFSET` check missed these.
+        assert!(task_id_from_calendar_id(-999_999).is_some());
+        assert!(task_id_from_calendar_id(TASK_ID_OFFSET).is_some());
+        // Real events (positive ids) never route to tasks.
+        assert_eq!(task_id_from_calendar_id(0), None);
+        assert_eq!(task_id_from_calendar_id(42), None);
+    }
+}
+
 /// Map a CalDAV task to a calendar row so it shows on the calendar. A task
 /// with no DUE is placed on its DTSTART, or on today when neither is set, so
 /// it is always visible; an all-day DUE becomes an all-day row.
@@ -630,11 +663,17 @@ pub(crate) fn refresh_calendar_events(
     accounts: &[Account],
 ) -> Result<(), String> {
     let (start_ms, end_ms) = calendar_range_millis(state.visible_month)?;
-    let (events, calendars, tasks) = runtime.block_on(async {
-        let (events, calendars) = tokio::join!(
+    let (events, calendars, tasks, show_completed) = runtime.block_on(async {
+        let (events, calendars, settings) = tokio::join!(
             core.load_events(start_ms, end_ms),
             core.load_calendars(None),
+            core.load_settings(),
         );
+        // Completed tasks are hidden from the calendar by default; the task
+        // list still shows them. The setting is opt-in.
+        let show_completed = settings
+            .map(|s| s.show_completed_tasks)
+            .unwrap_or(false);
         // Load tasks for every connected account so they appear on the
         // calendar alongside events.
         let mut all_tasks = Vec::new();
@@ -643,10 +682,15 @@ pub(crate) fn refresh_calendar_events(
                 all_tasks.append(&mut list);
             }
         }
-        (events, calendars, all_tasks)
+        (events, calendars, all_tasks, show_completed)
     });
     let mut rows: Vec<LocalCalendarEvent> = events?.into_iter().map(core_calendar_event).collect();
-    rows.extend(tasks.into_iter().map(task_calendar_event));
+    rows.extend(
+        tasks
+            .into_iter()
+            .filter(|task| show_completed || !task.status.eq_ignore_ascii_case("COMPLETED"))
+            .map(task_calendar_event),
+    );
     state.events = rows;
     state.accounts = calendar_accounts(accounts);
     state.sources = calendar_sources(calendars?);

@@ -1159,6 +1159,7 @@ pub(crate) fn apply_presentation(app: &AppWindow, settings: &Settings, change: S
     crate::apply_list_rows(app, settings);
     app.set_group_mail_by_date(settings.group_mail_by_date);
     app.set_show_tabs(settings.show_tabs);
+    app.set_show_completed_tasks(settings.show_completed_tasks);
     app.set_conversation_view(settings.conversation_view);
     app.set_show_account_markers(settings.show_account_badges);
     app.set_workspace_layout(
