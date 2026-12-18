@@ -471,6 +471,7 @@ mod tests {
                 due_all_day: false,
                 completed_at: None,
                 categories: vec![],
+                reminders: vec![],
                 editable: true,
             },
             ical_uid: "task-1@synology".into(),
