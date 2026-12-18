@@ -307,7 +307,7 @@ pub fn serialize_vtodo(todo: &VTodo) -> String {
         );
     }
     for minutes in &todo.reminders {
-        let minutes = minutes.clamp(0, 60 * 24 * 365);
+        let minutes = (*minutes).clamp(0, 60 * 24 * 365);
         out.push_str("\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Task reminder\r\n");
         out.push_str(&format!("TRIGGER:-PT{}M\r\nEND:VALARM", minutes));
     }
