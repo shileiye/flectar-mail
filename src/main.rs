@@ -1,6 +1,8 @@
 mod account_controller;
 mod account_discovery;
 mod account_mail_preferences;
+#[cfg(test)]
+mod account_removal_tests;
 mod account_status;
 mod address_books;
 #[cfg(desktop)]
@@ -9,8 +11,6 @@ mod ai_features;
 #[cfg(any(test, all(glibc, target_arch = "aarch64")))]
 pub mod allocator_restart;
 mod app_icon;
-#[cfg(test)]
-mod account_removal_tests;
 mod app_runtime;
 mod attachment_controller;
 mod attachment_reminder;
@@ -133,10 +133,18 @@ mod recipient_field;
 #[cfg(test)]
 mod screenshot_email;
 #[cfg(test)]
-mod screenshot_frameless;
-#[cfg(test)]
 mod screenshot_fixture;
+#[cfg(test)]
+mod screenshot_frameless;
 // A look's pictures are taken where its font, icons and material are.
+mod remote;
+mod renderer;
+mod renderer_input_controller;
+mod renderer_preferences;
+mod rendering_report;
+mod retained_model;
+mod rich_compose;
+mod saved_searches;
 #[cfg(all(
     test,
     any(
@@ -149,14 +157,6 @@ mod screenshot_fixture;
 mod screenshot_looks;
 #[cfg(test)]
 mod screenshot_traffic_lights;
-mod remote;
-mod renderer;
-mod renderer_input_controller;
-mod renderer_preferences;
-mod rendering_report;
-mod retained_model;
-mod rich_compose;
-mod saved_searches;
 mod sender_picker;
 mod server_search;
 mod settings_controller;
@@ -536,7 +536,10 @@ struct MailListUpdate {
 
 enum MailListUpdateKind {
     Refresh,
-    Pagination { cursor: MailCursor, generation: u64 },
+    Pagination {
+        cursor: MailCursor,
+        generation: u64,
+    },
     /// The rows before the first one, which `first` is the cursor of.
     Earlier {
         first: MailCursor,
@@ -1134,7 +1137,9 @@ fn resolve_mail_move(
                 Some(StandardMailbox::Archive) => MailDropDestination::Folder(target.folder_id),
                 Some(StandardMailbox::Spam) => MailDropDestination::Action("spam"),
                 Some(StandardMailbox::Trash) => MailDropDestination::Action("trash"),
-                Some(StandardMailbox::Sent | StandardMailbox::Drafts | StandardMailbox::Starred) => {
+                Some(
+                    StandardMailbox::Sent | StandardMailbox::Drafts | StandardMailbox::Starred,
+                ) => {
                     return Err("this mailbox is not a drop destination".to_owned());
                 }
                 Some(StandardMailbox::Inbox) | None if target.folder_id >= 0 => {
@@ -2084,9 +2089,10 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             Ok(Acquired::Primary(primary)) => Some(primary),
             Ok(Acquired::Forwarded) => return Ok(()),
             Ok(Acquired::Unresponsive(error)) => {
-                return Err(
-                    format!("Flectar Mail is already running but did not respond: {error}").into(),
-                );
+                return Err(format!(
+                    "Flectar Mail is already running but did not respond: {error}"
+                )
+                .into());
             }
             Err(error) => {
                 eprintln!("could not coordinate with other Flectar Mail processes: {error}");
@@ -2148,10 +2154,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
 
     // Match resources/com.flectar.mail.desktop so Wayland compositors and XDG
     // window managers can associate the native window with the installed icon.
-    #[cfg(all(
-        unix,
-        not(any(mobile, target_os = "macos"))
-    ))]
+    #[cfg(all(unix, not(any(mobile, target_os = "macos"))))]
     slint::set_xdg_app_id("com.flectar.mail")?;
 
     // Register the deterministic emoji face and the Han fallback before any
@@ -3102,16 +3105,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
     let contact_load_generation_for_save = Rc::clone(&contact_load_generation);
     let contacts_loading_for_save = Rc::clone(&contacts_loading);
     app.on_save_contact(
-        move |id,
-              name,
-              company,
-              job_title,
-              website,
-              birthday,
-              address,
-              notes,
-              tags,
-              favorite| {
+        move |id, name, company, job_title, website, birthday, address, notes, tags, favorite| {
             let Some(app) = app_weak.upgrade() else {
                 return;
             };
@@ -3121,9 +3115,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 .iter()
                 .find(|contact| contact.id == i64::from(id))
                 .cloned();
-            let promoting_suggestion = previous
-                .as_ref()
-                .is_some_and(|contact| !contact.is_managed);
+            let promoting_suggestion = previous.as_ref().is_some_and(|contact| !contact.is_managed);
             let new_contact_accounts = contacts_for_save
                 .borrow()
                 .scope
@@ -3813,6 +3805,55 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let Some(app) = app_weak.upgrade() else {
             return;
         };
+        // A task was clicked on the calendar: open the task dialog instead.
+        if event_id <= calendar::TASK_ID_OFFSET {
+            if let Some(core) = inbox_for_edit.borrow().core.clone() {
+                let task_id = (event_id as i64) - (calendar::TASK_ID_OFFSET as i64);
+                // Load the task's fields into the dialog so it can be edited.
+                let account_id = inbox_for_edit
+                    .borrow()
+                    .connected_accounts
+                    .first()
+                    .map(|a| a.id);
+                let weak = app.as_weak();
+                runtime_for_editor_details.spawn(async move {
+                    let _ = core.sync_tasks(account_id.unwrap_or(0)).await;
+                    let tasks = core
+                        .load_tasks(account_id.unwrap_or(0), None)
+                        .await
+                        .unwrap_or_default();
+                    let _ = weak.upgrade_in_event_loop(move |app| {
+                        let ui = app.global::<TaskUi>();
+                        if let Some(task) = tasks.iter().find(|t| t.id == task_id) {
+                            ui.set_title_input(task.summary.clone().unwrap_or_default().into());
+                            ui.set_detail_input(
+                                task.description.clone().unwrap_or_default().into(),
+                            );
+                            ui.set_due_input(
+                                task.due_at
+                                    .and_then(|ms| {
+                                        chrono::DateTime::<chrono::Utc>::from_timestamp_millis(ms)
+                                    })
+                                    .map(|d| d.format("%Y-%m-%d").to_string())
+                                    .unwrap_or_default()
+                                    .into(),
+                            );
+                            ui.set_reminders_input(
+                                task.reminders
+                                    .iter()
+                                    .map(|m| m.to_string())
+                                    .collect::<Vec<_>>()
+                                    .join(",")
+                                    .into(),
+                            );
+                        }
+                        ui.set_selected_id(i32::try_from(task_id).unwrap_or(0));
+                        ui.set_open(true);
+                    });
+                });
+            }
+            return;
+        }
         // One occurrence of a repeating event comes by its RECURRENCE-ID,
         // or empty for an event that doesn't repeat.
         let occurrence = occurrence.parse::<i64>().ok();
@@ -3955,6 +3996,20 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let Some(app) = app_weak.upgrade() else {
             return;
         };
+        // A task on the calendar routes to the task dialog for deletion.
+        if event_id <= calendar::TASK_ID_OFFSET {
+            let task_id = (event_id as i64) - (calendar::TASK_ID_OFFSET as i64);
+            if let Some(core) = inbox_for_calendar_delete.borrow().core.clone() {
+                let weak = app.as_weak();
+                runtime_for_calendar_delete.spawn(async move {
+                    let _ = core.delete_task(task_id).await;
+                    let _ = weak.upgrade_in_event_loop(|app| {
+                        app.global::<TaskUi>().set_selected_id(0);
+                    });
+                });
+            }
+            return;
+        }
         // One occurrence of a repeating event, by its RECURRENCE-ID, or
         // empty for the whole event.
         let occurrence = occurrence.parse::<i64>().ok();
@@ -4366,6 +4421,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 ui.set_title_input("".into());
                 ui.set_detail_input("".into());
                 ui.set_due_input("".into());
+                ui.set_reminders_input("".into());
             }
         });
 
@@ -4399,6 +4455,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 priority: None,
                 due_at: None,
                 due_all_day: false,
+                reminders: Vec::new(),
             };
             let weak = app.as_weak();
             let fill = fill_for_toggle;
@@ -4467,6 +4524,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             let title = ui.get_title_input().to_string();
             let detail_text = ui.get_detail_input().to_string();
             let due_text = ui.get_due_input().to_string();
+            let reminders_text = ui.get_reminders_input().to_string();
             let description = if detail_text.is_empty() {
                 None
             } else {
@@ -4488,6 +4546,11 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     priority: None,
                     due_at,
                     due_all_day: due_at.is_some(),
+                    reminders: reminders_text
+                        .split(',')
+                        .filter_map(|v| v.trim().parse::<i64>().ok())
+                        .filter(|v| *v >= 0)
+                        .collect(),
                 };
                 if selected > 0 {
                     let _ = core.update_task(i64::from(selected), args).await;
@@ -4501,6 +4564,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     app.global::<TaskUi>().set_title_input("".into());
                     app.global::<TaskUi>().set_detail_input("".into());
                     app.global::<TaskUi>().set_due_input("".into());
+                    app.global::<TaskUi>().set_reminders_input("".into());
                 });
             });
         });
@@ -6429,9 +6493,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                     calendar
                         .sources
                         .retain(|source| source.account_id != account_id);
-                    calendar
-                        .accounts
-                        .retain(|account| account.id != account_id);
+                    calendar.accounts.retain(|account| account.id != account_id);
                 }
             }
             if let Some(snapshot) = update.accounts.filter(|snapshot| {
@@ -6508,7 +6570,11 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                 app.set_smtp_username("".into());
                 app.set_smtp_password("".into());
             }
-            if let Some(removal) = update.account_removal.as_mut().filter(|removal| removal.removed) {
+            if let Some(removal) = update
+                .account_removal
+                .as_mut()
+                .filter(|removal| removal.removed)
+            {
                 let current_page = {
                     let mut state = ui_task_state.borrow_mut();
                     if let Some(metadata) = removal.metadata.take().filter(|_| state.has_mail()) {
@@ -7112,7 +7178,9 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
             return;
         };
         let Some(core) = state_for_sent_copy_policy.borrow().core.clone() else {
-            app.set_sync_status(UiMessage::plain("Sent copy settings require local mail data."));
+            app.set_sync_status(UiMessage::plain(
+                "Sent copy settings require local mail data.",
+            ));
             return;
         };
         let account_id = i64::from(account_id);
@@ -7121,9 +7189,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
         let updates = ui_task_tx_for_sent_copy_policy.clone();
         runtime_for_sent_copy_policy.spawn(async move {
             let message = match core.set_account_sent_copy_policy(account_id, &value).await {
-                Ok(_) => {
-                    UiMessage::plain("Sent copy settings updated.")
-                }
+                Ok(_) => UiMessage::plain("Sent copy settings updated."),
                 Err(error) => UiMessage::detail("Could not update Sent copy settings: {}", error),
             };
             // Reload on both success and failure so the selector always shows
@@ -7619,15 +7685,25 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
     let app_weak = app.as_weak();
     let state_for_empty_trash = Rc::clone(&state);
     app.on_empty_trash(move |requested_account_id| {
-        let Some(app) = app_weak.upgrade() else { return; };
+        let Some(app) = app_weak.upgrade() else {
+            return;
+        };
         let request = {
             let state = state_for_empty_trash.borrow();
-            if !state.using_core { return; }
+            if !state.using_core {
+                return;
+            }
             // A negative id empties the trash currently shown.
             let account_id = match (requested_account_id, state.scope) {
                 (0, _) | (..0, Scope::Unified(StandardMailbox::Trash)) => None,
                 (1.., _) => Some(i64::from(requested_account_id)),
-                (_, Scope::Account { account_id, mailbox: StandardMailbox::Trash }) => Some(account_id),
+                (
+                    _,
+                    Scope::Account {
+                        account_id,
+                        mailbox: StandardMailbox::Trash,
+                    },
+                ) => Some(account_id),
                 _ => return,
             };
             // Every account's trash means every shown account's while a
@@ -7838,7 +7914,12 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
     });
 
     register_settings_preference_callbacks(&app, &state, &runtime);
-    settings_controller::register_update_callbacks(&app, &state, &runtime, &platform.paths.cache_dir);
+    settings_controller::register_update_callbacks(
+        &app,
+        &state,
+        &runtime,
+        &platform.paths.cache_dir,
+    );
     #[cfg(desktop)]
     agents::register_settings(&app, &state, &runtime);
 
@@ -9935,7 +10016,11 @@ mod tests {
         let filtered = filtered_messages(&messages, scope, "calendar", "All mail", None);
 
         assert_eq!(filtered.len(), 2);
-        assert!(filtered.iter().all(|email| email.sender == "Google Calendar"));
+        assert!(
+            filtered
+                .iter()
+                .all(|email| email.sender == "Google Calendar")
+        );
     }
 
     #[test]

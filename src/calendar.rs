@@ -546,6 +546,83 @@ pub(crate) fn core_calendar_event(event: CalendarEvent) -> LocalCalendarEvent {
     }
 }
 
+/// Tasks use negative local ids so they can share the calendar's event list
+/// without colliding with real events. `event_row` and the edit/delete
+/// callbacks detect `id < 0` and route to the task dialog instead.
+pub(crate) const TASK_ID_OFFSET: i32 = -1_000_000;
+
+/// Map a CalDAV task to a calendar row so it shows on the calendar. A task
+/// with no DUE is placed on its DTSTART, or on today when neither is set, so
+/// it is always visible; an all-day DUE becomes an all-day row.
+pub(crate) fn task_calendar_event(
+    task: flectar_mail_core::models::CalendarTask,
+) -> LocalCalendarEvent {
+    use flectar_mail_core::models::now_ms;
+    let raw_ms = task.due_at.or(task.starts_at).unwrap_or_else(now_ms);
+    let (start_naive, all_day) = if task.due_all_day {
+        (
+            chrono::DateTime::<chrono::Utc>::from_timestamp_millis(raw_ms)
+                .map(|v| v.naive_utc())
+                .unwrap_or_else(|| chrono::Local::now().naive_local()),
+            true,
+        )
+    } else {
+        (
+            chrono::Local
+                .timestamp_millis_opt(raw_ms)
+                .single()
+                .map(|v| v.naive_local())
+                .unwrap_or_else(|| chrono::Local::now().naive_local()),
+            false,
+        )
+    };
+    let end = if all_day {
+        start_naive + ChronoDuration::days(1)
+    } else {
+        // Tasks have no end; give them a short block so the week view can
+        // draw them as a timed bar.
+        start_naive + ChronoDuration::minutes(30)
+    };
+    let account_id = task.account_id;
+    let calendar_id = task.calendar_id;
+    let id = TASK_ID_OFFSET.saturating_add(i32::try_from(task.id).unwrap_or(0));
+    LocalCalendarEvent {
+        id,
+        title: if task.status.eq_ignore_ascii_case("COMPLETED") {
+            format!("✓ {}", task.summary.clone().unwrap_or_default())
+        } else {
+            task.summary.clone().unwrap_or_default()
+        },
+        date: start_naive.date(),
+        occurrence_start: raw_ms,
+        given_end: None,
+        end,
+        start_minutes: if all_day {
+            0
+        } else {
+            start_naive.time().hour() as i32 * 60 + start_naive.time().minute() as i32
+        },
+        color_index: 3, // a distinct colour for tasks
+        all_day,
+        account_id,
+        calendar_id,
+        location: String::new(),
+        organizer: String::new(),
+        description: task.description.clone().unwrap_or_default(),
+        attendees: Vec::new(),
+        attendee_addresses: Vec::new(),
+        join_url: String::new(),
+        url: String::new(),
+        rsvp_status: String::new(),
+        recurrence: String::new(),
+        status: task.status.clone(),
+        is_local: false,
+        editable: task.editable,
+        invited: false,
+        recurrence_id: None,
+    }
+}
+
 pub(crate) fn refresh_calendar_events(
     core: &crate::mail::CoreMailSource,
     runtime: &tokio::runtime::Handle,
@@ -553,13 +630,24 @@ pub(crate) fn refresh_calendar_events(
     accounts: &[Account],
 ) -> Result<(), String> {
     let (start_ms, end_ms) = calendar_range_millis(state.visible_month)?;
-    let (events, calendars) = runtime.block_on(async {
-        tokio::join!(
+    let (events, calendars, tasks) = runtime.block_on(async {
+        let (events, calendars) = tokio::join!(
             core.load_events(start_ms, end_ms),
             core.load_calendars(None),
-        )
+        );
+        // Load tasks for every connected account so they appear on the
+        // calendar alongside events.
+        let mut all_tasks = Vec::new();
+        for account in accounts {
+            if let Ok(mut list) = core.load_tasks(account.id, None).await {
+                all_tasks.append(&mut list);
+            }
+        }
+        (events, calendars, all_tasks)
     });
-    state.events = events?.into_iter().map(core_calendar_event).collect();
+    let mut rows: Vec<LocalCalendarEvent> = events?.into_iter().map(core_calendar_event).collect();
+    rows.extend(tasks.into_iter().map(task_calendar_event));
+    state.events = rows;
     state.accounts = calendar_accounts(accounts);
     state.sources = calendar_sources(calendars?);
     Ok(())

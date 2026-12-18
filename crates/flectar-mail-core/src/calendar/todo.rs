@@ -40,6 +40,9 @@ pub struct VTodo {
     pub percent_complete: Option<u8>,
     /// The VEVENT/TODO's categories, kept so edits round-trip on Synology.
     pub categories: Vec<String>,
+    /// VALARM trigger offsets in minutes before DUE (RFC 5545 negative
+    /// TRIGGER durations), one per reminder.
+    pub reminders: Vec<i64>,
 }
 
 fn unfold(text: &str) -> Vec<Cow<'_, str>> {
@@ -104,13 +107,52 @@ fn escape_text(value: &str) -> String {
         .replace(';', "\\;")
 }
 
-/// Parse every VTODO in `text`, ignoring nested VALARM properties the way
-/// the event parser does.
+/// Parse an iCalendar DURATION (e.g. `-PT15M`, `-P1D`, `PT30M`) into signed
+/// minutes. Only the parts that matter for VALARM triggers are handled.
+fn parse_alarm_minutes(value: &str) -> Option<i64> {
+    let v = value.trim();
+    let (sign, v) = if let Some(rest) = v.strip_prefix('-') {
+        (-1i64, rest)
+    } else if let Some(rest) = v.strip_prefix('+') {
+        (1i64, rest)
+    } else {
+        (1i64, v)
+    };
+    let v = v.strip_prefix('P')?;
+    if v.is_empty() {
+        return None;
+    }
+    let (time_part, date_part) = v.split_once('T').map_or(("", v), |(d, t)| (t, d));
+    let mut minutes = 0i64;
+    let mut number = String::new();
+    for ch in date_part.chars().chain(time_part.chars()) {
+        if ch.is_ascii_digit() {
+            number.push(ch);
+            continue;
+        }
+        let n: i64 = number.parse().unwrap_or(0);
+        number.clear();
+        minutes += match ch {
+            'D' => n * 1440,
+            'H' => n * 60,
+            'M' => n,
+            'S' => n / 60,
+            _ => 0,
+        };
+    }
+    // TRIGGER is stored as minutes before DUE, so a -PT15M becomes +15.
+    let before = sign * minutes;
+    Some(if before >= 0 { before } else { -before })
+}
+
+/// Parse every VTODO in `text`, collecting VALARM TRIGGERs as reminders.
 pub fn parse_vtodos(text: &str) -> Vec<VTodo> {
     let lines = unfold(text);
     let mut out = Vec::new();
     let mut current: Option<VTodo> = None;
     let mut nested = 0usize;
+    let mut in_alarm = false;
+    let mut alarm_minutes: Option<i64> = None;
     for line in &lines {
         let Some((key, _params, value)) = split_prop(line) else {
             continue;
@@ -119,8 +161,24 @@ pub fn parse_vtodos(text: &str) -> Vec<VTodo> {
             "BEGIN" if value.eq_ignore_ascii_case("VTODO") && current.is_none() => {
                 current = Some(VTodo::default());
                 nested = 0;
+                in_alarm = false;
+                alarm_minutes = None;
+            }
+            "BEGIN" if value.eq_ignore_ascii_case("VALARM") && current.is_some() => {
+                nested += 1;
+                in_alarm = true;
+                alarm_minutes = None;
             }
             "BEGIN" if current.is_some() => nested += 1,
+            "END" if value.eq_ignore_ascii_case("VALARM") && current.is_some() => {
+                if let (Some(todo), Some(mins)) = (current.as_mut(), alarm_minutes.take()) {
+                    if !todo.reminders.contains(&mins) {
+                        todo.reminders.push(mins);
+                    }
+                }
+                in_alarm = false;
+                nested = nested.saturating_sub(1);
+            }
             "END" if current.is_some() && nested > 0 => nested -= 1,
             "END" if value.eq_ignore_ascii_case("VTODO") => {
                 if let Some(todo) = current.take()
@@ -128,6 +186,9 @@ pub fn parse_vtodos(text: &str) -> Vec<VTodo> {
                 {
                     out.push(todo);
                 }
+            }
+            "TRIGGER" if in_alarm => {
+                alarm_minutes = parse_alarm_minutes(value);
             }
             _ if nested > 0 => {}
             _ => {
@@ -245,6 +306,11 @@ pub fn serialize_vtodo(todo: &VTodo) -> String {
                 .join(","),
         );
     }
+    for minutes in &todo.reminders {
+        let minutes = minutes.clamp(0, 60 * 24 * 365);
+        out.push_str("\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Task reminder\r\n");
+        out.push_str(&format!("TRIGGER:-PT{}M\r\nEND:VALARM", minutes));
+    }
     out.push_str("\r\nEND:VTODO\r\nEND:VCALENDAR\r\n");
     out
 }
@@ -314,6 +380,32 @@ BEGIN:VALARM\r\nSUMMARY:not the task\r\nTRIGGER:-PT10M\r\nEND:VALARM\r\nEND:VTOD
         assert_eq!(parsed[0].uid, "done@x");
         assert_eq!(parsed[0].status.as_deref(), Some("COMPLETED"));
         assert_eq!(parsed[0].completed_ms, Some(1_700_000_000_000));
+    }
+
+    #[test]
+    fn valarm_reminders_round_trip() {
+        let mut t = VTodo {
+            uid: "rem@x".into(),
+            summary: Some("With reminders".into()),
+            reminders: vec![15, 60],
+            ..VTodo::default()
+        };
+        t.due_ms = Some(1_700_000_000_000);
+        let ics = serialize_vtodo(&t);
+        assert!(ics.contains("TRIGGER:-PT15M"));
+        assert!(ics.contains("TRIGGER:-PT60M"));
+        let parsed = parse_vtodos(&ics);
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].reminders, vec![15, 60]);
+    }
+
+    #[test]
+    fn parses_synology_style_valarm() {
+        let ics = "BEGIN:VCALENDAR\r\nBEGIN:VTODO\r\nUID:a\r\nSUMMARY:A\r\n\
+BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER;RELATED=START:-PT10M\r\nEND:VALARM\r\n\
+END:VTODO\r\nEND:VCALENDAR\r\n";
+        let todos = parse_vtodos(ics);
+        assert_eq!(todos[0].reminders, vec![10]);
     }
 
     #[test]

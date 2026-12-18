@@ -501,6 +501,7 @@ export component FunctionalCalendarView inherits Rectangle {
     callback set-view(string);
     callback today;
     callback new-event;
+    callback new-tasks;
     callback open-link(string);
     callback set-source-enabled(int, bool);
     callback toggle-agenda-filter(int, bool);
@@ -826,6 +827,9 @@ export component FunctionalCalendarView inherits Rectangle {
                     chosen(index) => { root.set-view(index == 1 ? "month" : index == 2 ? "agenda" : "week"); }
                 }
                 Button { width: max(72px, self.content-width); height: LayoutMetrics.sidebar-action-height; text: @tr("Today"); clicked => { root.today(); } }
+                // Fork change C8: task list in the calendar toolbar, not an
+                // overlay button that covers the view.
+                Button { width: max(72px, self.content-width); height: LayoutMetrics.sidebar-action-height; text: @tr("Tasks"); clicked => { root.new-tasks(); } }
             }
         }
         Rectangle { x: 0px; y: LayoutMetrics.desktop-mail-toolbar-height - LayoutMetrics.divider-width; height: LayoutMetrics.divider-width; width: parent.width; background: root.ui-border-color; z: 21; }
@@ -1271,6 +1275,7 @@ export component FunctionalCalendarView inherits Rectangle {
         period-title: root.month-title;
         event-clicked(event) => { root.show-event(event); }
         new-event => { root.new-event(); }
+        new-tasks => { root.new-tasks(); }
         clear-filters => { root.clear-agenda-filters(); }
     }
     }

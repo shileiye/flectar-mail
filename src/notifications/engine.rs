@@ -163,6 +163,8 @@ fn open(services: impl FnOnce() -> Result<EngineServices, String>) -> Result<Hol
             Arc::clone(&host),
             headless.clone(),
         );
+        // Fork change C10: CalDAV task reminders.
+        reminders::spawn_task_reminders(&handle, Arc::clone(&core), Arc::clone(&host));
         // Runs the errands that waited for the store.
         super::dispatch_through(&handle, core, Some(host), headless);
     });

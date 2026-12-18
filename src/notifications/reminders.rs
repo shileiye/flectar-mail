@@ -123,6 +123,55 @@ pub(super) async fn sync_calendars(core: &Core) {
 /// Show reminders through `host` as they come due, and take them back once
 /// they no longer apply, asking `window` for their words. The host hears
 /// when the next one is due ([`NotificationHost::wake_for_reminders`]).
+/// Fork change C10: poll CalDAV tasks whose reminder time has come and show
+/// them through the same notification host. Each fires once (Core tracks it).
+pub(super) fn spawn_task_reminders(
+    runtime: &tokio::runtime::Handle,
+    core: std::sync::Arc<Core>,
+    host: std::sync::Arc<dyn NotificationHost>,
+) {
+    runtime.spawn(async move {
+        loop {
+            match core.due_task_reminders().await {
+                Ok(due) => {
+                    for (task_id, title, before) in due {
+                        let alert = super::Alert {
+                            id: super::AlertId::Reminder {
+                                account_id: 0,
+                                event_id: task_id,
+                                occurrence: 0,
+                            },
+                            count: 1,
+                            title,
+                            // Fork change C10: task reminder label (Chinese UI).
+                            body: format!("任务提醒：提前 {} 分钟", before),
+                            preview: None,
+                            account: None,
+                            received_at: now_ms(),
+                            sound: true,
+                            expires_at: None,
+                            open: super::Route {
+                                account_id: 0,
+                                thread_id: None,
+                                message_id: None,
+                                event: Some(super::EventRoute {
+                                    event_id: task_id,
+                                    occurrence: 0,
+                                    starts_at: now_ms(),
+                                }),
+                            },
+                            actions: vec![(super::Act::Dismiss, words.dismiss.clone())],
+                        };
+                        let _ = host.show(vec![alert]).await;
+                    }
+                }
+                Err(error) => tracing::warn!(%error, "task reminders: dispatch failed"),
+            }
+            tokio::time::sleep(CLOCK_CHECK).await;
+        }
+    });
+}
+
 pub(super) fn spawn(
     runtime: &tokio::runtime::Handle,
     core: std::sync::Arc<Core>,

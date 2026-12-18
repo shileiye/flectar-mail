@@ -2713,6 +2713,7 @@ export component AppWindow inherits Window {
             clear-agenda-filters => { root.calendar-clear-agenda-filters(); }
             today => { root.calendar-today(); }
             new-event => { root.calendar-open-editor(); }
+            new-tasks => { root.calendar-open-tasks(); }
             edit-event(event-id, occurrence) => { root.calendar-edit-event(event-id, occurrence); }
             delete-event(event-id, occurrence) => { root.calendar-delete-event(event-id, occurrence); }
             answer-event(event-id, response, occurrence) => { root.calendar-answer-event(event-id, response, occurrence); }
@@ -2721,14 +2722,6 @@ export component AppWindow inherits Window {
             open-link(url) => { root.open_email_link(url); }
         }
 
-        // Fork change C8: open the CalDAV task list from the calendar view.
-        if !root.compact-layout : Button {
-            text: "Tasks";
-            x: 16px;
-            y: 12px;
-            z: 2;
-            clicked => { root.calendar-open-tasks(); }
-        }
         }
 
         if root.active_view == "contacts" && root.startup_ready : WorkspaceFrame {

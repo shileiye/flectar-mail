@@ -4875,6 +4875,9 @@ pub struct CalendarTask {
     pub due_all_day: bool,
     pub completed_at: Option<i64>,
     pub categories: Vec<String>,
+    /// Minutes before DUE to remind, per task; empty means use the app's
+    /// global default reminders.
+    pub reminders: Vec<i64>,
     /// Whether the user can change this task (writable calendar).
     pub editable: bool,
 }
@@ -4897,6 +4900,9 @@ pub struct CreateTaskArgs {
     pub due_at: Option<i64>,
     #[serde(default)]
     pub due_all_day: bool,
+    /// Per-task reminder times in minutes before DUE; empty = global default.
+    #[serde(default)]
+    pub reminders: Vec<i64>,
 }
 
 /// A calendar server connected to an account, shown in account settings.

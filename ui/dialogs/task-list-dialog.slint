@@ -17,6 +17,8 @@ export global TaskUi {
     in property <string> title-input: "";
     in property <string> detail-input: "";
     in property <string> due-input: "";
+    // Comma-separated minutes before due, e.g. "15,60"; empty = global default.
+    in property <string> reminders-input: "";
     in-out property <int> selected-id: 0;
     // Feedback line, e.g. pull/push counts or an error.
     in property <string> status: "";
@@ -141,6 +143,10 @@ export component TaskListDialog inherits Rectangle {
                 LineEdit {
                     placeholder-text: "Due (YYYY-MM-DD, optional)";
                     text <=> TaskUi.due-input;
+                }
+                LineEdit {
+                    placeholder-text: "提醒时间（提前分钟，逗号分隔，如 15,60；留空用默认）";
+                    text <=> TaskUi.reminders-input;
                 }
                 HorizontalLayout {
                     spacing: 10px;

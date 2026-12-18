@@ -16,13 +16,18 @@ use super::parse_json_column;
 const SELECT_COLUMNS: &str = "id, account_id, calendar_id, ical_uid, summary, \
     description, status, priority, percent_complete, starts_at, due_at, \
     due_all_day, completed_at, categories_json, sequence, is_local, \
-    caldav_href, etag, ical_raw, dirty, deleted";
+    caldav_href, etag, ical_raw, dirty, deleted, reminders_json";
 
 fn from_row(row: &Row<'_>) -> rusqlite::Result<CalendarTask> {
     let categories_json: Option<String> = row.get("categories_json")?;
     let categories: Vec<String> = categories_json
         .as_deref()
         .map(|json| parse_json_column(json, 14).unwrap_or_default())
+        .unwrap_or_default();
+    let reminders_json: Option<String> = row.get("reminders_json")?;
+    let reminders: Vec<i64> = reminders_json
+        .as_deref()
+        .map(|json| parse_json_column(json, 21).unwrap_or_default())
         .unwrap_or_default();
     Ok(CalendarTask {
         id: row.get("id")?,
@@ -41,6 +46,7 @@ fn from_row(row: &Row<'_>) -> rusqlite::Result<CalendarTask> {
         due_all_day: row.get::<_, i64>("due_all_day")? != 0,
         completed_at: row.get("completed_at")?,
         categories,
+        reminders,
         editable: false,
     })
 }
@@ -100,7 +106,7 @@ fn from_sync_row(row: &Row<'_>) -> rusqlite::Result<TaskSyncRow> {
 const SYNC_SELECT: &str = "id, account_id, calendar_id, ical_uid, summary, \
     description, status, priority, percent_complete, starts_at, due_at, \
     due_all_day, completed_at, categories_json, sequence, is_local, \
-    caldav_href, etag, ical_raw, dirty, deleted";
+    caldav_href, etag, ical_raw, dirty, deleted, reminders_json";
 
 /// href -> etag of every server-backed task in one calendar, used to skip
 /// unchanged tasks on a pull and to detect removals.
@@ -136,6 +142,10 @@ fn categories_json(categories: &[String]) -> Option<String> {
     (!categories.is_empty()).then(|| serde_json::to_string(categories).unwrap_or_default())
 }
 
+fn reminders_json(reminders: &[i64]) -> String {
+    serde_json::to_string(reminders).unwrap_or_else(|_| "[]".to_string())
+}
+
 /// Insert a task created locally, marked dirty so the next sync pushes it.
 pub fn insert_local(
     conn: &Connection,
@@ -149,8 +159,8 @@ pub fn insert_local(
         "INSERT INTO calendar_tasks \
          (account_id, calendar_id, ical_uid, summary, description, status, priority, \
           percent_complete, starts_at, due_at, due_all_day, completed_at, categories_json, \
-          sequence, is_local, ical_raw, dirty, deleted, created_at, updated_at) \
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, 1, ?15, 1, 0, ?16, ?16)",
+          sequence, is_local, ical_raw, dirty, deleted, created_at, updated_at, reminders_json) \
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, 1, ?15, 1, 0, ?16, ?16, ?17)",
         params![
             account_id,
             calendar_id,
@@ -168,6 +178,7 @@ pub fn insert_local(
             task.sequence,
             raw,
             now,
+            reminders_json(&task.reminders),
         ],
     )?;
     Ok(conn.last_insert_rowid())
@@ -191,15 +202,16 @@ pub fn upsert_from_server(
         "INSERT INTO calendar_tasks \
          (account_id, calendar_id, ical_uid, summary, description, status, priority, \
           percent_complete, starts_at, due_at, due_all_day, completed_at, categories_json, \
-          sequence, is_local, caldav_href, etag, ical_raw, dirty, deleted, created_at, updated_at) \
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, 0, ?15, ?16, ?17, 0, 0, ?18, ?18) \
+          sequence, is_local, caldav_href, etag, ical_raw, dirty, deleted, created_at, updated_at, reminders_json) \
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, 0, ?15, ?16, ?17, 0, 0, ?18, ?18, ?19) \
          ON CONFLICT(account_id, calendar_id, ical_uid) DO UPDATE SET \
           summary=excluded.summary, description=excluded.description, status=excluded.status, \
           priority=excluded.priority, percent_complete=excluded.percent_complete, \
           starts_at=excluded.starts_at, due_at=excluded.due_at, due_all_day=excluded.due_all_day, \
           completed_at=excluded.completed_at, categories_json=excluded.categories_json, \
           sequence=excluded.sequence, caldav_href=excluded.caldav_href, etag=excluded.etag, \
-          ical_raw=excluded.ical_raw, updated_at=excluded.updated_at, deleted=0 \
+          ical_raw=excluded.ical_raw, updated_at=excluded.updated_at, deleted=0, \
+          reminders_json=excluded.reminders_json \
           WHERE calendar_tasks.dirty = 0",
         params![
             account_id,
@@ -220,6 +232,7 @@ pub fn upsert_from_server(
             etag,
             raw,
             now,
+            reminders_json(&task.reminders),
         ],
     )?;
     Ok(())
@@ -233,7 +246,7 @@ pub fn update_local(conn: &Connection, id: i64, task: &VTodo) -> Result<()> {
         "UPDATE calendar_tasks SET \
           summary=?2, description=?3, status=?4, priority=?5, percent_complete=?6, \
           starts_at=?7, due_at=?8, due_all_day=?9, completed_at=?10, categories_json=?11, \
-          sequence=sequence+1, ical_raw=?12, dirty=1, updated_at=?13 \
+          sequence=sequence+1, ical_raw=?12, dirty=1, updated_at=?13, reminders_json=?14 \
          WHERE id=?1 AND deleted=0",
         params![
             id,
@@ -249,6 +262,7 @@ pub fn update_local(conn: &Connection, id: i64, task: &VTodo) -> Result<()> {
             categories_json(&task.categories),
             raw,
             now,
+            reminders_json(&task.reminders),
         ],
     )?;
     Ok(())

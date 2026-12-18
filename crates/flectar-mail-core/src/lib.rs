@@ -1315,6 +1315,9 @@ pub struct Core {
     /// background tells of it instead (see [`Core::announce_missed`]).
     /// `None` once the user has seen the Inbox.
     missed_since: Arc<std::sync::Mutex<Option<std::collections::BTreeMap<i64, i64>>>>,
+    /// Fork change C10: task reminders already shown, by (task id, due ms,
+    /// minutes before), so each fires once.
+    task_reminders_fired: Arc<std::sync::Mutex<std::collections::HashSet<(i64, i64, i64)>>>,
     /// What searches of the servers found, so that the same search here shows
     /// it with its own matches. Only the last few searches are kept, and none
     /// past a restart.
@@ -1475,6 +1478,7 @@ impl Core {
             device_sync: Arc::new(device_sync::Service::new()),
             accounts_started: Arc::new(tokio::sync::watch::Sender::new(false)),
             missed_since: Arc::new(std::sync::Mutex::new(Some(missed_since))),
+            task_reminders_fired: Arc::default(),
             server_found: Arc::default(),
         };
 
@@ -10246,6 +10250,7 @@ impl Core {
         todo.starts_at_ms = None;
         todo.due_ms = args.due_at;
         todo.due_all_day = args.due_all_day;
+        todo.reminders = args.reminders.clone();
 
         let id = self
             .calendar_db
@@ -10278,6 +10283,7 @@ impl Core {
                         rusqlite::params![id],
                         |row| {
                             let cats: Option<String> = row.get("categories_json")?;
+                            let rems: Option<String> = row.get("reminders_json")?;
                             Ok(crate::calendar::todo::VTodo {
                                 uid: row.get("ical_uid")?,
                                 summary: row.get("summary")?,
@@ -10295,6 +10301,9 @@ impl Core {
                                 completed_ms: row.get("completed_at")?,
                                 categories: cats
                                     .and_then(|c| serde_json::from_str(&c).ok())
+                                    .unwrap_or_default(),
+                                reminders: rems
+                                    .and_then(|r| serde_json::from_str(&r).ok())
                                     .unwrap_or_default(),
                                 sequence: row.get("sequence")?,
                             })
@@ -10318,6 +10327,7 @@ impl Core {
         todo.priority = patch.priority.and_then(|p| u8::try_from(p).ok());
         todo.due_ms = patch.due_at;
         todo.due_all_day = patch.due_all_day;
+        todo.reminders = patch.reminders.clone();
         if todo.status.as_deref() == Some("COMPLETED") && todo.completed_ms.is_none() {
             todo.completed_ms = Some(crate::models::now_ms());
         }
@@ -10371,6 +10381,70 @@ impl Core {
     /// and push local task edits. Returns (pulled, pushed) counts. Safe to
     /// call on demand (e.g. a "refresh tasks" action) and from the calendar
     /// sync loop.
+    /// Task reminders that became due since the last call. Each fires once.
+    /// A task without its own reminders uses the app's global defaults.
+    /// Returns (task id, task title, minutes before due).
+    pub async fn due_task_reminders(&self) -> Result<Vec<(i64, String, i64)>> {
+        let now = crate::models::now_ms();
+        let defaults = self
+            .get_settings()
+            .await
+            .map(|s| s.default_reminders)
+            .unwrap_or_default();
+        let rows = self
+            .calendar_db
+            .read(move |conn| {
+                let mut stmt = conn.prepare(
+                    "SELECT id, summary, due_at, reminders_json FROM calendar_tasks \
+                     WHERE deleted = 0 AND due_at IS NOT NULL \
+                     AND status NOT IN ('COMPLETED','CANCELLED')",
+                )?;
+                let found = stmt
+                    .query_map([], |row| {
+                        let rems: Option<String> = row.get("reminders_json")?;
+                        Ok((
+                            row.get::<_, i64>("id")?,
+                            row.get::<_, Option<String>>("summary")?,
+                            row.get::<_, i64>("due_at")?,
+                            rems.and_then(|r| serde_json::from_str::<Vec<i64>>(&r).ok())
+                                .unwrap_or_default(),
+                        ))
+                    })?
+                    .collect::<rusqlite::Result<Vec<_>>>()?;
+                Ok(found)
+            })
+            .await?;
+        let mut due = Vec::new();
+        let mut fired = self
+            .task_reminders_fired
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        for (id, summary, due_at, reminders) in rows {
+            let minutes = if reminders.is_empty() {
+                defaults.clone()
+            } else {
+                reminders
+            };
+            for before in minutes {
+                let at = due_at.saturating_sub(before.saturating_mul(60_000));
+                let key = (id, due_at, before);
+                if at <= now && !fired.contains(&key) {
+                    fired.insert(key);
+                    due.push((
+                        id,
+                        summary.clone().unwrap_or_else(|| "Task".to_string()),
+                        before,
+                    ));
+                }
+            }
+        }
+        // Keep the set bounded so long-running sessions don't grow forever.
+        if fired.len() > 10_000 {
+            fired.clear();
+        }
+        Ok(due)
+    }
+
     pub async fn sync_tasks(&self, account_id: i64) -> Result<(usize, usize)> {
         use crate::models::CalendarConnectionKind;
         // (connection id, base url, username, [(calendar id, calendar url)])

@@ -259,6 +259,7 @@ pub async fn push_task(
         due_all_day: row.task.due_all_day,
         completed_ms: row.task.completed_at,
         categories: row.task.categories.clone(),
+        reminders: row.task.reminders.clone(),
         sequence: row.sequence,
     };
     let body = serialize_vtodo(&todo);

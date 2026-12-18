@@ -166,6 +166,8 @@ CREATE INDEX idx_calendar_actions_due
     // Fork change C2: CalDAV VTODO task lists (Synology Calendar tasks).
     // Renumbered 015 -> 016 on upstream merge (upstream took 015 for indexes).
     Migration::Plain(include_str!("migrations/calendar_016_tasks.sql")),
+    // Fork change C10: per-task reminders.
+    Migration::Plain(include_str!("migrations/calendar_017_task_reminders.sql")),
 ];
 pub const LATEST_VERSION: i64 = MIGRATIONS.len() as i64;
 
