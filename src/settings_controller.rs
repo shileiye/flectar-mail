@@ -1070,13 +1070,13 @@ pub(super) fn register_settings_preference_callbacks(
         };
         // The switch itself shows the new state; use an already-catalogued
         // message only on failure so no new UiMessage key is needed.
-        if let Err(error) = runtime_for_completed.block_on(core.set_show_completed_tasks(enabled)) {
-            if let Some(app) = app_weak.upgrade() {
-                app.set_sync_status(UiMessage::detail(
-                    "Could not update calendar sync: {}",
-                    error,
-                ));
-            }
+        if let Err(error) = runtime_for_completed.block_on(core.set_show_completed_tasks(enabled))
+            && let Some(app) = app_weak.upgrade()
+        {
+            app.set_sync_status(UiMessage::detail(
+                "Could not update calendar sync: {}",
+                error,
+            ));
         }
     });
 
