@@ -31,6 +31,22 @@ fork 任务表迁移改名为 `calendar_016_tasks.sql`（`db/calendar_migrations
 `db/repo/todo.rs` 注释同步）；本轮又新增 `calendar_017_task_reminders.sql`。**后续合并若上游再加
 calendar_017/018，需继续给 fork 的提醒迁移让号。**
 
+### 第三轮（旧库启动崩溃修复，2026-12-18）
+
+- **现象**：旧 fork 库 `user_version=16`（任务表由旧 015 创建、32 行数据），合并后 `LATEST_VERSION=18`。
+  启动时跳过被上游占用的新 015，重跑改名后的 016 → `CREATE TABLE calendar_tasks` 报
+  `table calendar_tasks already exists`，应用完全打不开。
+- **修复（全部幂等，不动用户原始 db）**：
+  - `calendar_016_tasks.sql`：`CREATE TABLE/INDEX` 全部加 `IF NOT EXISTS`；尾部幂等补建旧库跳过的
+    上游 015 索引（`DROP INDEX IF EXISTS idx_calendar_starts` + `CREATE INDEX IF NOT EXISTS …`）。
+  - 017 从 `Migration::Plain(ALTER SQL)` 改为 `Migration::Rows(add_task_reminders_column)`，
+    执行前查 `PRAGMA table_info(calendar_tasks)`，已有 `reminders_json` 列则跳过（SQLite 无 ADD COLUMN IF NOT EXISTS）。
+  - 新增测试 `old_fork_task_profile_upgrades_in_place`：模拟 `user_version=16` 旧库升级，断言任务行保留、
+    列与索引补齐、二次启动幂等、无外键违规。
+- **验证**：本地迁移测试 11/11 通过；真实库副本升级后 32 行任务 0 丢失、`integrity_check=ok`，原始 db 未改动。
+- **长期注意**：fork 迁移一律写成幂等。改号（让上游占用）会让老库重跑改名后的步骤，任何裸 `CREATE TABLE` /
+  `ALTER TABLE ADD COLUMN` 都会在老用户机上启动崩溃。
+
 ---
 
 ## 1. Fork 既有定制（必须长期保留）

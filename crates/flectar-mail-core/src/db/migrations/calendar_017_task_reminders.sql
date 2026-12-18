@@ -1,3 +1,7 @@
 -- Fork change C10: per-task reminders (minutes before DUE), stored as JSON
 -- and mirrored into VTODO VALARMs when pushed to the CalDAV server.
-ALTER TABLE calendar_tasks ADD COLUMN reminders_json TEXT NOT NULL DEFAULT '[]';
+--
+-- Superseded by the idempotent Migration::Rows(add_task_reminders_column) in
+-- calendar_migrations.rs. Kept only as a record of the original DDL: SQLite
+-- has no ADD COLUMN IF NOT EXISTS, so re-running this on an upgraded profile
+-- was exactly what made old databases fail to open.

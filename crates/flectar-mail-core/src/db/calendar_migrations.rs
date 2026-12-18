@@ -15,6 +15,24 @@ enum Migration {
     Rows(fn(&Connection) -> Result<()>),
 }
 
+/// Fork change C10: add the per-task reminder column. SQLite has no
+/// `ADD COLUMN IF NOT EXISTS`, and a pre-merge profile may already carry the
+/// column from an intermediate build, so check first and stay idempotent.
+fn add_task_reminders_column(conn: &Connection) -> Result<()> {
+    let has_column = conn
+        .prepare("PRAGMA table_info(calendar_tasks)")?
+        .query_map([], |row| row.get::<_, String>(1))?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+        .iter()
+        .any(|name| name == "reminders_json");
+    if !has_column {
+        conn.execute_batch(
+            "ALTER TABLE calendar_tasks ADD COLUMN reminders_json TEXT NOT NULL DEFAULT '[]';",
+        )?;
+    }
+    Ok(())
+}
+
 const MIGRATIONS: &[Migration] = &[
     Migration::Plain(
         r#"
@@ -166,8 +184,8 @@ CREATE INDEX idx_calendar_actions_due
     // Fork change C2: CalDAV VTODO task lists (Synology Calendar tasks).
     // Renumbered 015 -> 016 on upstream merge (upstream took 015 for indexes).
     Migration::Plain(include_str!("migrations/calendar_016_tasks.sql")),
-    // Fork change C10: per-task reminders.
-    Migration::Plain(include_str!("migrations/calendar_017_task_reminders.sql")),
+    // Fork change C10: per-task reminders (idempotent column add).
+    Migration::Rows(add_task_reminders_column),
 ];
 pub const LATEST_VERSION: i64 = MIGRATIONS.len() as i64;
 
@@ -224,6 +242,71 @@ mod tests {
         conn.pragma_update(None, "foreign_keys", "ON").unwrap();
         run(&mut conn).unwrap();
         conn
+    }
+
+    /// A pre-merge fork profile: user_version 16, with the tasks table that
+    /// used to live at migration 015 and no reminder column. Upgrading it must
+    /// keep its tasks, add the column and the indexes it skipped.
+    #[test]
+    fn old_fork_task_profile_upgrades_in_place() {
+        let mut conn = staged(14);
+        conn.execute_batch(
+            "CREATE TABLE calendar_tasks (
+               id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,
+               calendar_id INTEGER REFERENCES calendars(id) ON DELETE SET NULL,
+               ical_uid TEXT NOT NULL, summary TEXT, description TEXT,
+               status TEXT NOT NULL DEFAULT 'NEEDS-ACTION', priority INTEGER,
+               percent_complete INTEGER, starts_at INTEGER, due_at INTEGER,
+               due_all_day INTEGER NOT NULL DEFAULT 0 CHECK (due_all_day IN (0, 1)),
+               completed_at INTEGER, categories_json TEXT,
+               sequence INTEGER NOT NULL DEFAULT 0,
+               is_local INTEGER NOT NULL DEFAULT 0 CHECK (is_local IN (0, 1)),
+               caldav_href TEXT, etag TEXT, ical_raw TEXT,
+               dirty INTEGER NOT NULL DEFAULT 0 CHECK (dirty IN (0, 1)),
+               deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+               created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
+               UNIQUE(account_id, calendar_id, ical_uid));
+             CREATE INDEX idx_tasks_account_calendar ON calendar_tasks(account_id, calendar_id);
+             CREATE INDEX idx_tasks_dirty ON calendar_tasks(account_id, dirty);
+             INSERT INTO calendar_tasks
+               (id, account_id, ical_uid, summary, created_at, updated_at)
+             VALUES (1, 7, 'keep-me', 'kept task', 1000, 1000);",
+        )
+        .unwrap();
+        conn.pragma_update(None, "user_version", 16).unwrap();
+
+        run(&mut conn).unwrap();
+        run(&mut conn).unwrap(); // idempotent on a second launch
+
+        let summary: String = conn
+            .query_row("SELECT summary FROM calendar_tasks WHERE id = 1", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        assert_eq!(summary, "kept task");
+        let reminders: String = conn
+            .query_row(
+                "SELECT reminders_json FROM calendar_tasks WHERE id = 1",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(reminders, "[]");
+        let version: i64 = conn
+            .pragma_query_value(None, "user_version", |r| r.get(0))
+            .unwrap();
+        assert_eq!(version, LATEST_VERSION);
+        let indexes: BTreeSet<String> = conn
+            .prepare("SELECT name FROM sqlite_master WHERE type = 'index'")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        assert!(indexes.contains("idx_events_account"));
+        assert!(indexes.contains("idx_events_span"));
+        assert!(!indexes.contains("idx_calendar_starts"));
+        assert!(!foreign_key_violations(&conn));
     }
 
     /// A profile left at `version` by an older build.

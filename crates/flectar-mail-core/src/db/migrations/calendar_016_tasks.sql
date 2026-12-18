@@ -3,7 +3,11 @@
 -- how Synology Calendar exposes its tasks). Kept in its own table so the
 -- VEVENT path is untouched; see docs/FORK_REBASE_LOG.md (fork change C2).
 
-CREATE TABLE calendar_tasks (
+-- Idempotent: a pre-merge fork profile was already at user_version 16 with
+-- this exact table (the task migration used to be 015). The upstream merge
+-- moved it to 016, so that profile re-runs this step on upgrade. IF NOT
+-- EXISTS keeps its 32 existing tasks and every index intact.
+CREATE TABLE IF NOT EXISTS calendar_tasks (
   id INTEGER PRIMARY KEY,
   account_id INTEGER NOT NULL,
   calendar_id INTEGER REFERENCES calendars(id) ON DELETE SET NULL,
@@ -30,5 +34,18 @@ CREATE TABLE calendar_tasks (
   UNIQUE(account_id, calendar_id, ical_uid)
 );
 
-CREATE INDEX idx_tasks_account_calendar ON calendar_tasks(account_id, calendar_id);
-CREATE INDEX idx_tasks_dirty ON calendar_tasks(account_id, dirty);
+CREATE INDEX IF NOT EXISTS idx_tasks_account_calendar ON calendar_tasks(account_id, calendar_id);
+CREATE INDEX IF NOT EXISTS idx_tasks_dirty ON calendar_tasks(account_id, dirty);
+
+-- The same pre-merge profile skipped upstream's 015 index migration (its
+-- user_version was already 16), so bring those indexes up to date here.
+-- All statements are idempotent and no-ops on a freshly created database.
+CREATE INDEX IF NOT EXISTS idx_events_account ON calendar_events(account_id);
+CREATE INDEX IF NOT EXISTS idx_message_calendars_account ON message_calendars(account_id);
+DROP INDEX IF EXISTS idx_calendar_starts;
+CREATE INDEX IF NOT EXISTS idx_events_span ON calendar_events(starts_at, ends_at);
+CREATE INDEX IF NOT EXISTS idx_events_repeating ON calendar_events(starts_at)
+  WHERE rrule IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_events_series_occurrences
+  ON calendar_events(calendar_id, series_master_id)
+  WHERE series_master_id IS NOT NULL AND deleted = 0;
