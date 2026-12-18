@@ -17,6 +17,20 @@
 | 改造目标版本 | v0.1.3 |
 | 最终验证 | GitHub Actions `quality.yml` run `50014014312` 全部 success（Apple lints 按 P3 跳过）；核心单测 2580 passed |
 
+### 第二轮（任务优化，2026-12-18）
+
+| 项目 | 值 |
+|---|---|
+| 合并的上游版本 | `4fc244df`（`upstream/main`，55 个提交） |
+| 上游合并提交 | `830fcb63` |
+| 备份 tag | `pre-v0.1.4-backup`（指向 `1f6c0c07`） |
+| 最终验证 | `quality.yml` run `50223703942`（commit `7ed47226`）全部 success；CalDAV 连通性已验证 |
+
+**015 迁移号冲突**：上游与 fork 都加了 `calendar_015_*.sql`。解决：保留上游 `calendar_015_reads_by_index.sql`，
+fork 任务表迁移改名为 `calendar_016_tasks.sql`（`db/calendar_migrations.rs` 的 include_str 与
+`db/repo/todo.rs` 注释同步）；本轮又新增 `calendar_017_task_reminders.sql`。**后续合并若上游再加
+calendar_017/018，需继续给 fork 的提醒迁移让号。**
+
 ---
 
 ## 1. Fork 既有定制（必须长期保留）
@@ -125,6 +139,25 @@
   （`Cargo.toml` + `Cargo.lock` 的 flectar-mail-sync-server 包条目），vendor 子 crate 版本不变；
   本地 `server/` 工作副本同步该版本改动。tag `v0.0.2` 已推送，release.yml 构建 Linux/Windows
   二进制并发布。
+
+### 2.7 任务优化（第二轮，fork change C10）
+
+- **任务显示在日历**：`src/calendar.rs` 新增 `TASK_ID_OFFSET = -1_000_000` 与
+  `task_calendar_event()`，把 CalDAV 任务映射为 `LocalCalendarEvent`（负 id 与事件区分），
+  `refresh_calendar_events()` 同时加载所有账户的任务。`src/main.rs` 的 `on_calendar_edit_event` /
+  `on_calendar_delete_event` 对 `id <= TASK_ID_OFFSET` 路由到任务对话框/删除。
+  **注意**：任何遍历 `state.events` 的新代码都要处理 `id < 0` 的任务行。
+- **按钮不遮挡 UI**：删除 app.slint 里绝对定位的 "Tasks" 按钮，改为日历主工具栏里的"任务"按钮
+  （`ui/components/calendar.slint` 的 `FunctionalCalendarView` 新增 `new-tasks` 回调，app.slint 接
+  `calendar-open-tasks`）。**注意**：不要在 `CalendarAgenda` 子组件上接 `new-tasks`（它没有该回调）。
+- **多提醒**：`calendar_017_task_reminders.sql` 加 `reminders_json`；`calendar/todo.rs` 的 `VTodo`
+  加 `reminders: Vec<i64>` 并解析/序列化 VALARM TRIGGER；`models.rs` 的 `CalendarTask` /
+  `CreateTaskArgs` 加 `reminders`；`lib.rs` 的 `Core` 加 `task_reminders_fired` 字段与
+  `due_task_reminders()`（空列表回退全局 `default_reminders`）；`src/notifications/reminders.rs`
+  的 `spawn_task_reminders()`（engine.rs 调用，带 `#[allow(dead_code)]`）。任务对话框加提醒输入框。
+- **汉化**：`lang/zh_Hans` 补齐 334 条（188 未译 + 146 fuzzy 错译），nplurals=1 归一化；
+  任务对话框/日历按钮硬编码英文改中文。**未新增 `@tr` 字符串**，避免 pot 门禁需重生成模板。
+  **注意**：上游 pot 若再变，zh_Hans 需重新补齐（本机无 gettext 时用 portable GNU gettext 复现门禁）。
 
 ### 2.6 发布过程注意事项（v0.1.3）
 
