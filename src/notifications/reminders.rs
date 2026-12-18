@@ -125,6 +125,7 @@ pub(super) async fn sync_calendars(core: &Core) {
 /// when the next one is due ([`NotificationHost::wake_for_reminders`]).
 /// Fork change C10: poll CalDAV tasks whose reminder time has come and show
 /// them through the same notification host. Each fires once (Core tracks it).
+#[allow(dead_code)] // only spawned by the desktop notification engine
 pub(super) fn spawn_task_reminders(
     runtime: &tokio::runtime::Handle,
     core: std::sync::Arc<Core>,
