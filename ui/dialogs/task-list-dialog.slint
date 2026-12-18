@@ -80,7 +80,7 @@ export component TaskListDialog inherits Rectangle {
 
             ScrollView {
                 vertical-stretch: 1;
-                viewport-width: self.width;
+                content-width: self.width;
                 VerticalLayout {
                     spacing: 4px;
                     for task in TaskUi.tasks : Rectangle {
