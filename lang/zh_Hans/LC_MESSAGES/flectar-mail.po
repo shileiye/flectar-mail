@@ -5,8 +5,7 @@ msgstr ""
 "POT-Creation-Date: 2026-10-16 12:17+0000\n"
 "PO-Revision-Date: 2026-12-14 14:01+0000\n"
 "Last-Translator: 6uu1 <translate.flectar.com@696988.xyz>\n"
-"Language-Team: Chinese (Simplified Han script) <https://"
-"translate.flectar.com/projects/flectar-mail/mail/zh_Hans/>\n"
+"Language-Team: Chinese (Simplified Han script) <https://translate.flectar.com/projects/flectar-mail/mail/zh_Hans/>\n"
 "Language: zh_Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,16 +26,13 @@ msgstr "未找到 {} 的服务器设置。您服务商的帮助页面中有这�
 msgid ""
 "{0}'s mail goes to servers at {1}, so these are {1}'s settings. DNS answers "
 "can be forged, so check the server names before connecting."
-msgstr ""
-"{0} 的邮件会发往位于 {1} 的服务器，因此这是 {1} 的设置。DNS 应答可能被伪造，"
-"连接前请检查服务器名称。"
+msgstr "{0} 的邮件会发往位于 {1} 的服务器，因此这是 {1} 的设置。DNS 应答可能被伪造，连接前请检查服务器名称。"
 
 #: ui/account-discovery.slint
 msgid ""
 "These settings for {} came over an unencrypted connection and could have "
 "been changed on the way. Check the server names before connecting."
-msgstr ""
-"{} 的这些设置通过未加密的连接获取，途中可能已被篡改。连接前请检查服务器名称。"
+msgstr "{} 的这些设置通过未加密的连接获取，途中可能已被篡改。连接前请检查服务器名称。"
 
 #: ui/account-discovery.slint
 msgid ""
@@ -76,23 +72,19 @@ msgstr "未找到 {} 的联系人服务器。您服务商的帮助页面提供�
 msgid ""
 "{0}'s mail goes to servers at {1}, so this is {1}'s server. DNS answers can "
 "be forged, so check the address before connecting."
-msgstr ""
-"{0} 的邮件会发往位于 {1} 的服务器，因此这是 {1} 的服务器。DNS 应答可能被伪"
-"造，连接前请检查地址。"
+msgstr "{0} 的邮件会发往位于 {1} 的服务器，因此这是 {1} 的服务器。DNS 应答可能被伪造，连接前请检查地址。"
 
 #: ui/account-discovery.slint
 msgid ""
 "{0}'s DNS records point to a server at {1}. DNS answers can be forged, so "
 "check the address before connecting."
-msgstr ""
-"{0} 的 DNS 记录指向位于 {1} 的服务器。DNS 应答可能被伪造，连接前请检查地址。"
+msgstr "{0} 的 DNS 记录指向位于 {1} 的服务器。DNS 应答可能被伪造，连接前请检查地址。"
 
 #: ui/account-discovery.slint
 msgid ""
 "This server address for {} came over an unencrypted connection and could "
 "have been changed on the way. Check it before connecting."
-msgstr ""
-"{} 的此服务器地址通过未加密的连接获取，途中可能已被篡改。连接前请检查。"
+msgstr "{} 的此服务器地址通过未加密的连接获取，途中可能已被篡改。连接前请检查。"
 
 #: ui/account-discovery.slint
 msgid ""
@@ -208,9 +200,7 @@ msgstr "无法连接服务器。请检查地址，并确认服务器正在运行
 msgid ""
 "The server address has to start with https://, or with http://localhost for "
 "a server on this computer."
-msgstr ""
-"服务器地址必须以 https:// 开头；若服务器在本机上，则可以 http://localhost 开"
-"头。"
+msgstr "服务器地址必须以 https:// 开头；若服务器在本机上，则可以 http://localhost 开头。"
 
 #: ui/ai.slint
 msgid "Choose a model first."
@@ -232,11 +222,9 @@ msgstr "服务器未按预期响应。"
 #: ui/ai.slint
 msgid ""
 "Summaries, suggested replies and help with writing come from an AI server "
-"you choose, on this computer or hosted. Nothing is sent until you use one of "
-"them."
-msgstr ""
-"摘要、建议回复和写作辅助均来自您选择的 AI 服务器（本机或托管）。在您使用这些"
-"功能之前，不会发送任何内容。"
+"you choose, on this computer or hosted. Nothing is sent until you use one of"
+" them."
+msgstr "摘要、建议回复和写作辅助均来自您选择的 AI 服务器（本机或托管）。在您使用这些功能之前，不会发送任何内容。"
 
 #: ui/ai.slint ui/network.slint
 msgid "Server"
@@ -247,8 +235,7 @@ msgid ""
 "Any server with the OpenAI chat API works. Ollama and LM Studio run models "
 "on this computer, so what you send stays here."
 msgstr ""
-"任何支持 OpenAI 聊天 API 的服务器均可使用。Ollama 和 LM Studio 在本机上运行模"
-"型，因此发送的内容不会离开本机。"
+"任何支持 OpenAI 聊天 API 的服务器均可使用。Ollama 和 LM Studio 在本机上运行模型，因此发送的内容不会离开本机。"
 
 #: ui/ai.slint ui/dialogs/settings-dialog.slint ui/link-services.slint
 #: ui/translation.slint
@@ -301,12 +288,10 @@ msgstr "您的提示词"
 
 #: ui/ai.slint
 msgid ""
-"Your prompts show in the composer's writing tools, to run on what you write, "
-"and under Ask AI when you select text in a message. Proofread is always "
+"Your prompts show in the composer's writing tools, to run on what you write,"
+" and under Ask AI when you select text in a message. Proofread is always "
 "there."
-msgstr ""
-"您的提示词会显示在撰写邮件的写作工具中，用于处理您所写的内容；在邮件中选中文"
-"本时，也会显示在“询问 AI”下方。“校对”始终可用。"
+msgstr "您的提示词会显示在撰写邮件的写作工具中，用于处理您所写的内容；在邮件中选中文本时，也会显示在“询问 AI”下方。“校对”始终可用。"
 
 #. says it, now that a location can come before it.
 #: ui/ai.slint ui/components/rule-editor.slint ui/dialogs/folder-dialog.slint
@@ -328,8 +313,8 @@ msgstr "让内容更简短，同时保留要点。"
 
 #: ui/ai.slint ui/components/account-mail-preferences.slint
 #: ui/components/composer-actions.slint ui/device-sync.slint
-#: ui/dialogs/settings-dialog.slint ui/link-services.slint ui/translation.slint
-#: ui/views/contacts-view.slint
+#: ui/dialogs/settings-dialog.slint ui/link-services.slint
+#: ui/translation.slint ui/views/contacts-view.slint
 msgid "Remove"
 msgstr "移除"
 
@@ -360,10 +345,9 @@ msgid ""
 "sender hid in it, and never your other mail. AI text can be wrong, so "
 "Flectar Mail marks it, and nothing it writes goes out until you send it."
 msgstr ""
-"服务器只会收到您使用 AI 功能所针对的内容：您要总结的会话，或您要求它处理的文"
-"本。它获取的是邮件显示出来的文本，而非发件人隐藏在其中的文本，并且绝不会获取"
-"您的其他邮件。AI 生成的内容可能有误，因此 Flectar Mail 会加以标注，而且在您发"
-"送之前，它所写的任何内容都不会发出。"
+"服务器只会收到您使用 AI "
+"功能所针对的内容：您要总结的会话，或您要求它处理的文本。它获取的是邮件显示出来的文本，而非发件人隐藏在其中的文本，并且绝不会获取您的其他邮件。AI "
+"生成的内容可能有误，因此 Flectar Mail 会加以标注，而且在您发送之前，它所写的任何内容都不会发出。"
 
 #: ui/app-icon.slint ui/components/composer-actions.slint
 msgid "Orange"
@@ -686,7 +670,8 @@ msgid "EEEE, MMMM d"
 msgstr "M月d日EEEE"
 
 #: ui/app.slint
-msgctxt "date pattern (CLDR): month heading, LLLL is the month name on its own"
+msgctxt ""
+"date pattern (CLDR): month heading, LLLL is the month name on its own"
 msgid "LLLL y"
 msgstr "y年M月"
 
@@ -744,7 +729,8 @@ msgid "Accepted"
 msgstr "已接受"
 
 #: ui/app.slint ui/components/calendar.slint
-#: ui/components/invitation-card.slint ui/dialogs/calendar-details-dialog.slint
+#: ui/components/invitation-card.slint
+#: ui/dialogs/calendar-details-dialog.slint
 msgid "Maybe"
 msgstr "暂定"
 
@@ -813,13 +799,13 @@ msgstr "（无主题）"
 #: ui/app.slint
 msgid "{n} new message"
 msgid_plural "{n} new messages"
-msgstr[0] "{n} 条新邮件"
+msgstr[0] "{n} 封新邮件"
 
 #: ui/app.slint
 msgctxt "the first senders of new mail, then how many others"
 msgid "{0} and {n} more"
 msgid_plural "{0} and {n} more"
-msgstr[0] "{0} 和其他 {n} 人"
+msgstr[0] "{0} 及另外 {n} 个"
 
 #: ui/app.slint
 msgid "Open"
@@ -848,9 +834,10 @@ msgid "Archive"
 msgstr "归档"
 
 #: ui/app.slint ui/components/account-mail-preferences.slint
-#: ui/components/email-templates.slint ui/dialogs/calendar-details-dialog.slint
-#: ui/dialogs/folder-dialog.slint ui/dialogs/saved-search-dialog.slint
-#: ui/views/contacts-view.slint ui/views/files-view.slint
+#: ui/components/email-templates.slint
+#: ui/dialogs/calendar-details-dialog.slint ui/dialogs/folder-dialog.slint
+#: ui/dialogs/saved-search-dialog.slint ui/views/contacts-view.slint
+#: ui/views/files-view.slint
 msgid "Delete"
 msgstr "删除"
 
@@ -973,9 +960,7 @@ msgstr "操作 {}：请选择标签。"
 msgid ""
 "A rule can move mail out of the Inbox only once. Keep one of moving, "
 "archiving, trash and spam."
-msgstr ""
-"一条规则只能将邮件移出收件箱一次。请在移动、归档、回收站和垃圾邮件中只保留一"
-"项。"
+msgstr "一条规则只能将邮件移出收件箱一次。请在移动、归档、回收站和垃圾邮件中只保留一项。"
 
 #: ui/app.slint
 msgid "Could not save the rule: {}"
@@ -996,7 +981,7 @@ msgstr "此规则当前未匹配到收件箱中的任何邮件。"
 #: ui/app.slint
 msgid "Rule applied to one message."
 msgid_plural "Rule applied to {0} messages."
-msgstr[0] "规则已应用于 {0} 封邮件。"
+msgstr[0] "规则已应用于一封邮件。"
 
 #: ui/app.slint
 msgid "Cleanup preference saved."
@@ -1118,7 +1103,7 @@ msgstr "{} 请求发送这封邮件。请检查内容，确认无误后再发送
 #: ui/app.slint ui/views/mail-list-pane.slint
 msgid "{n} message"
 msgid_plural "{n} messages"
-msgstr[0] "{n}条消息"
+msgstr[0] "{n} 封邮件"
 
 #: ui/app.slint
 msgid "There's nothing left to undo."
@@ -1150,8 +1135,8 @@ msgid ""
 "In Claude Desktop, open Settings, Developer, Edit Config, and add flectar-"
 "mail to the mcpServers in that file. Then restart Claude Desktop."
 msgstr ""
-"在 Claude Desktop 中，打开“设置”>“开发者”>“编辑配置”，在该文件的 mcpServers "
-"中添加 flectar-mail，然后重启 Claude Desktop。"
+"在 Claude Desktop 中，打开“设置”>“开发者”>“编辑配置”，在该文件的 mcpServers 中添加 flectar-"
+"mail，然后重启 Claude Desktop。"
 
 #: ui/app.slint
 msgid "Run this in a terminal."
@@ -1162,8 +1147,8 @@ msgid ""
 "Click Add to VS Code to review it there, or add flectar-mail to the "
 "mcpServers in ~/.copilot/mcp-config.json."
 msgstr ""
-"点击“添加到 VS Code”以在其中查看，或在 ~/.copilot/mcp-config.json 的 "
-"mcpServers 中添加 flectar-mail。"
+"点击“添加到 VS Code”以在其中查看，或在 ~/.copilot/mcp-config.json 的 mcpServers 中添加 "
+"flectar-mail。"
 
 #: ui/app.slint
 msgid "Add flectar-mail to the mcpServers in ~/.cursor/mcp.json."
@@ -1178,8 +1163,8 @@ msgid ""
 "Click Add to LM Studio to review it there, or add flectar-mail to the "
 "mcpServers in LM Studio's mcp.json."
 msgstr ""
-"点击“添加到 LM Studio”以在其中查看，或在 LM Studio 的 mcp.json 的 mcpServers "
-"中添加 flectar-mail。"
+"点击“添加到 LM Studio”以在其中查看，或在 LM Studio 的 mcp.json 的 mcpServers 中添加 flectar-"
+"mail。"
 
 #: ui/app.slint
 msgid "Add this to ~/.codex/config.toml."
@@ -1239,7 +1224,7 @@ msgstr "环境变量：{}"
 #: ui/app.slint
 msgid "{0} of {n} folder"
 msgid_plural "{0} of {n} folders"
-msgstr[0] "{n} 个文件夹中的 {0} 个"
+msgstr[0] "{0} / {n} 个文件夹"
 
 #: ui/app.slint
 msgid "Undo send preference saved."
@@ -1744,46 +1729,39 @@ msgid "Tray icon updated for this session."
 msgstr "托盘图标已针对本次会话更新。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Profile changes require local mail data."
 msgid "Startup changes require local mail data."
-msgstr "更改分组需要本地邮件数据。"
+msgstr "启动方式的更改需要本地邮件数据。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Flectar Mail will start when you sign in."
 msgid "Flectar Mail will show its icon in the system tray."
-msgstr "Flectar Mail 将在您登录时启动。"
+msgstr "Flectar Mail 将在系统托盘中显示图标。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Flectar Mail will no longer start when you sign in."
 msgid "Flectar Mail will no longer show its icon in the system tray."
-msgstr "Flectar Mail 将不再在您登录时启动。"
+msgstr "Flectar Mail 将不再在系统托盘中显示图标。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Could not save sidebar icon preference: {}"
 msgid "Could not save tray icon preference: {}"
-msgstr "无法保存侧边栏图标偏好：{}"
+msgstr "无法保存托盘图标偏好设置：{}"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Starts Flectar Mail in the system tray when you sign in."
 msgid "Flectar Mail will start in the system tray when you sign in."
-msgstr "登录时在系统托盘中启动 Flectar Mail。"
+msgstr "登录时 Flectar Mail 将在系统托盘中启动。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Starts Flectar Mail in the background when you sign in."
 msgid "Flectar Mail will start in the background when you sign in."
-msgstr "登录时在后台启动 Flectar Mail。"
+msgstr "登录时 Flectar Mail 将在后台启动。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Flectar Mail will start when you sign in."
 msgid "Flectar Mail will open its window when you sign in."
-msgstr "Flectar Mail 将在您登录时启动。"
+msgstr "登录时 Flectar Mail 将打开其窗口。"
 
 #: ui/app.slint
 msgid "Closing the window will now keep Flectar Mail in the tray."
@@ -2079,49 +2057,48 @@ msgstr "无法选择文件夹：{}"
 
 #: ui/app.slint
 msgid "Enter the shared mailbox's email address."
-msgstr ""
+msgstr "输入共享邮箱的电子邮件地址。"
 
 #: ui/app.slint
 msgid "Only work or school Outlook accounts open shared mailboxes."
-msgstr ""
+msgstr "只有工作或学校 Outlook 帐户才能打开共享邮箱。"
 
 #: ui/app.slint
 msgid "That's this account's own address. Enter the shared mailbox's."
-msgstr ""
+msgstr "这是该帐户自己的地址。请输入共享邮箱的地址。"
 
 #: ui/app.slint
 msgid "{} is added already."
-msgstr ""
+msgstr "{} 已添加。"
 
 #: ui/app.slint
 msgid ""
 "{} is already an account on this device. Remove it first to add it as a "
 "shared mailbox."
-msgstr ""
+msgstr "{} 已是此设备上的帐户。请先移除它，再将其添加为共享邮箱。"
 
 #: ui/app.slint
 msgid ""
 "{} needs to sign in again first. Choose Reconnect on its card, then add the "
 "mailbox."
-msgstr ""
+msgstr "{} 需要先重新登录。请在其卡片上选择“重新连接”，然后添加邮箱。"
 
 #: ui/app.slint
 msgid ""
 "Microsoft signed in {} but didn't open {}. Check that it's the mailbox's "
 "main address, not an alias, and that this account has Full Access to it."
-msgstr ""
+msgstr "Microsoft 已登录 {}，但未打开 {}。请确认这是邮箱的主地址（而非别名），且此帐户对其具有完全访问权限。"
 
 #: ui/app.slint
 msgid ""
 "Microsoft refused to open {}. Check the address, and that this account has "
 "Full Access to it."
-msgstr ""
+msgstr "Microsoft 拒绝打开 {}。请检查地址，并确认此帐户对其具有完全访问权限。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Could not add the event: {}"
 msgid "Could not add the shared mailbox: {}"
-msgstr "无法添加活动：{}"
+msgstr "无法添加共享邮箱：{}"
 
 #: ui/app.slint
 msgid "Connect an account before creating a backup."
@@ -2266,26 +2243,23 @@ msgid "Calendar"
 msgstr "日历"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Close calendar details"
 msgid "Choose a calendar before saving."
-msgstr "关闭日历详情"
+msgstr "保存前请先选择一个日历。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Copy name and email address"
 msgid "“{}” is not an email address."
-msgstr "复制姓名和电子邮件地址"
+msgstr "“{}”不是电子邮件地址。"
 
 #: ui/app.slint
 msgid "Save or close the event you're editing first."
-msgstr ""
+msgstr "请先保存或关闭正在编辑的日程。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Mail on this device deleted."
 msgid "The email isn't on this device. It may have been deleted."
-msgstr "此设备上的邮件已删除。"
+msgstr "此邮件不在本机上，可能已被删除。"
 
 #: ui/app.slint
 msgid "Could not load calendar: {}"
@@ -2397,9 +2371,7 @@ msgstr "无法连接 AI 服务器。请在设置中检查其地址，并确认�
 msgid ""
 "The AI server's address in Settings has to start with https://, or with "
 "http://localhost for a server on this computer."
-msgstr ""
-"设置中的 AI 服务器地址必须以 https:// 开头；若服务器在本机上，则可以 http://"
-"localhost 开头。"
+msgstr "设置中的 AI 服务器地址必须以 https:// 开头；若服务器在本机上，则可以 http://localhost 开头。"
 
 #: ui/app.slint
 msgid "The AI server didn't accept the key in Settings."
@@ -2442,10 +2414,9 @@ msgid "Could not mark all as read: {}"
 msgstr "无法全部标为已读：{}"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Event title"
 msgid "Add an event title."
-msgstr "日程标题"
+msgstr "请输入日程标题。"
 
 #: ui/app.slint
 msgid "This event changed since you opened it. Open it again to edit it."
@@ -2456,22 +2427,22 @@ msgid "Could not save event: {}"
 msgstr "无法保存日程：{}"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Could not load contacts: {}"
 msgid "Could not load event details: {}"
-msgstr "无法加载联系人：{}"
+msgstr "无法加载日程详情：{}"
 
 #: ui/app.slint
 msgid "Event saved, but refresh failed: {}"
 msgstr "日程已保存，但刷新失败：{}"
 
 #: ui/app.slint
-msgid "Event saved on this device only. It will not sync to a calendar server."
-msgstr ""
+msgid ""
+"Event saved on this device only. It will not sync to a calendar server."
+msgstr "日程仅保存在此设备上，不会同步到日历服务器。"
 
 #: ui/app.slint
 msgid "Event saved. Changes are queued for its calendar server."
-msgstr ""
+msgstr "日程已保存。更改将排队同步到其日历服务器。"
 
 #: ui/app.slint
 msgid "Email resource render failed: {}"
@@ -2489,8 +2460,7 @@ msgstr "邮件加载失败：{}"
 msgid ""
 "Your local mailbox could not be opened. No account operation was started. "
 "Retry, or copy the diagnostics for support."
-msgstr ""
-"无法打开本地邮箱，未执行任何账户操作。请重试，或复制诊断信息以寻求支持。"
+msgstr "无法打开本地邮箱，未执行任何账户操作。请重试，或复制诊断信息以寻求支持。"
 
 #: ui/app.slint
 msgid "Local storage startup failed."
@@ -2623,7 +2593,7 @@ msgstr "此文件中未找到联系人。"
 #: ui/app.slint
 msgid "Imported one contact."
 msgid_plural "Imported {0} contacts."
-msgstr[0] "已导入 {0} 个联系人。"
+msgstr[0] "已导入一个联系人。"
 
 #: ui/app.slint
 msgid "No new contacts to import."
@@ -2636,7 +2606,7 @@ msgstr "无法导入联系人：{}"
 #: ui/app.slint
 msgid "Exported one contact."
 msgid_plural "Exported {0} contacts."
-msgstr[0] "已导出 {0} 个联系人。"
+msgstr[0] "已导出一个联系人。"
 
 #: ui/app.slint
 msgid "No saved contacts to export."
@@ -2725,8 +2695,8 @@ msgstr "邮件操作失败：{}"
 
 #: ui/app.slint
 msgid ""
-"Your message may have gone out, but the mail server didn't confirm it. Check "
-"Sent before you send it again."
+"Your message may have gone out, but the mail server didn't confirm it. Check"
+" Sent before you send it again."
 msgstr "您的邮件可能已发出，但邮件服务器未确认。重新发送前请先检查“已发送”。"
 
 #: ui/app.slint
@@ -2871,82 +2841,82 @@ msgstr "正在将邮件复制到另一个账户…"
 #: ui/app.slint
 msgid "Conversation archived."
 msgid_plural "{0} conversations archived."
-msgstr[0] "{0} 个会话已归档。"
+msgstr[0] "会话已归档。"
 
 #: ui/app.slint
 msgid "Message archived."
 msgid_plural "{0} messages archived."
-msgstr[0] "{0} 封邮件已归档。"
+msgstr[0] "邮件已归档。"
 
 #: ui/app.slint
 msgid "Conversation moved to Trash."
 msgid_plural "{0} conversations moved to Trash."
-msgstr[0] "{0} 个会话已移到回收站。"
+msgstr[0] "会话已移至回收站。"
 
 #: ui/app.slint
 msgid "Message moved to Trash."
 msgid_plural "{0} messages moved to Trash."
-msgstr[0] "{0} 封邮件已移到回收站。"
+msgstr[0] "邮件已移至回收站。"
 
 #: ui/app.slint
 msgid "Conversation marked as spam."
 msgid_plural "{0} conversations marked as spam."
-msgstr[0] "{0} 个会话已标记为垃圾邮件。"
+msgstr[0] "会话已标记为垃圾邮件。"
 
 #: ui/app.slint
 msgid "Message marked as spam."
 msgid_plural "{0} messages marked as spam."
-msgstr[0] "{0} 封邮件已标记为垃圾邮件。"
+msgstr[0] "邮件已标记为垃圾邮件。"
 
 #: ui/app.slint
 msgid "Conversation moved."
 msgid_plural "{0} conversations moved."
-msgstr[0] "{0} 个会话已移动。"
+msgstr[0] "会话已移动。"
 
 #: ui/app.slint
 msgid "Message moved."
 msgid_plural "{0} messages moved."
-msgstr[0] "{0} 封邮件已移动。"
+msgstr[0] "邮件已移动。"
 
 #: ui/app.slint
 msgid "Conversation marked as read."
 msgid_plural "{0} conversations marked as read."
-msgstr[0] "{0} 个会话已标为已读。"
+msgstr[0] "会话已标记为已读。"
 
 #: ui/app.slint
 msgid "Message marked as read."
 msgid_plural "{0} messages marked as read."
-msgstr[0] "{0} 封邮件已标为已读。"
+msgstr[0] "邮件已标记为已读。"
 
 #: ui/app.slint
 msgid "Conversation marked as unread."
 msgid_plural "{0} conversations marked as unread."
-msgstr[0] "{0} 个会话已标为未读。"
+msgstr[0] "会话已标记为未读。"
 
 #: ui/app.slint
 msgid "Message marked as unread."
 msgid_plural "{0} messages marked as unread."
-msgstr[0] "{0} 封邮件已标为未读。"
+msgstr[0] "邮件已标记为未读。"
 
 #: ui/app.slint
 msgid "Conversation starred."
 msgid_plural "{0} conversations starred."
-msgstr[0] "{0} 个会话已加星标。"
+msgstr[0] "会话已加星标。"
 
 #: ui/app.slint
 msgid "Message starred."
 msgid_plural "{0} messages starred."
-msgstr[0] "{0} 封邮件已加星标。"
+msgstr[0] "邮件已加星标。"
 
 #: ui/app.slint
 msgid "Conversation unstarred."
 msgid_plural "{0} conversations unstarred."
-msgstr[0] "{0} 个会话已移除星标。"
+msgstr[0] "会话已取消星标。"
 
 #: ui/app.slint
 msgid "Message unstarred."
 msgid_plural "{0} messages unstarred."
-msgstr[0] "{0} 封邮件已移除星标。"
+msgstr[0] "邮件已取消星标。"
 
 #: ui/app.slint
 msgid "This can no longer be undone."
@@ -2991,27 +2961,27 @@ msgstr "无法取消屏蔽：{}"
 #: ui/app.slint
 msgid "Moved one message to the other account."
 msgid_plural "Moved {0} messages to the other account."
-msgstr[0] "已将 {0} 封邮件移动到另一个账户。"
+msgstr[0] "已将一封邮件移动到另一个帐户。"
 
 #: ui/app.slint
 msgid "Copied one message to the other account."
 msgid_plural "Copied {0} messages to the other account."
-msgstr[0] "已将 {0} 封邮件复制到另一个账户。"
+msgstr[0] "已将一封邮件复制到另一个帐户。"
 
 #: ui/app.slint
 msgid "Moved or copied one message to the other account."
 msgid_plural "Moved or copied {0} messages to the other account."
-msgstr[0] "已将 {0} 封邮件移动或复制到另一个账户。"
+msgstr[0] "已将一封邮件移动或复制到另一个帐户。"
 
 #: ui/app.slint
 msgid "The other account had that message already."
 msgid_plural "The other account had those {0} messages already."
-msgstr[0] "另一个账户中已存在这 {0} 封邮件。"
+msgstr[0] "另一个帐户中已有该邮件。"
 
 #: ui/app.slint
 msgid "Could not move or copy one message: {1}"
 msgid_plural "Could not move or copy {0} messages: {1}"
-msgstr[0] "无法移动或复制 {0} 封邮件：{1}"
+msgstr[0] "无法移动或复制一封邮件：{1}"
 
 #: ui/app.slint
 msgid "Could not update label: {}"
@@ -3215,8 +3185,8 @@ msgstr "已添加 {} 个附件。"
 
 #: ui/app.slint
 msgid ""
-"Attachments added: {}. Skipped: {} (duplicate, unreadable, or over the 25 MB "
-"total limit)."
+"Attachments added: {}. Skipped: {} (duplicate, unreadable, or over the 25 MB"
+" total limit)."
 msgstr "已添加 {} 个附件，跳过 {} 个（重复、无法读取或超过 25 MB 总量上限）。"
 
 #: ui/app.slint
@@ -3238,7 +3208,7 @@ msgstr "无法添加图片：{}"
 #: ui/app.slint
 msgid "Attaching the message…"
 msgid_plural "Attaching {0} messages…"
-msgstr[0] "正在添加 {0} 封邮件作为附件…"
+msgstr[0] "正在附加邮件…"
 
 #: ui/app.slint
 msgid "Could not attach a forwarded message: {}"
@@ -3275,7 +3245,7 @@ msgstr "正在下载签名中的图片…"
 #: ui/app.slint
 msgid "Couldn't download a picture for the signature."
 msgid_plural "Couldn't download {0} pictures for the signature."
-msgstr[0] "无法为签名下载 {0} 张图片。"
+msgstr[0] "无法下载签名用的图片。"
 
 #: ui/app.slint
 msgid ""
@@ -3407,7 +3377,7 @@ msgstr "{} · 有效期至 {}"
 #: ui/app.slint
 msgid "1 file shared by link"
 msgid_plural "{0} files shared by link"
-msgstr[0] "{0} 个文件通过链接分享"
+msgstr[0] "1 个文件通过链接共享"
 
 #: ui/app.slint
 msgid "available until {}"
@@ -3447,8 +3417,8 @@ msgctxt ""
 "English ones out: they always count."
 msgid ""
 "attach, attached, attaching, attachment, attachments, enclosed, enclosure, "
-"CV, résumé, cover "
-"letter, .pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .odt, .ods, .odp, .rtf, .zip"
+"CV, résumé, cover letter, .pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .odt,"
+" .ods, .odp, .rtf, .zip"
 msgstr "附件,附上,随附,简历,求职信"
 
 #: ui/app.slint
@@ -3480,28 +3450,26 @@ msgid "Discovering JMAP and checking capabilities…"
 msgstr "正在发现 JMAP 并检查服务能力…"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Looking up the calendar server for {}…"
 msgid "Looking for the Exchange server of {}…"
-msgstr "正在查找 {} 的日历服务器…"
+msgstr "正在查找 {} 的 Exchange 服务器…"
 
 #: ui/app.slint
 msgid "Signing in to Exchange…"
-msgstr ""
+msgstr "正在登录 Exchange…"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid ""
 #| "No calendar server was found for {}. Your provider's help pages give its "
 #| "address."
 msgid "No Exchange server was found for {}. Enter its server address."
-msgstr "未找到 {} 的日历服务器。您服务商的帮助页面提供了其地址。"
+msgstr "未找到 {} 的 Exchange 服务器。请输入其服务器地址。"
 
 #: ui/app.slint
 msgid ""
 "Autodiscover signs in with your password. Enter it to find the Exchange "
 "server."
-msgstr ""
+msgstr "自动发现需要使用您的密码登录。请输入密码以查找 Exchange 服务器。"
 
 #: ui/app.slint
 msgid "Certificate imported. Connect to verify the server."
@@ -3515,9 +3483,7 @@ msgstr "无法加载账户偏好设置：{}"
 msgid ""
 "Your edited signature was preserved. Choose No signature to keep it as "
 "message text before inserting another."
-msgstr ""
-"您编辑过的签名已保留。插入其他签名前，请选择“不使用签名”，以便将其保留为邮件"
-"正文。"
+msgstr "您编辑过的签名已保留。插入其他签名前，请选择“不使用签名”，以便将其保留为邮件正文。"
 
 #: ui/app.slint
 msgid "Certificate import failed: {}"
@@ -3548,7 +3514,7 @@ msgstr "已有另一项浏览器授权正在进行，请完成它或选择“取
 #: ui/app.slint
 msgid "{n} account"
 msgid_plural "{n} accounts"
-msgstr[0] "{n} 个账户"
+msgstr[0] "{n} 个帐户"
 
 #: ui/app.slint
 msgid "{} · from {}"
@@ -3558,8 +3524,7 @@ msgstr "{} · 来自 {}"
 msgid ""
 "POP3 accounts can't have automatic replies from Flectar Mail. Your "
 "provider's webmail may offer them."
-msgstr ""
-"POP3 账户无法由 Flectar Mail 设置自动回复。您的服务商网页邮箱可能提供此功能。"
+msgstr "POP3 账户无法由 Flectar Mail 设置自动回复。您的服务商网页邮箱可能提供此功能。"
 
 #: ui/app.slint
 msgid ""
@@ -3567,20 +3532,19 @@ msgid ""
 "the web, open the mailbox with Open another mailbox, then set them in its "
 "settings."
 msgstr ""
+"Flectar Mail 无法设置共享邮箱的自动回复。请在 Outlook 网页版中通过“打开另一个邮箱”打开该邮箱，然后在其设置中进行设置。"
 
 #: ui/app.slint
 msgid ""
-"Flectar Mail can't set this account's automatic replies yet. Your provider's "
-"webmail can."
+"Flectar Mail can't set this account's automatic replies yet. Your provider's"
+" webmail can."
 msgstr "Flectar Mail 目前还无法设置此账户的自动回复。您的服务商网页邮箱可以。"
 
 #: ui/app.slint
 msgid ""
-"Gmail answers each sender once, and again after four days. Mailing lists and "
-"spam get no reply."
-msgstr ""
-"Gmail 会向每位发件人回复一次，四天后可再次回复。邮件列表和垃圾邮件不会收到回"
-"复。"
+"Gmail answers each sender once, and again after four days. Mailing lists and"
+" spam get no reply."
+msgstr "Gmail 会向每位发件人回复一次，四天后可再次回复。邮件列表和垃圾邮件不会收到回复。"
 
 #: ui/app.slint
 msgid "Outlook answers each sender once while replies are on."
@@ -3588,24 +3552,21 @@ msgstr "在自动回复开启期间，Outlook 会向每位发件人回复一次�
 
 #: ui/app.slint
 msgid ""
-"Your server answers each sender once every few days, and never mailing lists."
+"Your server answers each sender once every few days, and never mailing "
+"lists."
 msgstr "您的服务器每隔几天向每位发件人回复一次，且从不回复邮件列表。"
 
 #: ui/app.slint
 msgid ""
 "Your server answers each sender once, and again after four days. Mailing "
 "lists and spam get no reply."
-msgstr ""
-"您的服务器会向每位发件人回复一次，四天后可再次回复。邮件列表和垃圾邮件不会收"
-"到回复。"
+msgstr "您的服务器会向每位发件人回复一次，四天后可再次回复。邮件列表和垃圾邮件不会收到回复。"
 
 #: ui/app.slint
 msgid ""
-"Flectar Mail found no way to set automatic replies on this account's server. "
-"Your provider's webmail may offer them."
-msgstr ""
-"Flectar Mail 未找到在此账户服务器上设置自动回复的方法。您的服务商网页邮箱可能"
-"提供此功能。"
+"Flectar Mail found no way to set automatic replies on this account's server."
+" Your provider's webmail may offer them."
+msgstr "Flectar Mail 未找到在此账户服务器上设置自动回复的方法。您的服务商网页邮箱可能提供此功能。"
 
 #: ui/app.slint
 msgid "Checking whether this account's server can send automatic replies…"
@@ -3656,7 +3617,8 @@ msgstr "已保存。"
 msgid "Could not save automatic replies: {}"
 msgstr "无法保存自动回复：{}"
 
-#: ui/app.slint ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
+#: ui/app.slint ui/dialogs/settings-dialog.slint
+#: ui/views/onboarding-view.slint
 msgid "Add app keys in Sign-in settings to enable this provider."
 msgstr "请在“登录设置”中添加应用密钥以启用此服务商。"
 
@@ -3664,7 +3626,7 @@ msgstr "请在“登录设置”中添加应用密钥以启用此服务商。"
 msgid ""
 "Gmail can’t sign in with Google in this copy of the app. Add it with a "
 "Google app password instead."
-msgstr ""
+msgstr "此版本的应用无法使用 Google 登录 Gmail。请改用 Google 应用专用密码添加。"
 
 #: ui/app.slint
 msgid "Choose Gmail or Outlook OAuth."
@@ -3792,7 +3754,8 @@ msgid "Move to Trash?"
 msgstr "移到回收站？"
 
 #: ui/app.slint
-msgid "This message is scheduled to send. Moving it to Trash cancels the send."
+msgid ""
+"This message is scheduled to send. Moving it to Trash cancels the send."
 msgstr "这封邮件已设定为定时发送。将其移到回收站会取消发送。"
 
 #: ui/app.slint
@@ -3802,7 +3765,7 @@ msgid ""
 msgid_plural ""
 "This conversation has {n} scheduled messages. Moving it to Trash cancels "
 "their sends."
-msgstr[0] "此会话有 {n} 封定时发送的邮件。将其移到回收站会取消发送。"
+msgstr[0] "此会话中有定时发送的邮件。将其移至回收站会取消发送。"
 
 #: ui/app.slint
 msgid ""
@@ -3811,12 +3774,12 @@ msgid ""
 msgid_plural ""
 "The selected mail has {n} scheduled messages. Moving it to Trash cancels "
 "their sends."
-msgstr[0] "所选邮件中有 {n} 封定时发送的邮件。将其移到回收站会取消发送。"
+msgstr[0] "所选邮件中有定时发送的邮件。将其移至回收站会取消发送。"
 
 #: ui/app.slint
 msgid "Undo brings the mail back, but the send stays cancelled."
 msgid_plural "Undo brings the mail back, but the sends stay cancelled."
-msgstr[0] "撤消可找回邮件，但发送仍保持取消。"
+msgstr[0] "撤销会恢复邮件，但发送仍保持取消状态。"
 
 #: ui/app.slint
 msgid "Move to Trash"
@@ -3841,12 +3804,12 @@ msgstr "在收件箱上运行此规则？"
 #: ui/app.slint
 msgid "It matches one message there now."
 msgid_plural "It matches {n} messages there now."
-msgstr[0] "目前可匹配其中的 {n} 封邮件。"
+msgstr[0] "它现在与那里的一封邮件匹配。"
 
 #: ui/app.slint
 msgid "One more can only be checked once its body is downloaded."
 msgid_plural "{n} more can only be checked once their bodies are downloaded."
-msgstr[0] "另有 {n} 封邮件需先下载正文后才能检查。"
+msgstr[0] "还有一封需下载正文后才能检查。"
 
 #: ui/app.slint
 msgid "Undo takes it back."
@@ -3868,16 +3831,13 @@ msgstr "在您的筛选器之前运行自动回复？"
 msgid ""
 "The automatic replies script Flectar Mail keeps on your server was changed "
 "outside Flectar Mail."
-msgstr ""
-"Flectar Mail 保存在您服务器上的自动回复脚本已在 Flectar Mail 之外被更改。"
+msgstr "Flectar Mail 保存在您服务器上的自动回复脚本已在 Flectar Mail 之外被更改。"
 
 #: ui/app.slint
 msgid ""
 "Your server runs this filter script of yours. Flectar Mail would run the "
 "automatic replies first, then your script, unchanged."
-msgstr ""
-"您的服务器运行着您自己的筛选器脚本。Flectar Mail 会先运行自动回复，然后原样运"
-"行您的脚本。"
+msgstr "您的服务器运行着您自己的筛选器脚本。Flectar Mail 会先运行自动回复，然后原样运行您的脚本。"
 
 #: ui/app.slint
 msgid "Saving replaces those changes with what you set here."
@@ -3896,32 +3856,29 @@ msgid "Run both"
 msgstr "两者都运行"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "{} · enter your password after import"
 msgid "Send your password to another site?"
-msgstr "{} · 导入后输入密码"
+msgstr "将您的密码发送到其他网站？"
 
 #: ui/app.slint
 msgid ""
 "Looking for the Exchange server of {} led to this site, which isn't part of "
 "that domain."
-msgstr ""
+msgstr "查找 {} 的 Exchange 服务器时跳转到此网站，它不属于该域名。"
 
 #: ui/app.slint
 msgid "Send it only if your organization runs its Exchange Server there."
-msgstr ""
+msgstr "仅当您的组织在该处运行 Exchange 服务器时才发送。"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Hide password"
 msgid "Send password"
-msgstr "隐藏密码"
+msgstr "发送密码"
 
 #: ui/app.slint
-#, fuzzy
 #| msgid "Don't remind me"
 msgid "Don't send"
-msgstr "不提醒我"
+msgstr "不要发送"
 
 #: ui/app.slint
 msgid "Mailbox startup failed"
@@ -3984,7 +3941,7 @@ msgstr "Outlook 日历"
 #: ui/components/account-calendars.slint
 msgid "One calendar"
 msgid_plural "{n} calendars"
-msgstr[0] "{n} 个日历"
+msgstr[0] "一个日历"
 
 #: ui/components/account-calendars.slint ui/components/calendar.slint
 #: ui/dialogs/settings-dialog.slint
@@ -4157,9 +4114,7 @@ msgstr "没有匹配的地址"
 msgid ""
 "Gmail decides which addresses you can send from. Add an address in Gmail "
 "settings under Accounts › Send mail as, then refresh sender identities."
-msgstr ""
-"Gmail 决定您可以从哪些地址发送邮件。请在 Gmail 设置中的帐户 › 发送邮件方式下"
-"添加地址，然后刷新发件人身份。"
+msgstr "Gmail 决定您可以从哪些地址发送邮件。请在 Gmail 设置中的帐户 › 发送邮件方式下添加地址，然后刷新发件人身份。"
 
 #: ui/components/account-mail-preferences.slint
 msgid "Copies of mail from {}"
@@ -4177,24 +4132,20 @@ msgstr "添加发件人地址"
 msgid ""
 "Your provider sets this address's name and reply-to address. Mail you write "
 "from it starts with these copies too."
-msgstr ""
-"该地址的名称和回复地址由您的服务商设置。用它撰写的邮件也会默认带上这些副本。"
+msgstr "该地址的名称和回复地址由您的服务商设置。用它撰写的邮件也会默认带上这些副本。"
 
 #: ui/components/account-mail-preferences.slint
 msgid ""
 "Your server lets you send from any address at the domains shown as "
 "wildcards. Add the addresses you want to choose from."
-msgstr ""
-"您的服务器允许您从显示为通配符的域中的任何地址发送。添加您要选择的地址。"
+msgstr "您的服务器允许您从显示为通配符的域中的任何地址发送。添加您要选择的地址。"
 
 #: ui/components/account-mail-preferences.slint
 msgid ""
 "Add an alias or another address your mail server lets you send from. The "
 "server decides when you send; Flectar Mail shows whether it accepted the "
 "last message."
-msgstr ""
-"添加您的邮件服务器允许使用的别名或其他发件地址。何时发送由服务器决定；"
-"Flectar Mail 会显示服务器是否接受了最近的邮件。"
+msgstr "添加您的邮件服务器允许使用的别名或其他发件地址。何时发送由服务器决定；Flectar Mail 会显示服务器是否接受了最近的邮件。"
 
 #: ui/components/account-mail-preferences.slint
 #: ui/dialogs/settings-dialog.slint ui/shared-mailboxes.slint
@@ -4235,10 +4186,10 @@ msgid "Add sender address"
 msgstr "添加发件人地址"
 
 #: ui/components/account-mail-preferences.slint
-#: ui/components/composer-actions.slint ui/components/confirmation-dialog.slint
-#: ui/components/email-composer.slint ui/components/email-templates.slint
-#: ui/components/rule-editor.slint ui/device-sync.slint
-#: ui/dialogs/block-sender-dialog.slint
+#: ui/components/composer-actions.slint
+#: ui/components/confirmation-dialog.slint ui/components/email-composer.slint
+#: ui/components/email-templates.slint ui/components/rule-editor.slint
+#: ui/device-sync.slint ui/dialogs/block-sender-dialog.slint
 #: ui/dialogs/calendar-details-dialog.slint
 #: ui/dialogs/calendar-event-dialog.slint
 #: ui/dialogs/contact-import-dialog.slint ui/dialogs/folder-dialog.slint
@@ -4258,9 +4209,7 @@ msgstr "自动抄送和密送"
 msgid ""
 "Every message you write from this account starts with these copies, and "
 "shows them so you can take them out. Each sender address can add its own."
-msgstr ""
-"此账户发出的每封邮件都会默认带上这些副本，并会显示出来供您移除。每个发件地址"
-"都可以单独添加自己的副本。"
+msgstr "此账户发出的每封邮件都会默认带上这些副本，并会显示出来供您移除。每个发件地址都可以单独添加自己的副本。"
 
 #: ui/components/account-mail-preferences.slint
 #: ui/components/composer-fields.slint
@@ -4310,17 +4259,16 @@ msgid "Save signature defaults"
 msgstr "保存签名默认设置"
 
 #: ui/components/account-mail-preferences.slint
-#, fuzzy
 #| msgid "Save signature"
 msgid "Separator line above signature"
-msgstr "保存签名"
+msgstr "签名上方的分隔线"
 
 #. Keep “-- ” as it is. Mail apps look for two hyphens and a space.
 #: ui/components/account-mail-preferences.slint
 msgid ""
 "Adds the standard “-- ” line, which lets mail apps leave your signature out "
 "when they quote your message."
-msgstr ""
+msgstr "添加标准的“-- ”行，使邮件客户端在引用您的邮件时省略签名。"
 
 #: ui/components/account-mail-preferences.slint
 msgid "Message format"
@@ -4438,18 +4386,15 @@ msgstr "OpenPGP 用于保护邮件正文和附件。数字签名可让收件人�
 
 #: ui/components/account-mail-preferences.slint
 msgid ""
-"Uses installed GnuPG 2.x and its secure key storage. Passphrases are entered "
-"in GnuPG's unlock dialog."
-msgstr ""
-"使用已安装的 GnuPG 2.x 及其安全密钥存储。口令在 GnuPG 的解锁对话框中输入。"
+"Uses installed GnuPG 2.x and its secure key storage. Passphrases are entered"
+" in GnuPG's unlock dialog."
+msgstr "使用已安装的 GnuPG 2.x 及其安全密钥存储。口令在 GnuPG 的解锁对话框中输入。"
 
 #: ui/components/account-mail-preferences.slint
 msgid ""
 "OpenPGP is unavailable on this mobile build. Protected accounts cannot send "
 "without a supported encryption engine."
-msgstr ""
-"此移动版本不支持 OpenPGP。在不支持加密引擎的情况下，受保护的账户无法发送邮"
-"件。"
+msgstr "此移动版本不支持 OpenPGP。在不支持加密引擎的情况下，受保护的账户无法发送邮件。"
 
 #: ui/components/account-mail-preferences.slint
 msgid "Create a new key"
@@ -4457,8 +4402,8 @@ msgstr "新建密钥"
 
 #: ui/components/account-mail-preferences.slint
 msgid ""
-"New keys expire in two years. GnuPG asks you to protect the private key with "
-"a passphrase."
+"New keys expire in two years. GnuPG asks you to protect the private key with"
+" a passphrase."
 msgstr "新密钥将在两年后过期。GnuPG 会要求您用口令保护私钥。"
 
 #: ui/components/account-mail-preferences.slint
@@ -4494,9 +4439,7 @@ msgid ""
 "Compare fingerprints with recipients through a separate trusted channel, "
 "then enter one email=fingerprint per line. Importing a key alone does not "
 "verify it."
-msgstr ""
-"请通过其他可信渠道与收件人核对指纹，然后按每行一条 email=指纹 的格式填写。仅"
-"导入密钥并不会完成验证。"
+msgstr "请通过其他可信渠道与收件人核对指纹，然后按每行一条 email=指纹 的格式填写。仅导入密钥并不会完成验证。"
 
 #: ui/components/account-mail-preferences.slint
 msgid "person@example.org=FULL_FINGERPRINT"
@@ -4524,18 +4467,16 @@ msgstr "打开邮件文件（.eml）"
 
 #: ui/components/account-mail-preferences.slint
 msgid ""
-"Manage expiry, revocation and private-key backups in GnuPG. Only public keys "
-"are exported here."
+"Manage expiry, revocation and private-key backups in GnuPG. Only public keys"
+" are exported here."
 msgstr "请在 GnuPG 中管理有效期、吊销和私钥备份。此处仅导出公钥。"
 
 #: ui/components/account-mail-preferences.slint
 msgid ""
-"Subjects and addresses remain visible. Protected drafts stay on this device. "
-"Existing server drafts are not retroactively protected. S/MIME certificates "
-"are not supported."
-msgstr ""
-"主题和地址仍然可见。受保护的草稿仅保存在本设备上。服务器上已有的草稿不会被追"
-"溯保护。不支持 S/MIME 证书。"
+"Subjects and addresses remain visible. Protected drafts stay on this device."
+" Existing server drafts are not retroactively protected. S/MIME certificates"
+" are not supported."
+msgstr "主题和地址仍然可见。受保护的草稿仅保存在本设备上。服务器上已有的草稿不会被追溯保护。不支持 S/MIME 证书。"
 
 #: ui/components/account-mail-preferences.slint
 msgid "OpenPGP message"
@@ -4545,9 +4486,7 @@ msgstr "OpenPGP 邮件"
 msgid ""
 "Decrypted content is shown as text, without remote content. It is not added "
 "to search or saved to the mail database."
-msgstr ""
-"解密后的内容以纯文本显示，且不加载远程内容。该内容不会加入搜索索引，也不会保"
-"存到邮件数据库。"
+msgstr "解密后的内容以纯文本显示，且不加载远程内容。该内容不会加入搜索索引，也不会保存到邮件数据库。"
 
 #: ui/components/account-mail-preferences.slint
 msgid "Export decrypted message"
@@ -4630,8 +4569,8 @@ msgid ""
 "read your mail through the Model Context Protocol (MCP). Flectar Mail runs "
 "no AI itself."
 msgstr ""
-"允许此计算机上的 AI 应用（如桌面助手或本地模型）通过 Model Context Protocol"
-"（MCP）读取您的邮件。Flectar Mail 本身不运行 AI。"
+"允许此计算机上的 AI 应用（如桌面助手或本地模型）通过 Model Context Protocol（MCP）读取您的邮件。Flectar Mail "
+"本身不运行 AI。"
 
 #: ui/components/agent-access-page.slint
 msgid "Let AI agents read your mail"
@@ -4641,9 +4580,7 @@ msgstr "允许 AI 智能体读取您的邮件"
 msgid ""
 "Agents can read the accounts and folders you choose, your contacts and your "
 "calendars, and nothing more unless you allow it below."
-msgstr ""
-"智能体只能读取您选择的账户和文件夹、您的联系人和日历，除非您在下方另行允许，"
-"否则无法读取其他内容。"
+msgstr "智能体只能读取您选择的账户和文件夹、您的联系人和日历，除非您在下方另行允许，否则无法读取其他内容。"
 
 #: ui/components/agent-access-page.slint
 msgid "What agents can read"
@@ -4678,8 +4615,7 @@ msgstr "撰写草稿"
 msgid ""
 "Agents can save drafts in Drafts for you to check and send. They can't send "
 "anything themselves."
-msgstr ""
-"智能体可以将草稿保存到草稿箱，供您检查后发送。它们无法自行发送任何内容。"
+msgstr "智能体可以将草稿保存到草稿箱，供您检查后发送。它们无法自行发送任何内容。"
 
 #: ui/components/agent-access-page.slint
 msgid "Mark messages"
@@ -4697,8 +4633,7 @@ msgstr "移动邮件"
 msgid ""
 "Agents can move messages to the archive, to Trash or to other folders. They "
 "can't delete anything for good."
-msgstr ""
-"智能体可以将邮件移动到归档、回收站或其他文件夹。它们无法永久删除任何内容。"
+msgstr "智能体可以将邮件移动到归档、回收站或其他文件夹。它们无法永久删除任何内容。"
 
 #: ui/components/agent-access-page.slint
 msgid "Label messages"
@@ -4766,12 +4701,10 @@ msgstr "清除活动记录"
 
 #: ui/components/agent-access-page.slint
 msgid ""
-"What a message says comes from its sender. A well-behaved agent treats it as "
-"data, but no agent is immune to instructions hidden in mail, so give agents "
-"only what they need."
-msgstr ""
-"邮件内容来自发件人。规范的智能体会将其视为数据，但任何智能体都无法完全免疫隐"
-"藏在邮件中的指令，因此请只向智能体提供其所需的内容。"
+"What a message says comes from its sender. A well-behaved agent treats it as"
+" data, but no agent is immune to instructions hidden in mail, so give agents"
+" only what they need."
+msgstr "邮件内容来自发件人。规范的智能体会将其视为数据，但任何智能体都无法完全免疫隐藏在邮件中的指令，因此请只向智能体提供其所需的内容。"
 
 #: ui/components/app-icon-picker.slint ui/dialogs/settings-dialog.slint
 msgid "App icon"
@@ -4795,11 +4728,9 @@ msgstr "用于主屏幕上的应用图标。"
 
 #: ui/components/app-icon-picker.slint
 msgid ""
-"The new icon appears after you leave Flectar Mail. Some launchers take a few "
-"minutes to show it, and some remove the old icon from the home screen."
-msgstr ""
-"离开 Flectar Mail 后新图标才会显示。某些启动器需要几分钟才会显示它，还有些会"
-"从主屏幕移除旧图标。"
+"The new icon appears after you leave Flectar Mail. Some launchers take a few"
+" minutes to show it, and some remove the old icon from the home screen."
+msgstr "离开 Flectar Mail 后新图标才会显示。某些启动器需要几分钟才会显示它，还有些会从主屏幕移除旧图标。"
 
 #: ui/components/app-icon-picker.slint
 msgid "Some desktops update the launcher icon after you sign in again."
@@ -4829,7 +4760,7 @@ msgstr "筛选仅影响此日程视图。"
 #: ui/components/calendar-agenda.slint ui/components/calendar.slint
 msgid "{n} event"
 msgid_plural "{n} events"
-msgstr[0] "{n} 个活动"
+msgstr[0] "{n} 个日程"
 
 #: ui/components/calendar-agenda.slint ui/components/calendar.slint
 msgid "Cancelled"
@@ -4873,122 +4804,114 @@ msgid "New event"
 msgstr "新建日程"
 
 #: ui/components/calendar-description.slint
-#, fuzzy
 #| msgid "Add action"
 msgid "Add a description"
-msgstr "添加操作"
+msgstr "添加描述"
 
 #: ui/components/calendar-description.slint
-#, fuzzy
 #| msgid "Event details"
 msgid "Event description"
-msgstr "日程详情"
+msgstr "日程描述"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Choose a profile for {}"
 msgid "Choose a repeat interval from 1 to 10000."
-msgstr "为 {} 选择分组"
+msgstr "请选择 1 到 10000 之间的重复间隔。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Choose a number of events from 1 to 10000."
-msgstr ""
+msgstr "请选择 1 到 10000 之间的日程数。"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Choose a reminder after the time the message goes out."
 msgid "Choose a valid last repeat date on or after the start date."
-msgstr "请选择晚于邮件发出时间的提醒。"
+msgstr "请选择不早于开始日期的有效最后重复日期。"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Close calendar details"
 msgid "Choose at least one weekday."
-msgstr "关闭日历详情"
+msgstr "请至少选择一个星期几。"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Choose a reminder after the time the message goes out."
 msgid "Choose a repeating pattern that includes the start date."
-msgstr "请选择晚于邮件发出时间的提醒。"
+msgstr "请选择包含开始日期的重复模式。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Choose a day from 1 to 31, or a weekday of the month."
-msgstr ""
+msgstr "请选择 1 到 31 之间的日期，或该月的某个星期几。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Enter a whole number from zero to four weeks before the event."
-msgstr ""
+msgstr "请输入 0 到 4 之间的整数，表示提前几周。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
 "This calendar supports fewer reminders. Remove the extra reminders before "
 "saving."
-msgstr ""
+msgstr "此日历支持的提醒较少。请在保存前删除多余的提醒。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "The formatted description is too large. Shorten it before saving."
-msgstr ""
+msgstr "格式化后的描述过大。请在保存前缩短。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
 "The calendar's rich formatting could not be matched to its description. The "
 "description text is kept."
-msgstr ""
+msgstr "无法将日历的富文本格式与其描述匹配。描述文字已保留。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Use up to 32 categories, each no longer than 256 bytes."
-msgstr ""
+msgstr "最多使用 32 个类别，每个不超过 256 字节。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Use a supported DAILY, WEEKLY, MONTHLY or YEARLY recurrence rule."
-msgstr ""
+msgstr "请使用受支持的 DAILY、WEEKLY、MONTHLY 或 YEARLY 重复规则。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
-"Outlook supports up to 999 events, monthly dates up to 28, and first through "
-"fourth or last weekday patterns. Choose a supported pattern."
-msgstr ""
+"Outlook supports up to 999 events, monthly dates up to 28, and first through"
+" fourth or last weekday patterns. Choose a supported pattern."
+msgstr "Outlook 最多支持 999 个日程、每月日期最多 28 日，以及第一至第四个或最后一个星期几模式。请选择受支持的模式。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
 "The local time zone is unavailable. Configure an IANA time zone before "
 "creating a timed repeating event."
-msgstr ""
+msgstr "本地时区不可用。创建定时重复日程前请先配置 IANA 时区。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
 "This series has events with their own clock times or durations. Keep its "
 "current timed or all-day mode to preserve them."
-msgstr ""
+msgstr "此系列中的日程各有自己的具体时间或时长。请保持当前的定时或全天模式以保留它们。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "REPEAT"
-msgstr ""
+msgstr "重复"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Does not repeat"
-msgstr ""
+msgstr "不重复"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Daily"
-msgstr ""
+msgstr "每天"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Week"
 msgid "Weekly"
-msgstr "周"
+msgstr "每周"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Every weekday"
-msgstr ""
+msgstr "每个工作日"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Every 5 minutes"
 msgid "Every two weeks"
-msgstr "每 5 分钟"
+msgstr "每两周"
 
 #: ui/components/calendar-editor-extras.slint ui/device-sync.slint
 msgid "Monthly"
@@ -5000,228 +4923,204 @@ msgstr "按年"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Custom recurrence rule"
-msgstr ""
+msgstr "自定义重复规则"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Repeats"
 msgid "Repeat"
 msgstr "重复"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
-"This series has separately changed events. Its existing repeating pattern is "
-"preserved."
-msgstr ""
+"This series has separately changed events. Its existing repeating pattern is"
+" preserved."
+msgstr "此系列中有单独更改的日程。其现有重复模式已保留。"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Repeats"
 msgid "Repeat every"
-msgstr "重复"
+msgstr "重复间隔"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Repeat interval"
-msgstr ""
+msgstr "重复间隔"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "7 days"
 msgctxt "repeat interval"
 msgid "day"
 msgid_plural "days"
-msgstr[0] "7 天"
+msgstr[0] "天"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "3 months"
 msgctxt "repeat interval"
 msgid "month"
 msgid_plural "months"
-msgstr[0] "3 个月"
+msgstr[0] "月"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "/ year"
 msgctxt "repeat interval"
 msgid "year"
 msgid_plural "years"
-msgstr[0] "/ 年"
+msgstr[0] "年"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Next week"
 msgctxt "repeat interval"
 msgid "week"
 msgid_plural "weeks"
-msgstr[0] "下周"
+msgstr[0] "周"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Repeats every two weeks on the selected days."
-msgstr ""
+msgstr "每两周在所选日期重复。"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "In a week"
 msgid "On weekdays"
-msgstr "一周后"
+msgstr "在工作日"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "any of these conditions"
 msgid "Day of the month"
-msgstr "以下任一条件"
+msgstr "每月的日期"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "any of these conditions"
 msgid "Weekday of the month"
-msgstr "以下任一条件"
+msgstr "每月的星期几"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgctxt "rule comparison"
 #| msgid "doesn't match pattern"
 msgid "Monthly repeat pattern"
-msgstr "不匹配模式"
+msgstr "每月重复模式"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Day from 1 to 31"
-msgstr ""
+msgstr "1 到 31 日"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "First day"
 msgctxt "monthly weekday ordinal"
 msgid "First"
-msgstr "首日"
+msgstr "第一个"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "5 seconds"
 msgctxt "monthly weekday ordinal"
 msgid "Second"
-msgstr "5 秒"
+msgstr "第二个"
 
 #: ui/components/calendar-editor-extras.slint
 msgctxt "monthly weekday ordinal"
 msgid "Third"
-msgstr ""
+msgstr "第三个"
 
 #: ui/components/calendar-editor-extras.slint
 msgctxt "monthly weekday ordinal"
 msgid "Fourth"
-msgstr ""
+msgstr "第四个"
 
 #: ui/components/calendar-editor-extras.slint
 msgctxt "monthly weekday ordinal"
 msgid "Fifth"
-msgstr ""
+msgstr "第五个"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Last day"
 msgctxt "monthly weekday ordinal"
 msgid "Last"
-msgstr "末日"
+msgstr "最后一个"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "5 seconds"
 msgctxt "monthly weekday ordinal"
 msgid "Second last"
-msgstr "5 秒"
+msgstr "倒数第二个"
 
 #: ui/components/calendar-editor-extras.slint
 msgctxt "monthly weekday ordinal"
 msgid "Third last"
-msgstr ""
+msgstr "倒数第三个"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Your last name"
 msgctxt "monthly weekday ordinal"
 msgid "Fourth last"
-msgstr "您的姓氏"
+msgstr "倒数第四个"
 
 #: ui/components/calendar-editor-extras.slint
 msgctxt "monthly weekday ordinal"
 msgid "Fifth last"
-msgstr ""
+msgstr "倒数第五个"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Week of the month"
-msgstr ""
+msgstr "每月的第几周"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Monthly"
 msgid "Monthly weekday"
-msgstr "按月"
+msgstr "每月星期几"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Run rule"
 msgid "Recurrence rule"
-msgstr "运行规则"
+msgstr "重复规则"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
 "This pattern cannot be shown with the repeat controls. Its original rule is "
 "kept unless you change it."
-msgstr ""
+msgstr "此模式无法通过重复控件显示。除非您更改，否则保留其原始规则。"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Never send"
 msgid "Never ends"
-msgstr "从不发送"
+msgstr "永不结束"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "At the time of the event"
 msgid "After a number of events"
-msgstr "活动开始时"
+msgstr "在指定数量的日程后"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Until downloaded"
 msgid "Until a date"
-msgstr "下载前一直保留"
+msgstr "直到某个日期"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Repeats"
 msgid "Repeat ends"
-msgstr "重复"
+msgstr "重复结束"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "New event"
 msgid "Number of events"
-msgstr "新建日程"
+msgstr "日程数量"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Smart category"
 msgid "Last repeat date"
-msgstr "智能分类"
+msgstr "最后重复日期"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Choose profile"
 msgid "Choose last repeat date"
-msgstr "选择分组"
+msgstr "选择最后重复日期"
 
 #: ui/components/calendar-editor-extras.slint
 msgid ""
 "New repeating events follow the local clock, including daylight-saving "
 "changes."
-msgstr ""
+msgstr "新的重复日程遵循本地时钟，包括夏令时变化。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "CATEGORIES"
-msgstr ""
+msgstr "类别"
 
 #: ui/components/calendar-editor-extras.slint ui/components/sidebar.slint
 msgid "Categories"
@@ -5229,23 +5128,21 @@ msgstr "分类"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Work; Personal"
-msgstr ""
+msgstr "工作; 个人"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Show in category"
 msgid "Add an existing category"
-msgstr "在分类中显示"
+msgstr "添加现有类别"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Show in category"
 msgid "Choose an existing category"
-msgstr "在分类中显示"
+msgstr "选择现有类别"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "Separate categories with semicolons."
-msgstr ""
+msgstr "用分号分隔类别。"
 
 #: ui/components/calendar-editor-extras.slint
 #: ui/dialogs/calendar-details-dialog.slint
@@ -5253,10 +5150,9 @@ msgid "REMINDERS"
 msgstr "提醒"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Add reminder"
 msgid "No reminders"
-msgstr "添加提醒"
+msgstr "无提醒"
 
 #: ui/components/calendar-editor-extras.slint
 #: ui/dialogs/calendar-details-dialog.slint
@@ -5268,52 +5164,46 @@ msgid "Remove reminder"
 msgstr "移除提醒"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Reminder sound"
 msgid "Reminder amount"
-msgstr "提醒声音"
+msgstr "提醒数量"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Reminder sound"
 msgid "Custom reminder amount"
-msgstr "提醒声音"
+msgstr "自定义提醒数量"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Delete event"
 msgid "Before the event"
-msgstr "删除日程"
+msgstr "日程之前"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "2 minutes"
 msgctxt "reminder amount unit"
 msgid "Minutes"
-msgstr "2 分钟"
+msgstr "分钟"
 
 #: ui/components/calendar-editor-extras.slint
 msgctxt "reminder amount unit"
 msgid "Hours"
-msgstr ""
+msgstr "小时"
 
 #: ui/components/calendar-editor-extras.slint
 msgctxt "reminder amount unit"
 msgid "Days"
-msgstr ""
+msgstr "天"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Week"
 msgctxt "reminder amount unit"
 msgid "Weeks"
 msgstr "周"
 
 #: ui/components/calendar-editor-extras.slint
-#, fuzzy
 #| msgid "Reminder sound"
 msgid "Reminder unit"
-msgstr "提醒声音"
+msgstr "提醒单位"
 
 #: ui/components/calendar-editor-extras.slint
 #: ui/components/event-reminder-settings.slint
@@ -5324,11 +5214,11 @@ msgstr "添加提醒"
 #: ui/components/calendar-editor-extras.slint
 msgid ""
 "Other alarms from the calendar are kept unless you change the reminders."
-msgstr ""
+msgstr "除非您更改提醒，否则日历中的其他闹钟将保留。"
 
 #: ui/components/calendar-editor-extras.slint
 msgid "For a repeating event, reminder choices apply to the series."
-msgstr ""
+msgstr "对于重复日程，提醒选择适用于整个系列。"
 
 #: ui/components/calendar-editor-extras.slint
 #: ui/dialogs/calendar-details-dialog.slint
@@ -5338,7 +5228,7 @@ msgstr "描述"
 #: ui/components/calendar.slint
 msgid "+{n} more"
 msgid_plural "+{n} more"
-msgstr[0] "另有 {n} 项"
+msgstr[0] "还有 {n} 个"
 
 #: ui/components/calendar.slint
 msgid "Show all events on {}"
@@ -5617,7 +5507,7 @@ msgstr "等宽"
 
 #: ui/components/composer-actions.slint
 msgid "Installed fonts…"
-msgstr ""
+msgstr "已安装的字体…"
 
 #: ui/components/composer-actions.slint ui/dialogs/settings-dialog.slint
 msgid "Text size"
@@ -5779,7 +5669,7 @@ msgstr "正在缩小…"
 #: ui/components/composer-actions.slint
 msgid "{n} photo, {0} ({1} at full size)"
 msgid_plural "{n} photos, {0} ({1} at full size)"
-msgstr[0] "{n} 张照片，{0}（原始大小 {1}）"
+msgstr[0] "{n} 张照片，{0}（{1} 为原图）"
 
 #: ui/components/composer-actions.slint
 msgid "{n} photo, {0}"
@@ -5873,8 +5763,8 @@ msgstr "编辑 HTML"
 
 #: ui/components/composer-actions.slint
 msgid ""
-"Screen readers read it in place of the image. Leave it empty if the image is "
-"only decoration."
+"Screen readers read it in place of the image. Leave it empty if the image is"
+" only decoration."
 msgstr "屏幕阅读器会用它代替图片朗读。如果图片仅作装饰，请留空。"
 
 #: ui/components/composer-actions.slint
@@ -5888,11 +5778,9 @@ msgstr "应用"
 #: ui/components/composer-actions.slint
 msgid ""
 "Its own pictures show as cid:picture references. Pictures it links from the "
-"web are downloaded into it when you save, and scripts and anything else that "
-"would load from the web are left out."
-msgstr ""
-"其自身的图片以 cid:图片 引用的形式显示。它从网络链接的图片会在保存时下载并嵌"
-"入，而脚本以及其他会从网络加载的内容则会被排除。"
+"web are downloaded into it when you save, and scripts and anything else that"
+" would load from the web are left out."
+msgstr "其自身的图片以 cid:图片 引用的形式显示。它从网络链接的图片会在保存时下载并嵌入，而脚本以及其他会从网络加载的内容则会被排除。"
 
 #: ui/components/composer-actions.slint
 msgid "Edit link"
@@ -6078,10 +5966,9 @@ msgstr "选择"
 
 #. The clear button's tooltip, also what screen readers announce.
 #: ui/components/controls.slint
-#, fuzzy
 #| msgid "Clear settings search"
 msgid "Clear search"
-msgstr "清除设置搜索"
+msgstr "清除搜索"
 
 #: ui/components/controls.slint
 msgid "Hide password"
@@ -6092,52 +5979,44 @@ msgid "Show password"
 msgstr "显示密码"
 
 #: ui/components/date-field.slint
-#, fuzzy
 #| msgid "Show tabs"
 msgid "Show the days"
-msgstr "显示标签页"
+msgstr "显示日期"
 
 #: ui/components/date-field.slint
-#, fuzzy
 #| msgid "Choose a model first."
 msgid "Choose a month"
-msgstr "请先选择模型。"
+msgstr "选择月份"
 
 #: ui/components/date-field.slint
-#, fuzzy
 #| msgid "Previous tab"
 msgid "Previous year"
-msgstr "上一个标签页"
+msgstr "上一年"
 
 #: ui/components/date-field.slint
-#, fuzzy
 #| msgid "Next tab"
 msgid "Next year"
-msgstr "下一个标签页"
+msgstr "下一年"
 
 #: ui/components/date-field.slint ui/dialogs/when-dialog.slint
-#, fuzzy
 #| msgid "Enter the date as YYYY-MM-DD and a time, such as {}."
 msgid "Enter a date such as {}"
-msgstr "请按 YYYY-MM-DD 格式输入日期和时间，例如 {}。"
+msgstr "输入日期，例如 {}"
 
 #: ui/components/date-field.slint
-#, fuzzy
 #| msgid "Choose a profile for {}"
 msgid "Choose a date from {} to {}"
-msgstr "为 {} 选择分组"
+msgstr "选择 {} 到 {} 之间的日期"
 
 #: ui/components/date-field.slint
-#, fuzzy
 #| msgid "Choose a time in the future."
 msgid "Choose a date on or after {}"
-msgstr "请选择未来的时间。"
+msgstr "选择不早于 {} 的日期"
 
 #: ui/components/date-field.slint
-#, fuzzy
 #| msgid "Choose a profile for {}"
 msgid "Choose a date on or before {}"
-msgstr "为 {} 选择分组"
+msgstr "选择不晚于 {} 的日期"
 
 #: ui/components/document-preview.slint
 msgid "Previous page"
@@ -6277,11 +6156,13 @@ msgstr "发件地址"
 msgid "Drop to add to your message"
 msgstr "拖放到此处以添加到邮件中"
 
-#: ui/components/email-link-context-area.slint ui/views/mail-reading-pane.slint
+#: ui/components/email-link-context-area.slint
+#: ui/views/mail-reading-pane.slint
 msgid "Open link"
 msgstr "打开链接"
 
-#: ui/components/email-link-context-area.slint ui/views/mail-reading-pane.slint
+#: ui/components/email-link-context-area.slint
+#: ui/views/mail-reading-pane.slint
 msgid "Copy link"
 msgstr "复制链接"
 
@@ -6407,11 +6288,9 @@ msgstr "默认提醒"
 
 #: ui/components/event-reminder-settings.slint
 msgid ""
-"For events you make here and invitations you answer from mail. Events from a "
-"calendar server keep the reminders set there."
-msgstr ""
-"适用于您在此创建的活动以及您从邮件中答复的邀请。来自日历服务器的活动保留其在"
-"服务器上设置的提醒。"
+"For events you make here and invitations you answer from mail. Events from a"
+" calendar server keep the reminders set there."
+msgstr "适用于您在此创建的活动以及您从邮件中答复的邀请。来自日历服务器的活动保留其在服务器上设置的提醒。"
 
 #: ui/components/event-reminder-settings.slint
 msgid "Snooze for"
@@ -6425,7 +6304,8 @@ msgstr "已延后的提醒在再次显示前的等待时长。"
 msgid "Reminder sound"
 msgstr "提醒声音"
 
-#: ui/components/event-reminder-settings.slint ui/dialogs/settings-dialog.slint
+#: ui/components/event-reminder-settings.slint
+#: ui/dialogs/settings-dialog.slint
 msgid "Your desktop decides whether notifications play a sound."
 msgstr "通知是否播放声音由您的桌面环境决定。"
 
@@ -6435,19 +6315,17 @@ msgstr "提醒时播放声音。"
 
 #: ui/components/font-picker.slint
 msgid "Installed fonts"
-msgstr ""
+msgstr "已安装的字体"
 
 #: ui/components/font-picker.slint
-#, fuzzy
 #| msgid "Search for"
 msgid "Search fonts"
-msgstr "搜索内容"
+msgstr "搜索字体"
 
 #: ui/components/font-picker.slint
-#, fuzzy
 #| msgid "No matching folders"
 msgid "No matching fonts"
-msgstr "没有匹配的文件夹"
+msgstr "没有匹配的字体"
 
 #: ui/components/invitation-card.slint
 msgid "You sent this invitation"
@@ -6552,12 +6430,12 @@ msgstr "与 {} 一同"
 #: ui/components/invitation-card.slint
 msgid "With {} and one more"
 msgid_plural "With {} and {n} more"
-msgstr[0] "与 {} 及另外 {n} 人一同"
+msgstr[0] "与 {} 及另外一人"
 
 #: ui/components/invitation-card.slint
 msgid "One accepted"
 msgid_plural "{n} accepted"
-msgstr[0] "{n} 人已接受"
+msgstr[0] "一人已接受"
 
 #: ui/components/invitation-card.slint
 msgid "This occurrence"
@@ -6597,20 +6475,19 @@ msgstr "垃圾邮件、回收站中的邀请以及来自被屏蔽发件人的邀
 msgid ""
 "Flectar Mail couldn't confirm that {} sent this cancellation, so the event "
 "stays in your calendar."
-msgstr ""
+msgstr "Flectar Mail 无法确认此取消由 {} 发出，因此日程保留在您的日历中。"
 
 #: ui/components/invitation-card.slint
 msgid ""
 "Flectar Mail couldn't confirm that {} sent this update, so your calendar "
 "keeps its version."
-msgstr ""
+msgstr "Flectar Mail 无法确认此更新由 {} 发出，因此您的日历保留其版本。"
 
 #: ui/components/invitation-card.slint
-#, fuzzy
 #| msgid "This message has already been sent."
 msgid "This message has one more event."
 msgid_plural "This message has {n} more events."
-msgstr[0] "这封邮件已发送过。"
+msgstr[0] "此邮件中还有另一个日程。"
 
 #: ui/components/invitation-card.slint
 msgid "{} has answered again since."
@@ -6640,9 +6517,10 @@ msgstr "与 {} 同一时间"
 #: ui/components/invitation-card.slint
 msgid "At the same time as {} and one other event"
 msgid_plural "At the same time as {} and {n} other events"
-msgstr[0] "与 {} 及另外 {n} 个活动同一时间"
+msgstr[0] "与 {} 及另一个日程同时"
 
-#: ui/components/invitation-card.slint ui/dialogs/calendar-details-dialog.slint
+#: ui/components/invitation-card.slint
+#: ui/dialogs/calendar-details-dialog.slint
 msgid "Accept"
 msgstr "接受"
 
@@ -6651,7 +6529,8 @@ msgstr "接受"
 msgid "Decline"
 msgstr "拒绝"
 
-#: ui/components/invitation-card.slint ui/dialogs/calendar-details-dialog.slint
+#: ui/components/invitation-card.slint
+#: ui/dialogs/calendar-details-dialog.slint
 msgid "Remove from calendar"
 msgstr "从日历中移除"
 
@@ -6661,24 +6540,21 @@ msgstr "添加到日历"
 
 #. {n} is the number of events the button adds, two or more.
 #: ui/components/invitation-card.slint
-#, fuzzy
 #| msgid "Add to calendar"
 msgid "Add {n} event to calendar"
 msgid_plural "Add {n} events to calendar"
-msgstr[0] "添加到日历"
+msgstr[0] "将 {n} 个日程添加到日历"
 
 #: ui/components/invitation-card.slint
-#, fuzzy
 #| msgid "One calendar"
 #| msgid_plural "{n} calendars"
 msgid "Cancel in calendar"
-msgstr "{n} 个日历"
+msgstr "在日历中取消"
 
 #: ui/components/invitation-card.slint
-#, fuzzy
 #| msgid "Edit calendar"
 msgid "Update calendar"
-msgstr "编辑日历"
+msgstr "更新日历"
 
 #: ui/components/kbd.slint
 msgctxt "Keyboard key"
@@ -6711,7 +6587,6 @@ msgid "Backspace"
 msgstr "Backspace"
 
 #: ui/components/kbd.slint
-#, fuzzy
 #| msgid "Insert"
 msgctxt "Keyboard key"
 msgid "Insert"
@@ -6780,18 +6655,15 @@ msgstr "SMTP 加密"
 msgid ""
 "Without encryption, anyone on the network can read your password and mail. "
 "Use this only with a server on a network you trust."
-msgstr ""
-"不加密时，网络上的任何人都能读取您的密码和邮件。请仅对您所信任网络中的服务器"
-"使用此选项。"
+msgstr "不加密时，网络上的任何人都能读取您的密码和邮件。请仅对您所信任网络中的服务器使用此选项。"
 
 #: ui/components/mail-security-fields.slint
 msgid ""
-"For Proton Bridge, export its certificate from Bridge settings and import it "
-"here. Only trust certificates from your server administrator. Server names "
+"For Proton Bridge, export its certificate from Bridge settings and import it"
+" here. Only trust certificates from your server administrator. Server names "
 "and expiry dates are still checked."
 msgstr ""
-"若使用 Proton Bridge，请从 Bridge 设置中导出其证书，然后在此导入。请仅信任由"
-"服务器管理员提供的证书。服务器名称和有效期仍会校验。"
+"若使用 Proton Bridge，请从 Bridge 设置中导出其证书，然后在此导入。请仅信任由服务器管理员提供的证书。服务器名称和有效期仍会校验。"
 
 #: ui/components/mail-security-fields.slint
 msgid "Advanced settings"
@@ -6863,9 +6735,7 @@ msgstr "浏览器登录遇到问题？"
 msgid ""
 "Flectar Mail could not reach the system browser from this app environment. "
 "Open the link again or copy it into a browser on this device."
-msgstr ""
-"Flectar Mail 无法从此应用环境访问系统浏览器。请重新打开链接，或将其复制到此设"
-"备上的浏览器中。"
+msgstr "Flectar Mail 无法从此应用环境访问系统浏览器。请重新打开链接，或将其复制到此设备上的浏览器中。"
 
 #: ui/components/oauth-browser-help.slint
 msgid ""
@@ -6884,8 +6754,7 @@ msgstr "复制登录链接"
 msgid ""
 "If the final browser page says localhost can’t be reached, copy its full "
 "address and paste it below."
-msgstr ""
-"如果浏览器最终页面提示无法访问 localhost，请复制其完整地址并粘贴到下方。"
+msgstr "如果浏览器最终页面提示无法访问 localhost，请复制其完整地址并粘贴到下方。"
 
 #: ui/components/oauth-browser-help.slint
 msgid "Final browser address"
@@ -7242,11 +7111,9 @@ msgstr "到此为止"
 
 #: ui/components/rule-editor.slint
 msgid ""
-"Later rules leave mail this rule matched alone. Moving mail out of the Inbox "
-"always stops them."
-msgstr ""
-"后续规则不会处理此规则已匹配的邮件。将邮件移出收件箱的操作总会使后续规则停"
-"止。"
+"Later rules leave mail this rule matched alone. Moving mail out of the Inbox"
+" always stops them."
+msgstr "后续规则不会处理此规则已匹配的邮件。将邮件移出收件箱的操作总会使后续规则停止。"
 
 #: ui/components/rule-editor.slint
 msgid "Runs on the server, so it works while Flectar Mail is closed."
@@ -7262,29 +7129,25 @@ msgstr "对其部分账户在服务器上运行，对其余账户则需 Flectar 
 msgid ""
 "Runs while Flectar Mail is open, as the server can't look for patterns the "
 "way Flectar Mail does."
-msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样查找模式。"
+msgstr "需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样查找模式。"
 
 #: ui/components/rule-editor.slint
 msgid ""
 "Runs while Flectar Mail is open, as the server can't tell attachments the "
 "way Flectar Mail does."
-msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样识别附件。"
+msgstr "需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样识别附件。"
 
 #: ui/components/rule-editor.slint
 msgid ""
-"Runs while Flectar Mail is open, as the server can't ignore the case of this "
-"text."
+"Runs while Flectar Mail is open, as the server can't ignore the case of this"
+" text."
 msgstr "需在 Flectar Mail 打开时运行，因为服务器无法忽略此文本的大小写。"
 
 #: ui/components/rule-editor.slint
 msgid ""
 "Runs while Flectar Mail is open, as the server can't compare names. To "
 "compare addresses there, include the @, as in @example.com."
-msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法比较名称。若要在服务器上比较地"
-"址，请包含 @，例如 @example.com。"
+msgstr "需在 Flectar Mail 打开时运行，因为服务器无法比较名称。若要在服务器上比较地址，请包含 @，例如 @example.com。"
 
 #: ui/components/rule-editor.slint
 msgid ""
@@ -7305,45 +7168,37 @@ msgstr "需在 Flectar Mail 打开时运行，因为服务器无法完成其全�
 msgid ""
 "Runs while Flectar Mail is open, as a rule above it does, and the server "
 "runs its rules first."
-msgstr ""
-"需在 Flectar Mail 打开时运行（与上方的规则一样），且服务器会先运行其自身的规"
-"则。"
+msgstr "需在 Flectar Mail 打开时运行（与上方的规则一样），且服务器会先运行其自身的规则。"
 
 #: ui/components/rule-editor.slint
 msgid ""
 "Runs while Flectar Mail is open, as the server doesn't compare text the way "
 "Flectar Mail does."
-msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器比较文本的方式与 Flectar Mail 不同。"
+msgstr "需在 Flectar Mail 打开时运行，因为服务器比较文本的方式与 Flectar Mail 不同。"
 
 #: ui/components/rule-editor.slint
 msgid ""
-"Runs while Flectar Mail is open, as the server only compares whole addresses "
-"in From, or in To or Cc."
-msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器对“发件人”或“收件人/抄送”只比较完整地"
-"址。"
+"Runs while Flectar Mail is open, as the server only compares whole addresses"
+" in From, or in To or Cc."
+msgstr "需在 Flectar Mail 打开时运行，因为服务器对“发件人”或“收件人/抄送”只比较完整地址。"
 
 #: ui/components/rule-editor.slint
 msgid ""
 "Runs while Flectar Mail is open, as the server can't combine its conditions "
 "the way Flectar Mail does."
-msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样组合条件。"
+msgstr "需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样组合条件。"
 
 #: ui/components/rule-editor.slint
 msgid ""
-"Runs while Flectar Mail is open, as the server measures message size another "
-"way."
+"Runs while Flectar Mail is open, as the server measures message size another"
+" way."
 msgstr "需在 Flectar Mail 打开时运行，因为服务器衡量邮件大小的方式不同。"
 
 #: ui/components/rule-editor.slint
 msgid ""
 "Runs while Flectar Mail is open, as the server would run it even after a "
 "rule above it files mail away or stops the rules."
-msgstr ""
-"需在 Flectar Mail 打开时运行，因为即便上方的规则已将邮件归档或停止了后续规"
-"则，服务器仍会运行它。"
+msgstr "需在 Flectar Mail 打开时运行，因为即便上方的规则已将邮件归档或停止了后续规则，服务器仍会运行它。"
 
 #: ui/components/rule-editor.slint
 msgid "Runs while Flectar Mail is open."
@@ -7423,18 +7278,20 @@ msgid ""
 "device."
 msgstr "结果末尾的“在服务器上搜索”可找到不在此设备上的邮件。"
 
-#: ui/components/settings-components.slint ui/components/sidebar-controls.slint
-#: ui/dialogs/settings-dialog.slint
+#: ui/components/settings-components.slint
+#: ui/components/sidebar-controls.slint ui/dialogs/settings-dialog.slint
 msgid "Always"
 msgstr "始终"
 
-#: ui/components/settings-components.slint ui/components/sidebar-controls.slint
+#: ui/components/settings-components.slint
+#: ui/components/sidebar-controls.slint
 msgid "If not empty"
-msgstr ""
+msgstr "如果不为空"
 
-#: ui/components/settings-components.slint ui/components/sidebar-controls.slint
+#: ui/components/settings-components.slint
+#: ui/components/sidebar-controls.slint
 msgid "Under More"
-msgstr ""
+msgstr "在“更多”下"
 
 #: ui/components/settings-components.slint
 msgid "or"
@@ -7514,10 +7371,9 @@ msgstr "删除保存的搜索…"
 
 #. When the sidebar shows the mailbox, in every account (#665).
 #: ui/components/sidebar-controls.slint
-#, fuzzy
 #| msgid "Show in calendar"
 msgid "Show in sidebar"
-msgstr "在日历中显示"
+msgstr "在侧边栏显示"
 
 #: ui/components/sidebar-controls.slint
 msgid "Collapse label"
@@ -7546,10 +7402,9 @@ msgid "Check for new mail"
 msgstr "检查新邮件"
 
 #: ui/components/sidebar-controls.slint
-#, fuzzy
 #| msgid "Add email"
 msgid "Add shared mailbox…"
-msgstr "添加邮箱"
+msgstr "添加共享邮箱…"
 
 #: ui/components/sidebar.slint
 msgid "New version available"
@@ -7632,13 +7487,12 @@ msgstr "更多"
 
 #: ui/components/sidebar.slint
 msgid "Labels Gmail's label list doesn't show"
-msgstr ""
+msgstr "Gmail 标签列表中未显示的标签"
 
 #: ui/components/sidebar.slint
-#, fuzzy
 #| msgid "Label hidden. It's under More."
 msgid "Mailboxes kept under More"
-msgstr "标签已隐藏。它位于“更多”下。"
+msgstr "保留在“更多”下的邮箱"
 
 #: ui/components/sidebar.slint ui/dialogs/folder-dialog.slint
 #: ui/views/files-view.slint
@@ -7660,7 +7514,7 @@ msgstr "显示标签页"
 #: ui/components/tab-overview.slint
 msgid "{n} tab open"
 msgid_plural "{n} tabs open"
-msgstr[0] "已打开 {n} 个标签页"
+msgstr[0] "打开了 {n} 个标签"
 
 #: ui/components/tab-overview.slint ui/components/workspace-navigation.slint
 #: ui/dialogs/settings-dialog.slint ui/views/files-view.slint
@@ -7690,7 +7544,7 @@ msgstr "标签页"
 #: ui/components/tab-overview.slint
 msgid "{n} tab"
 msgid_plural "{n} tabs"
-msgstr[0] "{n} 个标签页"
+msgstr[0] "{n} 个标签"
 
 #: ui/components/tab-overview.slint ui/components/workspace-navigation.slint
 #: ui/dialogs/settings-dialog.slint
@@ -7849,10 +7703,9 @@ msgid "Save palette"
 msgstr "保存配色"
 
 #: ui/components/time-field.slint
-#, fuzzy
 #| msgid "At the same time as {}"
 msgid "Enter a time such as {}"
-msgstr "与 {} 同一时间"
+msgstr "输入时间，例如 {}"
 
 #: ui/components/workspace-layout.slint
 msgid "Newest first"
@@ -7895,10 +7748,9 @@ msgid "Zoom in"
 msgstr "放大"
 
 #: ui/components/zoom-controls.slint
-#, fuzzy
 #| msgid "Zoom out"
 msgid "Zoom to fit"
-msgstr "缩小"
+msgstr "缩放以适应"
 
 #: ui/components/zoom-controls.slint
 msgid "Fit to width"
@@ -8009,25 +7861,20 @@ msgid ""
 "Everything is end-to-end encrypted, so not even Flectar Mail can read it. "
 "Your mail, contacts and calendars keep syncing with your mail provider."
 msgstr ""
-"让您的账户、偏好设置、模板、延后和回复提醒在所有设备上保持一致，并允许任意设"
-"备发送您的定时邮件。所有内容均经端到端加密，连 Flectar Mail 也无法读取。您的"
-"邮件、联系人和日历仍与邮件服务商保持同步。"
+"让您的账户、偏好设置、模板、延后和回复提醒在所有设备上保持一致，并允许任意设备发送您的定时邮件。所有内容均经端到端加密，连 Flectar Mail "
+"也无法读取。您的邮件、联系人和日历仍与邮件服务商保持同步。"
 
 #: ui/device-sync.slint
 msgid ""
 "This device was removed from sync on another device. Its accounts and "
 "settings stay here. Set up sync again to reconnect it."
-msgstr ""
-"此设备已在另一台设备上从同步中移除。其账户和设置仍保留在此。请重新设置同步以"
-"重新连接。"
+msgstr "此设备已在另一台设备上从同步中移除。其账户和设置仍保留在此。请重新设置同步以重新连接。"
 
 #: ui/device-sync.slint
 msgid ""
 "Sync was deleted on another device. This device keeps its accounts and "
 "settings. Turn sync on again to start over."
-msgstr ""
-"同步已在另一台设备上删除。此设备保留了其账户和设置。请重新开启同步以重新开"
-"始。"
+msgstr "同步已在另一台设备上删除。此设备保留了其账户和设置。请重新开启同步以重新开始。"
 
 #: ui/device-sync.slint
 msgid "Could not turn on sync: {}"
@@ -8076,7 +7923,7 @@ msgstr "将此设备的配置同步到您的其他设备。"
 #: ui/device-sync.slint
 msgid "Free for {n} day, then {}."
 msgid_plural "Free for {n} days, then {}."
-msgstr[0] "免费试用 {n} 天，之后 {}。"
+msgstr[0] "免费 {n} 天，之后 {}。"
 
 #: ui/device-sync.slint
 msgctxt "the price of sync, as a sentence"
@@ -8084,7 +7931,6 @@ msgid "{}."
 msgstr "{}。"
 
 #: ui/device-sync.slint
-#, fuzzy
 #| msgid ""
 #| "You get a recovery code to keep somewhere safe. Passwords sync too, and "
 #| "Google and Microsoft sign-ins and app keys go to your devices of the same "
@@ -8093,9 +7939,7 @@ msgid ""
 "You get a recovery code to keep somewhere safe. Passwords sync too, and "
 "Google and Microsoft sign-ins and your own app keys go to your devices of "
 "the same kind."
-msgstr ""
-"您会得到一个恢复代码，请妥善保管。密码也会同步，Google 和 Microsoft 的登录凭"
-"据及应用密钥则会发送到您同类型的设备。"
+msgstr "您会获得一个恢复代码，请妥善保管。密码也会同步，Google 和 Microsoft 登录以及您自己的应用密钥会同步到同类型的其他设备。"
 
 #: ui/device-sync.slint
 msgid "Turn on sync"
@@ -8237,8 +8081,7 @@ msgstr "更改会暂存在各设备上；不会丢失任何内容。"
 msgid ""
 "A code makes sync free until {}. Turn off renewal in Manage so you aren't "
 "charged before then."
-msgstr ""
-"代码使同步免费使用至 {}。请在“管理”中关闭自动续订，以免在此之前被扣费。"
+msgstr "代码使同步免费使用至 {}。请在“管理”中关闭自动续订，以免在此之前被扣费。"
 
 #: ui/device-sync.slint
 msgid "Then free until {}, with your code."
@@ -8306,23 +8149,19 @@ msgid ""
 "Accounts that were on this device before you connected it keep their "
 "passwords and sign-ins here until you share them. Share them only if every "
 "device above is yours."
-msgstr ""
-"连接此设备之前就已存在的账户，其密码和登录凭据会保留在此处，直到您分享它们。"
-"只有当上面列出的每台设备都属于您时，才应分享。"
+msgstr "连接此设备之前就已存在的账户，其密码和登录凭据会保留在此处，直到您分享它们。只有当上面列出的每台设备都属于您时，才应分享。"
 
 #: ui/device-sync.slint
-#, fuzzy
 #| msgid ""
-#| "Passwords go to all your devices. Google and Microsoft sign-ins and app "
-#| "keys go to your devices of the same kind. Anyone with your recovery code "
-#| "can sign in to your accounts."
+#| "Passwords go to all your devices. Google and Microsoft sign-ins and app keys"
+#| " go to your devices of the same kind. Anyone with your recovery code can "
+#| "sign in to your accounts."
 msgid ""
-"Passwords go to all your devices. Google and Microsoft sign-ins and your own "
-"app keys go to your devices of the same kind. Anyone with your recovery code "
-"can sign in to your accounts."
+"Passwords go to all your devices. Google and Microsoft sign-ins and your own"
+" app keys go to your devices of the same kind. Anyone with your recovery "
+"code can sign in to your accounts."
 msgstr ""
-"密码会发送到您的所有设备。Google 和 Microsoft 的登录凭据及应用密钥会发送到您"
-"同类型的设备。持有您恢复代码的任何人都可以登录您的账户。"
+"密码会同步到您的所有设备。Google 和 Microsoft 登录以及您自己的应用密钥会同步到同类型的设备。任何持有您恢复代码的人都可以登录您的帐户。"
 
 #: ui/device-sync.slint
 msgid "Sync passwords and sign-ins"
@@ -8342,11 +8181,9 @@ msgstr "在此设备上停止同步，或为所有设备删除同步。"
 
 #: ui/device-sync.slint
 msgid ""
-"Turning off keeps this device's accounts and settings. Deleting also removes "
-"the encrypted copy from the server; each device keeps its own."
-msgstr ""
-"关闭会保留此设备的账户和设置。删除还会从服务器上移除加密副本；每台设备都保留"
-"自己的副本。"
+"Turning off keeps this device's accounts and settings. Deleting also removes"
+" the encrypted copy from the server; each device keeps its own."
+msgstr "关闭会保留此设备的账户和设置。删除还会从服务器上移除加密副本；每台设备都保留自己的副本。"
 
 #: ui/device-sync.slint ui/dialogs/settings-dialog.slint
 #: ui/views/files-view.slint
@@ -8355,8 +8192,8 @@ msgstr "删除…"
 
 #: ui/device-sync.slint
 msgid ""
-"Turn on camera access for Flectar Mail in your phone's settings to scan a QR "
-"code."
+"Turn on camera access for Flectar Mail in your phone's settings to scan a QR"
+" code."
 msgstr "请在手机设置中为 Flectar Mail 开启相机访问权限，以便扫描二维码。"
 
 #: ui/device-sync.slint
@@ -8371,9 +8208,7 @@ msgstr "代码已兑换"
 msgid ""
 "Enter the code you were given. Flectar Mail Sync is then free on all your "
 "devices for the time the code covers."
-msgstr ""
-"输入您获得的代码。在代码有效期内，所有设备上的 Flectar Mail Sync 均可免费使"
-"用。"
+msgstr "输入您获得的代码。在代码有效期内，所有设备上的 Flectar Mail Sync 均可免费使用。"
 
 #: ui/device-sync.slint
 msgid "Flectar Mail Sync is free until {} on all your devices."
@@ -8417,9 +8252,7 @@ msgstr "Flectar Mail Sync 恢复代码"
 msgid ""
 "On a new device, open Settings in Flectar Mail, then Sync, choose Recovery "
 "code and enter these 24 words in order."
-msgstr ""
-"在新设备上，打开 Flectar Mail 中的“设置”，然后进入“同步”，选择“恢复代码”，并"
-"按顺序输入这 24 个单词。"
+msgstr "在新设备上，打开 Flectar Mail 中的“设置”，然后进入“同步”，选择“恢复代码”，并按顺序输入这 24 个单词。"
 
 #: ui/device-sync.slint
 msgid ""
@@ -8427,8 +8260,8 @@ msgid ""
 "accounts, passwords and sign-ins it carries. Keep this file somewhere only "
 "you can reach, such as a password manager or a USB drive."
 msgstr ""
-"任何拥有这些单词的人都可以恢复您的 Flectar Mail Sync，包括其中包含的账户、密"
-"码和登录凭据。请将此文件保存在只有您能访问的地方，例如密码管理器或 U 盘。"
+"任何拥有这些单词的人都可以恢复您的 Flectar Mail "
+"Sync，包括其中包含的账户、密码和登录凭据。请将此文件保存在只有您能访问的地方，例如密码管理器或 U 盘。"
 
 #: ui/device-sync.slint
 msgid "Save your recovery code"
@@ -8441,9 +8274,9 @@ msgid ""
 "down or save them somewhere only you can reach, such as a password manager. "
 "Flectar Mail cannot show them again."
 msgstr ""
-"如果您丢失了所有设备，这 24 个单词可以让一切恢复原状并保持登录。任何拥有它们"
-"的人都可以读取您的邮件并以您的身份发送邮件，因此请将它们写下来或保存在只有您"
-"能访问的地方，例如密码管理器。Flectar Mail 无法再次显示它们。"
+"如果您丢失了所有设备，这 24 "
+"个单词可以让一切恢复原状并保持登录。任何拥有它们的人都可以读取您的邮件并以您的身份发送邮件，因此请将它们写下来或保存在只有您能访问的地方，例如密码管理器。Flectar"
+" Mail 无法再次显示它们。"
 
 #: ui/device-sync.slint
 msgid ""
@@ -8452,9 +8285,9 @@ msgid ""
 "somewhere only you can reach, such as a password manager. Flectar Mail "
 "cannot show them again."
 msgstr ""
-"如果您丢失了所有设备，这 24 个单词可以恢复您的同步。任何拥有它们的人都可以读"
-"取您同步的配置，因此请将它们写下来或保存在只有您能访问的地方，例如密码管理"
-"器。Flectar Mail 无法再次显示它们。"
+"如果您丢失了所有设备，这 24 "
+"个单词可以恢复您的同步。任何拥有它们的人都可以读取您同步的配置，因此请将它们写下来或保存在只有您能访问的地方，例如密码管理器。Flectar Mail "
+"无法再次显示它们。"
 
 #: ui/device-sync.slint
 msgid "Copied"
@@ -8495,9 +8328,7 @@ msgstr "正在获取代码…"
 msgid ""
 "On your phone or other device, open Flectar Mail, go to Settings → Sync → "
 "Connect this device, and scan this code."
-msgstr ""
-"在手机或其他设备上，打开 Flectar Mail，前往“设置”→“同步”→“连接此设备”，然后扫"
-"描此二维码。"
+msgstr "在手机或其他设备上，打开 Flectar Mail，前往“设置”→“同步”→“连接此设备”，然后扫描此二维码。"
 
 #: ui/device-sync.slint
 msgid "QR code for adding a device"
@@ -8507,9 +8338,7 @@ msgstr "用于添加设备的二维码"
 msgid ""
 "On your other device, open Flectar Mail and choose Enter code, on the "
 "welcome screen or in Settings → Sync → Connect this device. Then type:"
-msgstr ""
-"在您的其他设备上打开 Flectar Mail，在欢迎页面或“设置”→“同步”→“连接此设备”中选"
-"择“输入代码”，然后输入："
+msgstr "在您的其他设备上打开 Flectar Mail，在欢迎页面或“设置”→“同步”→“连接此设备”中选择“输入代码”，然后输入："
 
 #: ui/device-sync.slint
 msgid ""
@@ -8561,8 +8390,7 @@ msgstr "使用您的恢复代码"
 msgid ""
 "On your other device, go to Settings → Sync → Add a device → Use a code. "
 "Enter the code it shows:"
-msgstr ""
-"在您的其他设备上，前往“设置”→“同步”→“添加设备”→“使用代码”。输入其显示的代码："
+msgstr "在您的其他设备上，前往“设置”→“同步”→“添加设备”→“使用代码”。输入其显示的代码："
 
 #: ui/device-sync.slint
 msgid ""
@@ -8595,15 +8423,15 @@ msgid ""
 msgstr "此服务器上没有使用这些单词的同步。请逐词核对，并检查服务器地址。"
 
 #: ui/device-sync.slint
-msgid "That code didn't work. Check it, or get a new one on your other device."
+msgid ""
+"That code didn't work. Check it, or get a new one on your other device."
 msgstr "该代码无效。请核对，或在您的其他设备上获取新代码。"
 
 #: ui/device-sync.slint
 msgid ""
-"On your phone, go to Settings → Sync → Add a device → Scan QR code, and scan "
-"this code."
-msgstr ""
-"在手机上，前往“设置”→“同步”→“添加设备”→“扫描二维码”，然后扫描此二维码。"
+"On your phone, go to Settings → Sync → Add a device → Scan QR code, and scan"
+" this code."
+msgstr "在手机上，前往“设置”→“同步”→“添加设备”→“扫描二维码”，然后扫描此二维码。"
 
 #: ui/device-sync.slint
 msgid "QR code for connecting this device"
@@ -8619,14 +8447,12 @@ msgstr "请在您的另一台设备上批准此设备。"
 
 #: ui/device-sync.slint
 msgid ""
-"Your accounts, signatures and preferences arrive in a moment. Accounts added "
-"on other devices ask you to sign in once."
-msgstr ""
-"您的账户、签名和偏好设置稍后即会到达。在其他设备上添加的账户会要求您登录一"
-"次。"
+"Your accounts, signatures and preferences arrive in a moment. Accounts added"
+" on other devices ask you to sign in once."
+msgstr "您的账户、签名和偏好设置稍后即会到达。在其他设备上添加的账户会要求您登录一次。"
 
-#: ui/device-sync.slint ui/dialogs/settings-dialog.slint ui/link-services.slint
-#: ui/views/files-view.slint
+#: ui/device-sync.slint ui/dialogs/settings-dialog.slint
+#: ui/link-services.slint ui/views/files-view.slint
 msgid "Connect"
 msgstr "连接"
 
@@ -8650,7 +8476,7 @@ msgstr "来自 {} 的后续邮件将进入垃圾邮件。"
 #: ui/dialogs/block-sender-dialog.slint
 msgid "Their message in your inbox moves there now."
 msgid_plural "Their {n} messages in your inbox move there now."
-msgstr[0] "他们收件箱中的 {n} 封邮件现在就会移入垃圾邮件。"
+msgstr[0] "他们在收件箱中的邮件现在会移至那里。"
 
 #: ui/dialogs/block-sender-dialog.slint
 msgid "Blocking…"
@@ -8669,10 +8495,9 @@ msgid "EMAIL"
 msgstr "电子邮件"
 
 #: ui/dialogs/calendar-details-dialog.slint
-#, fuzzy
 #| msgid "Send email"
 msgid "Open email"
-msgstr "发送邮件"
+msgstr "打开邮件"
 
 #: ui/dialogs/calendar-details-dialog.slint
 msgid "Your default reminders, from Settings."
@@ -8780,19 +8605,18 @@ msgid "ATTENDEES"
 msgstr "参与者"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Copy email address"
 msgid "Add people by email address"
-msgstr "复制电子邮件地址"
+msgstr "通过电子邮件地址添加人员"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "Attendees"
-msgstr ""
+msgstr "参与者"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid ""
 "Separate addresses with commas. Each attendee gets an invitation by email."
-msgstr ""
+msgstr "用逗号分隔地址。每位参与者都会收到电子邮件邀请。"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "Edit calendar event"
@@ -8815,102 +8639,89 @@ msgid "Event title"
 msgstr "日程标题"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Add action"
 msgid "Add a location"
-msgstr "添加操作"
+msgstr "添加地点"
 
 #: ui/dialogs/calendar-event-dialog.slint ui/dialogs/folder-dialog.slint
 msgid "Location"
 msgstr "位置"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid ""
 #| "POP3 mail is stored only on this device. Nothing is deleted from Gmail, "
 #| "Outlook, or IMAP servers."
 msgid "Saved only on this device. Not synced to a calendar server."
-msgstr ""
-"POP3 邮件仅存储在此设备上。不会从 Gmail、Outlook 或 IMAP 服务器删除任何内容。"
+msgstr "仅保存在此设备上，不会同步到日历服务器。"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid ""
 "Sync is paused for this calendar. Changes wait until you turn it back on in "
 "Settings."
-msgstr ""
+msgstr "此日历的同步已暂停。更改会等待，直到您在设置中重新开启。"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "FROM"
-msgstr ""
+msgstr "开始"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Smart category"
 msgid "Start date"
-msgstr "智能分类"
+msgstr "开始日期"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Star message"
 msgid "Start time"
-msgstr "加星标"
+msgstr "开始时间"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "Choose start date"
-msgstr ""
+msgstr "选择开始日期"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Choose profile"
 msgid "Choose start time"
-msgstr "选择分组"
+msgstr "选择开始时间"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "That local time does not exist in the current time zone."
 msgstr "该本地时间在当前时区不存在。"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgctxt "Tuesday initial"
 #| msgid "T"
 msgid "TO"
-msgstr "二"
+msgstr "结束"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Today's date"
 msgid "End date"
-msgstr "今天的日期"
+msgstr "结束日期"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Change time"
 msgid "End time"
-msgstr "更改时间"
+msgstr "结束时间"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Choose folders"
 msgid "Choose end date"
-msgstr "选择文件夹"
+msgstr "选择结束日期"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Choose folders"
 msgid "Choose end time"
-msgstr "选择文件夹"
+msgstr "选择结束时间"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Choose a reminder after the time the message goes out."
 msgid "Choose an end date on or after the start date."
-msgstr "请选择晚于邮件发出时间的提醒。"
+msgstr "请选择不早于开始日期的结束日期。"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Choose a reminder after the time the message goes out."
 msgid "Choose an end date and time after the start."
-msgstr "请选择晚于邮件发出时间的提醒。"
+msgstr "请选择晚于开始时间的结束日期和时间。"
 
 #: ui/dialogs/calendar-event-dialog.slint ui/views/mail-reading-pane.slint
 msgid "Create"
@@ -8921,10 +8732,9 @@ msgid "Save a repeating event?"
 msgstr "保存重复活动？"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Reminders are for every event in the series."
 msgid "The repeating pattern changes every event in the series."
-msgstr "提醒适用于该系列中的每个活动。"
+msgstr "重复模式会更改系列中的每个日程。"
 
 #: ui/dialogs/calendar-event-dialog.slint
 msgid "Change only this event, or every event in the series?"
@@ -8935,28 +8745,24 @@ msgid "Events changed on their own keep those changes."
 msgstr "自动发生变化的活动会保留这些变化。"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Unsaved changes"
 msgid "Discard event changes?"
-msgstr "有未保存的更改"
+msgstr "放弃日程更改？"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "This event has since been cancelled."
 msgid "The event has not been saved."
-msgstr "此活动此后已被取消。"
+msgstr "该日程尚未保存。"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Unsaved changes"
 msgid "Discard changes"
-msgstr "有未保存的更改"
+msgstr "放弃更改"
 
 #: ui/dialogs/calendar-event-dialog.slint
-#, fuzzy
 #| msgid "Keep syncing"
 msgid "Keep editing"
-msgstr "继续同步"
+msgstr "继续编辑"
 
 #: ui/dialogs/compose-dialog.slint
 msgid "Show the message"
@@ -8970,7 +8776,7 @@ msgstr[0] "{n} 个新联系人"
 #: ui/dialogs/contact-import-dialog.slint
 msgid "{n} contact you already have"
 msgid_plural "{n} contacts you already have"
-msgstr[0] "{n} 个您已有的联系人"
+msgstr[0] "{n} 个已有联系人"
 
 #: ui/dialogs/contact-import-dialog.slint
 msgid "{n} card can't be read and is left out"
@@ -9094,14 +8900,14 @@ msgstr "发件服务器 {} 使用了 Flectar Mail 不支持的协议。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"The incoming server {} is not encrypted, so your password and mail cross the "
-"network unprotected."
+"The incoming server {} is not encrypted, so your password and mail cross the"
+" network unprotected."
 msgstr "接收服务器 {} 未加密，您的密码和邮件将以未受保护的方式通过网络传输。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"The outgoing server {} is not encrypted, so your password and mail cross the "
-"network unprotected."
+"The outgoing server {} is not encrypted, so your password and mail cross the"
+" network unprotected."
 msgstr "发送服务器 {} 未加密，您的密码和邮件将以未受保护的方式通过网络传输。"
 
 #: ui/dialogs/import-dialog.slint
@@ -9110,13 +8916,12 @@ msgid ""
 "would send it in the clear. Turn on SSL/TLS or STARTTLS for this server "
 "first."
 msgstr ""
-"{} 不会在其未加密的连接上传输您的密码，但 Flectar Mail 会以明文发送它。请先为"
-"此服务器开启 SSL/TLS 或 STARTTLS。"
+"{} 不会在其未加密的连接上传输您的密码，但 Flectar Mail 会以明文发送它。请先为此服务器开启 SSL/TLS 或 STARTTLS。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"The incoming server connects without signing in, which Flectar Mail does not "
-"support."
+"The incoming server connects without signing in, which Flectar Mail does not"
+" support."
 msgstr "收件服务器无需登录即可连接，Flectar Mail 不支持这种方式。"
 
 #: ui/dialogs/import-dialog.slint
@@ -9145,9 +8950,7 @@ msgstr "发件服务器使用 {} 登录，Flectar Mail 不支持该方式。"
 msgid ""
 "The outgoing server signs in as {}. If its password differs from the "
 "account's, enter it in Advanced settings when you sign in."
-msgstr ""
-"发件服务器以 {} 身份登录。如果其密码与账户密码不同，请在登录时于“高级设置”中"
-"填写。"
+msgstr "发件服务器以 {} 身份登录。如果其密码与账户密码不同，请在登录时于“高级设置”中填写。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "The incoming server has no user name."
@@ -9183,7 +8986,8 @@ msgstr "该账户以 {} 登录，这不是电子邮件地址。请改用其自�
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"Flectar Mail cannot use browser sign-in for {}. Sign in with an app password."
+"Flectar Mail cannot use browser sign-in for {}. Sign in with an app "
+"password."
 msgstr "Flectar Mail 无法为 {} 使用浏览器登录。请使用应用专用密码登录。"
 
 #: ui/dialogs/import-dialog.slint
@@ -9212,14 +9016,13 @@ msgstr "邮件在下载 {} 天后从服务器上移除，或在此删除后立�
 msgid ""
 "No choice here matches how long the account kept mail on the server, so the "
 "closest one is used."
-msgstr ""
-"此处没有与该账户在服务器上保留邮件时长完全一致的选项，因此使用最接近的一项。"
+msgstr "此处没有与该账户在服务器上保留邮件时长完全一致的选项，因此使用最接近的一项。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "One other address is managed by Gmail and appears after you sign in."
 msgid_plural ""
 "{n} other addresses are managed by Gmail and appear after you sign in."
-msgstr[0] "另有 {n} 个地址由 Gmail 管理，登录后会显示。"
+msgstr[0] "另一个地址由 Gmail 管理，登录后显示。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
@@ -9228,7 +9031,7 @@ msgid ""
 msgid_plural ""
 "{n} sending addresses were not imported because they are invalid or use "
 "another outgoing server."
-msgstr[0] "有 {n} 个发件地址未导入，因为它们无效或使用了其他发件服务器。"
+msgstr[0] "一个发件地址未导入，因为它无效或使用其他发件服务器。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "A signature stored in a file outside the profile was not imported."
@@ -9249,11 +9052,11 @@ msgstr "设置文件过大。"
 #: ui/dialogs/import-dialog.slint
 msgid ""
 "This is not a supported settings export or mail file. Choose a .k9s file, a "
-"Thunderbird profile export or prefs.js, a Flectar Mail backup, or mail saved "
-"as .mbox or .eml files."
+"Thunderbird profile export or prefs.js, a Flectar Mail backup, or mail saved"
+" as .mbox or .eml files."
 msgstr ""
-"这不是受支持的设置导出文件或邮件文件。请选择 .k9s 文件、Thunderbird 配置文件"
-"导出或 prefs.js、Flectar Mail 备份，或保存为 .mbox 或 .eml 的邮件。"
+"这不是受支持的设置导出文件或邮件文件。请选择 .k9s 文件、Thunderbird 配置文件导出或 prefs.js、Flectar Mail "
+"备份，或保存为 .mbox 或 .eml 的邮件。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "The file is damaged: {}"
@@ -9273,8 +9076,8 @@ msgstr "在此文件夹中未找到邮件。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"This folder contains several Thunderbird profiles. Choose the profile folder "
-"inside it that you want to import."
+"This folder contains several Thunderbird profiles. Choose the profile folder"
+" inside it that you want to import."
 msgstr "此文件夹包含多个 Thunderbird 配置文件。请选择其中要导入的配置文件夹。"
 
 #: ui/dialogs/import-dialog.slint
@@ -9285,10 +9088,9 @@ msgstr "此文件夹不是 Thunderbird 配置文件。请选择包含 prefs.js �
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"This Thunderbird profile is on a network location. Choose the profile folder "
-"itself to import it."
-msgstr ""
-"此 Thunderbird 配置文件位于网络位置。要导入它，请直接选择该配置文件夹。"
+"This Thunderbird profile is on a network location. Choose the profile folder"
+" itself to import it."
+msgstr "此 Thunderbird 配置文件位于网络位置。要导入它，请直接选择该配置文件夹。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "The backup could not be restored: {}"
@@ -9296,10 +9098,9 @@ msgstr "无法恢复备份：{}"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"The import stopped: {}. The mail imported until then was kept, and importing "
-"the same mail again adds the rest."
-msgstr ""
-"导入已停止：{}。之前已导入的邮件会保留，再次导入同一批邮件时会导入剩余部分。"
+"The import stopped: {}. The mail imported until then was kept, and importing"
+" the same mail again adds the rest."
+msgstr "导入已停止：{}。之前已导入的邮件会保留，再次导入同一批邮件时会导入剩余部分。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "Import failed: {}"
@@ -9386,7 +9187,7 @@ msgstr "下一步"
 #: ui/dialogs/import-dialog.slint
 msgid "Import one account"
 msgid_plural "Import {n} accounts"
-msgstr[0] "导入 {n} 个账户"
+msgstr[0] "导入一个帐户"
 
 #: ui/dialogs/import-dialog.slint
 msgid "Open accounts"
@@ -9418,9 +9219,8 @@ msgid ""
 "a Flectar Mail backup, and mail from Thunderbird or saved mail files. "
 "Passwords are never imported: you sign in to each account afterward."
 msgstr ""
-"您的账户可从 Thunderbird（桌面版和 Android 版）、K-9 Mail 或 Flectar Mail 备"
-"份导入，邮件可从 Thunderbird 或已保存的邮件文件导入。密码不会被导入：您需要在"
-"导入后逐个登录账户。"
+"您的账户可从 Thunderbird（桌面版和 Android 版）、K-9 Mail 或 Flectar Mail 备份导入，邮件可从 "
+"Thunderbird 或已保存的邮件文件导入。密码不会被导入：您需要在导入后逐个登录账户。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "Thunderbird on this device"
@@ -9436,24 +9236,23 @@ msgstr "{}（默认配置文件）"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird "
-"profile exports (.zip), profile folders and prefs.js, Flectar Mail backups "
+"Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird"
+" profile exports (.zip), profile folders and prefs.js, Flectar Mail backups "
 "(.json), and mail saved as .mbox or .eml files, in maildir folders, or in "
 "ZIP archives of them."
 msgstr ""
-"支持：Thunderbird for Android 和 K-9 Mail 设置（.k9s）、Thunderbird 配置文件"
-"导出（.zip）、配置文件夹和 prefs.js、Flectar Mail 备份（.json），以及保存"
-"为 .mbox 或 .eml 的邮件、maildir 文件夹中的邮件，或它们的 ZIP 压缩包。"
+"支持：Thunderbird for Android 和 K-9 Mail 设置（.k9s）、Thunderbird "
+"配置文件导出（.zip）、配置文件夹和 prefs.js、Flectar Mail 备份（.json），以及保存为 .mbox 或 .eml "
+"的邮件、maildir 文件夹中的邮件，或它们的 ZIP 压缩包。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
-"Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird "
-"profile exports (.zip) and prefs.js, Flectar Mail backups (.json), and mail "
-"saved as .mbox or .eml files or in ZIP archives of them."
+"Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird"
+" profile exports (.zip) and prefs.js, Flectar Mail backups (.json), and mail"
+" saved as .mbox or .eml files or in ZIP archives of them."
 msgstr ""
-"支持：Thunderbird for Android 和 K-9 Mail 设置（.k9s）、Thunderbird 配置文件"
-"导出（.zip）和 prefs.js、Flectar Mail 备份（.json），以及保存为 .mbox "
-"或 .eml 的邮件或它们的 ZIP 压缩包。"
+"支持：Thunderbird for Android 和 K-9 Mail 设置（.k9s）、Thunderbird 配置文件导出（.zip）和 "
+"prefs.js、Flectar Mail 备份（.json），以及保存为 .mbox 或 .eml 的邮件或它们的 ZIP 压缩包。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "Looking for accounts and mail…"
@@ -9470,7 +9269,7 @@ msgstr "正在导入邮件…"
 #: ui/dialogs/import-dialog.slint
 msgid "One message · {1} of {2}"
 msgid_plural "{0} messages · {1} of {2}"
-msgstr[0] "{0} 封邮件 · 第 {1} 封，共 {2} 封"
+msgstr[0] "一封邮件 · {1} / {2}"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
@@ -9510,9 +9309,7 @@ msgstr "在另一应用中名为“{}”"
 msgid ""
 "Mail stays on this device unless you choose an account for it. Messages "
 "already there are skipped, so an import can be repeated."
-msgstr ""
-"除非您为邮件选择账户，否则邮件将保留在此设备上。已存在的邮件会被跳过，因此可"
-"以重复导入。"
+msgstr "除非您为邮件选择账户，否则邮件将保留在此设备上。已存在的邮件会被跳过，因此可以重复导入。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
@@ -9527,12 +9324,12 @@ msgstr "未选择文件夹"
 #: ui/dialogs/import-dialog.slint
 msgid "One folder chosen, {}"
 msgid_plural "{n} folders chosen, {}"
-msgstr[0] "已选择 {n} 个文件夹，{}"
+msgstr[0] "已选择一个文件夹，{}"
 
 #: ui/dialogs/import-dialog.slint
 msgid "Imported one account. Sign in to it to start syncing."
 msgid_plural "Imported {n} accounts. Sign in to each one to start syncing."
-msgstr[0] "已导入 {n} 个账户。请登录每个账户以开始同步。"
+msgstr[0] "已导入一个帐户。请登录以开始同步。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "No accounts were imported."
@@ -9542,7 +9339,7 @@ msgstr "未导入任何账户。"
 msgid "One account was already in Flectar Mail and was left unchanged."
 msgid_plural ""
 "{n} accounts were already in Flectar Mail and were left unchanged."
-msgstr[0] "有 {n} 个账户已在 Flectar Mail 中，未作更改。"
+msgstr[0] "一个帐户已在 Flectar Mail 中，未作更改。"
 
 #: ui/dialogs/import-dialog.slint
 msgid ""
@@ -9552,7 +9349,7 @@ msgstr "已应用备份中的主题、语言和其他偏好设置。"
 #: ui/dialogs/import-dialog.slint
 msgid "Imported one message."
 msgid_plural "Imported {} messages."
-msgstr[0] "已导入 {} 封邮件。"
+msgstr[0] "已导入一封邮件。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "No new messages were imported."
@@ -9561,17 +9358,17 @@ msgstr "没有导入任何新邮件。"
 #: ui/dialogs/import-dialog.slint
 msgid "One message was already here and was skipped."
 msgid_plural "{} messages were already here and were skipped."
-msgstr[0] "{} 封邮件已存在，已跳过。"
+msgstr[0] "一封邮件已存在，已跳过。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "One message larger than 128 MB was skipped."
 msgid_plural "{} messages larger than 128 MB were skipped."
-msgstr[0] "已跳过 {} 封超过 128 MB 的邮件。"
+msgstr[0] "一封超过 128 MB 的邮件已跳过。"
 
 #: ui/dialogs/import-dialog.slint
 msgid "The server refused one message: {1}"
 msgid_plural "The server refused {0} messages: {1}"
-msgstr[0] "服务器拒绝了 {0} 封邮件：{1}"
+msgstr[0] "服务器拒绝了一封邮件：{1}"
 
 #: ui/dialogs/import-dialog.slint
 msgid "The import was stopped. Importing the same mail again adds the rest."
@@ -9600,58 +9397,57 @@ msgstr "忽略"
 
 #: ui/dialogs/link-warning-dialog.slint
 msgid "This site may imitate another"
-msgstr ""
+msgstr "此网站可能仿冒其他网站"
 
 #: ui/dialogs/link-warning-dialog.slint
 msgid "This link may be a scam"
-msgstr ""
+msgstr "此链接可能是诈骗"
 
 #: ui/dialogs/link-warning-dialog.slint
 msgid "This link goes to another site"
-msgstr ""
+msgstr "此链接指向其他网站"
 
 #. {} is a site's name in plain letters, such as xn--80ak6aa92e.com.
 #: ui/dialogs/link-warning-dialog.slint
 msgid "The link opens {}."
-msgstr ""
+msgstr "该链接打开 {}。"
 
 #. {0} is the site a link's text names, {1} a number like 203.0.113.7.
 #: ui/dialogs/link-warning-dialog.slint
 msgid "The link shows {0} but opens {1}, a numeric address."
-msgstr ""
+msgstr "该链接显示 {0}，但打开的是数字地址 {1}。"
 
 #. {0} is the site a link's text names, {1} the one it opens.
 #: ui/dialogs/link-warning-dialog.slint
 msgid "The link shows {0} but opens {1}."
-msgstr ""
+msgstr "该链接显示 {0}，但打开的是 {1}。"
 
 #: ui/dialogs/link-warning-dialog.slint
 msgid ""
 "Its name has letters from other alphabets that look like familiar ones, "
 "which scams use to pass for sites people trust."
-msgstr ""
+msgstr "其名称包含其他字母表中看起来相似的字母，诈骗者常用此伪装成可信网站。"
 
 #: ui/dialogs/link-warning-dialog.slint
 msgid "Sites rarely use numeric addresses, and scams often do."
-msgstr ""
+msgstr "正规网站很少使用数字地址，而诈骗网站经常使用。"
 
 #: ui/dialogs/link-warning-dialog.slint
 msgid ""
 "Some senders do this to see who clicks, and scams do it to pass for a site "
 "you trust."
-msgstr ""
+msgstr "有些发件人这样做是为了查看谁点击了链接，诈骗者则用它伪装成您信任的网站。"
 
 #. {} is the site a link's text names.
 #: ui/dialogs/link-warning-dialog.slint
-#, fuzzy
 #| msgid "to {}"
 msgid "Go to {}"
-msgstr "发送至 {}"
+msgstr "前往 {}"
 
 #. {} is the site a link opens.
 #: ui/dialogs/link-warning-dialog.slint
 msgid "Go to {} anyway"
-msgstr ""
+msgstr "仍然前往 {}"
 
 #: ui/dialogs/move-dialog.slint
 msgid "Recent"
@@ -9687,10 +9483,9 @@ msgid "Sign-in settings"
 msgstr "登录设置"
 
 #: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
 #| msgid "Use your own OAuth app registration for Gmail or Outlook."
 msgid "Use your own OAuth app registration for Outlook."
-msgstr "为 Gmail 或 Outlook 使用您自己的 OAuth 应用注册。"
+msgstr "为 Outlook 使用您自己的 OAuth 应用注册。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Use your own OAuth app registration for Gmail or Outlook."
@@ -9706,7 +9501,7 @@ msgstr "Microsoft"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "This copy is signed with your own key"
-msgstr ""
+msgstr "此版本使用您自己的密钥签名"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Using the app’s built-in Google keys"
@@ -9714,7 +9509,7 @@ msgstr "正在使用应用内置的 Google 密钥"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Your own Google keys can’t be used here"
-msgstr ""
+msgstr "此处无法使用您自己的 Google 密钥"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Using your saved Google app keys"
@@ -9787,47 +9582,47 @@ msgstr "粘贴您的客户端密钥"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
-"On Android, Google picks the Cloud project from the key that signed the app, "
-"and only one project can register each key. This copy is signed by Flectar, "
-"so it can’t use another project."
+"On Android, Google picks the Cloud project from the key that signed the app,"
+" and only one project can register each key. This copy is signed by Flectar,"
+" so it can’t use another project."
 msgstr ""
+"在 Android 上，Google 根据应用签名密钥选择 Cloud 项目，且每个密钥只能注册一个项目。此版本由 Flectar "
+"签名，因此无法使用其他项目。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
 "Google sign-in goes through the Google Cloud project where this key is "
-"registered. Create an Android client there with the package and SHA-1 below, "
-"and enable the Gmail API."
+"registered. Create an Android client there with the package and SHA-1 below,"
+" and enable the Gmail API."
 msgstr ""
+"Google 登录通过注册此密钥的 Google Cloud 项目进行。请在该处使用下面的包名和 SHA-1 创建 Android 客户端，并启用 "
+"Gmail API。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
 "Create an iOS client in Google Cloud for the bundle ID {}, and enable the "
 "Gmail API."
-msgstr ""
-"请在 Google Cloud 中为该应用包标识符 {} 创建 iOS 客户端，并启用 Gmail API。"
+msgstr "请在 Google Cloud 中为该应用包标识符 {} 创建 iOS 客户端，并启用 Gmail API。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
 "Create a Desktop app client in Google Cloud and enable the Gmail API. To "
 "send large files from Google Drive, enable the Google Drive API too."
 msgstr ""
-"在 Google Cloud 中创建桌面应用客户端并启用 Gmail API。若要从 Google Drive 发"
-"送大文件，还需启用 Google Drive API。"
+"在 Google Cloud 中创建桌面应用客户端并启用 Gmail API。若要从 Google Drive 发送大文件，还需启用 Google "
+"Drive API。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
 "In Microsoft Entra, add an Android platform for the package {} with this "
 "app’s signature hash. No client secret is needed."
-msgstr ""
-"请在 Microsoft Entra 中为该应用包 {} 添加 Android 平台及其签名哈希。无需客户"
-"端密钥。"
+msgstr "请在 Microsoft Entra 中为该应用包 {} 添加 Android 平台及其签名哈希。无需客户端密钥。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
 "In Microsoft Entra, add an iOS platform for the bundle ID {}. No client "
 "secret is needed."
-msgstr ""
-"请在 Microsoft Entra 中为该应用包标识符 {} 添加 iOS 平台。无需客户端密钥。"
+msgstr "请在 Microsoft Entra 中为该应用包标识符 {} 添加 iOS 平台。无需客户端密钥。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
@@ -9836,50 +9631,43 @@ msgid ""
 msgstr "在 Microsoft Entra 中使用公共桌面应用注册，无需客户端密钥。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
 #| msgid "Label name"
 msgid "Package name"
-msgstr "标签名称"
+msgstr "包名"
 
 #: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
 #| msgid "Import certificate file"
 msgid "SHA-1 certificate fingerprint"
-msgstr "导入证书文件"
+msgstr "SHA-1 证书指纹"
 
 #: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
 #| msgid "Signatures"
 msgid "Signature hash"
-msgstr "签名"
+msgstr "签名哈希"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
 "Gmail also works without app keys. Close this, choose Connect another "
 "provider, and sign in with a Google app password."
-msgstr ""
-"没有应用密钥也可以使用 Gmail。关闭此提示，选择“连接其他服务商”，然后使用 "
-"Google 应用密码登录。"
+msgstr "没有应用密钥也可以使用 Gmail。关闭此提示，选择“连接其他服务商”，然后使用 Google 应用密码登录。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "To use your own Google Cloud project, sign the app with your own key."
-msgstr ""
+msgstr "要使用您自己的 Google Cloud 项目，请用您自己的密钥为应用签名。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid ""
-"Leave the client ID blank to use default keys, if available. Keys are shared "
-"with Settings."
+"Leave the client ID blank to use default keys, if available. Keys are shared"
+" with Settings."
 msgstr "客户端 ID 留空将使用默认密钥（如有）。密钥与“设置”共用。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
-#, fuzzy
 #| msgid ""
-#| "With Flectar Mail Sync, your other devices of this kind get these keys "
-#| "too."
+#| "With Flectar Mail Sync, your other devices of this kind get these keys too."
 msgid ""
 "With Flectar Mail Sync, the keys you save here go to your other devices of "
 "this kind too."
-msgstr "借助 Flectar Mail Sync，您同类型的其他设备也会获得这些密钥。"
+msgstr "使用 Flectar Mail 同步，您在此保存的密钥也会同步到同类型的其他设备。"
 
 #: ui/dialogs/oauth-setup-dialog.slint
 msgid "Save settings"
@@ -9891,19 +9679,15 @@ msgstr "关于邮件渲染"
 
 #: ui/dialogs/rendering-info-dialog.slint
 msgid ""
-"Flectar Mail uses a completely new email renderer built in Rust. It is still "
-"in its early stages, so some emails may not render correctly."
-msgstr ""
-"Flectar Mail 使用全新的 Rust 邮件渲染器。该渲染器仍处于早期阶段，部分邮件可能"
-"无法正确显示。"
+"Flectar Mail uses a completely new email renderer built in Rust. It is still"
+" in its early stages, so some emails may not render correctly."
+msgstr "Flectar Mail 使用全新的 Rust 邮件渲染器。该渲染器仍处于早期阶段，部分邮件可能无法正确显示。"
 
 #: ui/dialogs/rendering-info-dialog.slint
 msgid ""
 "Want to help us fix this email? Copy its HTML source and include it in a "
 "GitHub issue. Remove private or sensitive information before submitting it."
-msgstr ""
-"想帮助我们修复这封邮件的显示问题？请复制其 HTML 源码并附在 GitHub issue 中。"
-"提交前请先移除隐私或敏感信息。"
+msgstr "想帮助我们修复这封邮件的显示问题？请复制其 HTML 源码并附在 GitHub issue 中。提交前请先移除隐私或敏感信息。"
 
 #: ui/dialogs/rendering-info-dialog.slint
 msgid "Copy source"
@@ -10020,11 +9804,9 @@ msgstr "已支付"
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Connect your phone and computers once. Your accounts, preferences, "
-"templates, snoozes and reply reminders stay the same on all of them, and any "
-"of them sends your scheduled emails."
-msgstr ""
-"只需将手机和电脑连接一次。您的账户、偏好设置、模板、延后和回复提醒在所有设备"
-"上保持一致，并且任意设备都能发送您的定时邮件。"
+"templates, snoozes and reply reminders stay the same on all of them, and any"
+" of them sends your scheduled emails."
+msgstr "只需将手机和电脑连接一次。您的账户、偏好设置、模板、延后和回复提醒在所有设备上保持一致，并且任意设备都能发送您的定时邮件。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Snoozes, reply reminders and templates everywhere"
@@ -10040,33 +9822,29 @@ msgstr "无需账户：恢复代码即可恢复"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Status"
-msgstr ""
+msgstr "状态"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "{n} event"
 #| msgid_plural "{n} events"
 msgid "{n} device"
 msgid_plural "{n} devices"
-msgstr[0] "{n} 个活动"
+msgstr[0] "{n} 台设备"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Your mail stays with your mail provider. Flectar Mail Sync carries your "
 "setup and sign-ins, and a scheduled message until it goes out."
-msgstr ""
-"您的邮件始终保存在邮件服务商处。Flectar Mail Sync 只承载您的配置和登录凭据，"
-"以及尚未发出的定时邮件。"
+msgstr "您的邮件始终保存在邮件服务商处。Flectar Mail Sync 只承载您的配置和登录凭据，以及尚未发出的定时邮件。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Set up"
 msgstr "设置"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Message appearance"
 msgid "Appearance"
-msgstr "消息外观"
+msgstr "外观"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Reading"
@@ -10078,11 +9856,10 @@ msgstr "撰写"
 
 #. The tab of General settings for language, startup and notifications.
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "System"
 msgctxt "settings tab"
 msgid "System"
-msgstr "跟随系统"
+msgstr "系统"
 
 #: ui/dialogs/settings-dialog.slint
 msgctxt "list density"
@@ -10202,7 +9979,7 @@ msgstr "30 秒"
 #: ui/dialogs/settings-dialog.slint
 msgctxt "font"
 msgid "Installed font"
-msgstr ""
+msgstr "已安装的字体"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Important mail"
@@ -10301,16 +10078,15 @@ msgid "24-hour"
 msgstr "24 小时制"
 
 #: ui/dialogs/settings-dialog.slint
-msgid "Notifications from Flectar Mail are turned off in your system settings."
+msgid ""
+"Notifications from Flectar Mail are turned off in your system settings."
 msgstr "系统设置中已关闭来自 Flectar Mail 的通知。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"macOS doesn't allow notifications from Flectar Mail where it is now. Move it "
-"to the Applications folder, then open it again."
-msgstr ""
-"macOS 不允许通知来自当前位置的 Flectar Mail。请将其移至“应用程序”文件夹，然后"
-"重新打开。"
+"macOS doesn't allow notifications from Flectar Mail where it is now. Move it"
+" to the Applications folder, then open it again."
+msgstr "macOS 不允许通知来自当前位置的 Flectar Mail。请将其移至“应用程序”文件夹，然后重新打开。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10350,8 +10126,7 @@ msgstr "Flectar Mail 会在启动后不久进行检查。"
 msgid ""
 "Android restricts Flectar Mail in the background, so new mail shows up only "
 "while the app is open."
-msgstr ""
-"Android 会限制 Flectar Mail 的后台活动，因此只有应用打开时才会显示新邮件。"
+msgstr "Android 会限制 Flectar Mail 的后台活动，因此只有应用打开时才会显示新邮件。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10363,8 +10138,7 @@ msgstr "省电模式会在 Flectar Mail 处于后台时暂停检查新邮件。"
 msgid ""
 "Flectar Mail checks for new mail about every 15 minutes in the background, "
 "and less often while your phone is idle."
-msgstr ""
-"Flectar Mail 在后台大约每 15 分钟检查一次新邮件，手机空闲时检查频率会更低。"
+msgstr "Flectar Mail 在后台大约每 15 分钟检查一次新邮件，手机空闲时检查频率会更低。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10380,10 +10154,9 @@ msgstr "低电量模式会在 Flectar Mail 处于后台时暂停检查新邮件�
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"iOS decides how often Flectar Mail checks for new mail in the background, so "
-"notifications can arrive late."
-msgstr ""
-"iOS 会决定 Flectar Mail 在后台检查新邮件的频率，因此通知可能会延迟到达。"
+"iOS decides how often Flectar Mail checks for new mail in the background, so"
+" notifications can arrive late."
+msgstr "iOS 会决定 Flectar Mail 在后台检查新邮件的频率，因此通知可能会延迟到达。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Message appearance"
@@ -10435,13 +10208,13 @@ msgstr "邮件列表 密度 紧凑 宽松 行 预览 行数"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Sidebar"
-msgstr ""
+msgstr "侧边栏"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"sidebar mailboxes show hide more if not empty starred snoozed sent scheduled "
-"archive spam junk trash drafts"
-msgstr ""
+"sidebar mailboxes show hide more if not empty starred snoozed sent scheduled"
+" archive spam junk trash drafts"
+msgstr "侧边栏 邮箱 显示 隐藏 更多 如果不为空 已加星标 已延后 已发送 已定时 归档 垃圾邮件 骚扰 回收站 草稿"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Inbox behavior"
@@ -10492,20 +10265,18 @@ msgid "Remote images"
 msgstr "远程图片"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Link: {}"
 msgid "Links"
-msgstr "链接：{}"
+msgstr "链接"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Remove from Windows"
 msgid "Remove tracking from links"
-msgstr "从 Windows 中移除"
+msgstr "移除链接中的跟踪信息"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "links tracking utm clicks"
-msgstr ""
+msgstr "链接 跟踪 utm 点击"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Send new messages from"
@@ -10513,7 +10284,7 @@ msgstr "新邮件发件地址"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Installed font"
-msgstr ""
+msgstr "已安装的字体"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Write in a new window"
@@ -10551,8 +10322,7 @@ msgstr "大文件"
 msgid ""
 "large files share by link cloud storage nextcloud owncloud google drive "
 "onedrive expiry password"
-msgstr ""
-"大文件 链接分享 云存储 nextcloud owncloud google drive onedrive 到期 密码"
+msgstr "大文件 链接分享 云存储 nextcloud owncloud google drive onedrive 到期 密码"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Language and time"
@@ -10567,32 +10337,29 @@ msgid "Time format"
 msgstr "时间格式"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "First day"
 msgid "First day of week"
-msgstr "首日"
+msgstr "每周的第一天"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "first day of week start calendar date pickers message list sunday monday "
 "saturday"
-msgstr ""
+msgstr "每周第一天 开始 日历 日期选择器 邮件列表 星期日 星期一 星期六"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "System settings"
 msgid "System integration"
-msgstr "系统设置"
+msgstr "系统集成"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Show in"
 msgid "Show tray icon"
-msgstr "显示位置"
+msgstr "显示托盘图标"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Minimize to tray on close"
-msgstr ""
+msgstr "关闭时最小化到托盘"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Keep running in the background"
@@ -10604,13 +10371,12 @@ msgstr "自动启动"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Start minimized to tray"
-msgstr ""
+msgstr "启动时最小化到托盘"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Keep running in the background"
 msgid "Start in the background"
-msgstr "在后台保持运行"
+msgstr "在后台启动"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Default email app"
@@ -10620,7 +10386,7 @@ msgstr "默认电子邮件应用"
 msgid ""
 "system integration tray icon notification area close window minimized start "
 "automatically default email app mailto links"
-msgstr ""
+msgstr "系统集成 托盘图标 通知区域 关闭窗口 最小化 自动启动 默认邮件应用 mailto 链接"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Sync and notifications"
@@ -10643,30 +10409,27 @@ msgid ""
 "tabs conversations threads reduce motion animation accessibility text size "
 "font"
 msgstr ""
-"常规 主题 外观 调色板 应用图标 dock 任务栏 启动器 语言 时间 时钟 12 小时 24 "
-"小时 工作区 布局 窗口 无边框 标题栏 渲染器 隐私 远程图片 同步 消息分组 日期 "
-"收件箱 托盘 后台 启动 登录 下载位置 文件夹 附件 保存 标签页 会话 线程 减弱动"
-"态效果 动画 辅助功能 文字大小 字体"
+"常规 主题 外观 调色板 应用图标 dock 任务栏 启动器 语言 时间 时钟 12 小时 24 小时 工作区 布局 窗口 无边框 标题栏 渲染器 隐私"
+" 远程图片 同步 消息分组 日期 收件箱 托盘 后台 启动 登录 下载位置 文件夹 附件 保存 标签页 会话 线程 减弱动态效果 动画 辅助功能 "
+"文字大小 字体"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "accounts profiles personal work colors providers gmail outlook imap pop3 "
 "jmap caldav carddav mail history server oauth security signatures"
 msgstr ""
-"账户 配置文件 个人 工作 颜色 服务商 gmail outlook imap pop3 jmap caldav "
-"carddav 邮件 历史记录 服务器 oauth 安全 签名"
+"账户 配置文件 个人 工作 颜色 服务商 gmail outlook imap pop3 jmap caldav carddav 邮件 历史记录 服务器"
+" oauth 安全 签名"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "signature separator line dashes --"
-msgstr ""
+msgstr "签名 分隔线 破折号 --"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "sync devices phone computer pair qr code recovery code encrypted backup "
 "setup server subscription billing trial plan price redeem passwords sign-ins"
-msgstr ""
-"同步 设备 手机 电脑 配对 二维码 恢复代码 加密 备份 设置 服务器 订阅 账单 试"
-"用 套餐 价格 兑换 密码 登录凭据"
+msgstr "同步 设备 手机 电脑 配对 二维码 恢复代码 加密 备份 设置 服务器 订阅 账单 试用 套餐 价格 兑换 密码 登录凭据"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10678,39 +10441,31 @@ msgstr "联系人 人员 推荐 自动补全 收件人 发件人 通讯录 隐�
 msgid ""
 "rules filters sort incoming new mail automatically move folder label mark "
 "read star archive trash spam junk conditions actions"
-msgstr ""
-"规则 筛选器 排序 新邮件 自动 移动 文件夹 标签 标记已读 星标 归档 回收站 垃圾"
-"邮件 条件 操作"
+msgstr "规则 筛选器 排序 新邮件 自动 移动 文件夹 标签 标记已读 星标 归档 回收站 垃圾邮件 条件 操作"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"translation translate languages foreign deepl libretranslate ai model ollama "
-"lm studio always never"
+"translation translate languages foreign deepl libretranslate ai model ollama"
+" lm studio always never"
 msgstr "翻译 语言 外语 deepl libretranslate ai 模型 ollama lm studio 始终 从不"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "ai artificial intelligence assistant model server ollama lm studio openai "
 "summary summarize replies writing proofread prompts"
-msgstr ""
-"ai 人工智能 助手 模型 服务器 ollama lm studio openai 摘要 总结 回复 撰写 校"
-"对 提示词"
+msgstr "ai 人工智能 助手 模型 服务器 ollama lm studio openai 摘要 总结 回复 撰写 校对 提示词"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "notifications alerts sounds desktop new mail unread count badge app icon "
 "dock taskbar background app refresh low power mode battery saver"
-msgstr ""
-"通知 提醒 声音 桌面 新邮件 未读数 角标 应用图标 dock 任务栏 后台应用刷新 低电"
-"量模式 省电模式"
+msgstr "通知 提醒 声音 桌面 新邮件 未读数 角标 应用图标 dock 任务栏 后台应用刷新 低电量模式 省电模式"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "shortcuts keyboard keys compose search archive spam junk trash delete "
 "navigation messages reading find zoom caret tabs"
-msgstr ""
-"快捷键 键盘 按键 撰写 搜索 归档 垃圾邮件 回收站 删除 导航 邮件 阅读 查找 缩"
-"放 光标 标签页"
+msgstr "快捷键 键盘 按键 撰写 搜索 归档 垃圾邮件 回收站 删除 导航 邮件 阅读 查找 缩放 光标 标签页"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10720,17 +10475,15 @@ msgstr "存储 数据 用量 邮件 附件 文件 数据库 备份 快照 导入
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"network proxy socks http connect internet connection firewall tor vpn office "
-"no proxy"
+"network proxy socks http connect internet connection firewall tor vpn office"
+" no proxy"
 msgstr "网络 代理 socks http 连接 互联网 防火墙 tor vpn 办公室 不使用代理"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "ai agents assistant local model llm mcp model context protocol automation "
 "connected apps access activity"
-msgstr ""
-"ai 智能体 助手 本地模型 llm mcp model context protocol 自动化 已连接应用 访"
-"问 活动"
+msgstr "ai 智能体 助手 本地模型 llm mcp model context protocol 自动化 已连接应用 访问 活动"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10843,7 +10596,8 @@ msgid "Compact rows fit more messages on the screen."
 msgstr "紧凑行可在屏幕上显示更多邮件。"
 
 #: ui/dialogs/settings-dialog.slint
-msgid "How many lines of each message's text the list shows below its subject."
+msgid ""
+"How many lines of each message's text the list shows below its subject."
 msgstr "列表在主题下方显示每封邮件正文的前几行。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -10898,7 +10652,7 @@ msgstr "极简"
 msgid ""
 "Choose when the sidebar shows each mailbox, in every account. The Inbox "
 "always shows, and so does the mailbox you have open."
-msgstr ""
+msgstr "选择每个帐户中侧边栏显示各邮箱的时机。收件箱始终显示，您打开的邮箱也始终显示。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "DEFAULT"
@@ -10914,26 +10668,21 @@ msgstr "在邮件列表中显示可折叠日期部分。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Group replies with the messages they answer. Turn this off to list, open and "
-"act on each message on its own."
-msgstr ""
-"将回复与其所答复的邮件归为一组。关闭后，每封邮件会单独列出、打开和操作。"
+"Group replies with the messages they answer. Turn this off to list, open and"
+" act on each message on its own."
+msgstr "将回复与其所答复的邮件归为一组。关闭后，每封邮件会单独列出、打开和操作。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Messages you open in a conversation stay open when you open another. Turn "
 "this off to read one at a time."
-msgstr ""
-"在同一会话中，您打开的邮件在打开另一封时会保持展开。关闭此选项可一封一封地阅"
-"读。"
+msgstr "在同一会话中，您打开的邮件在打开另一封时会保持展开。关闭此选项可一封一封地阅读。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "When an unread message you open counts as read. With a delay, messages you "
 "only pass over stay unread. Never leaves them for you to mark."
-msgstr ""
-"打开的未读邮件何时算作已读。设置延迟后，仅一扫而过的邮件保持未读。选择“从不”"
-"则由您手动标记。"
+msgstr "打开的未读邮件何时算作已读。设置延迟后，仅一扫而过的邮件保持未读。选择“从不”则由您手动标记。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -10951,9 +10700,7 @@ msgstr "纯文本邮件会保留发件人排版好的列对齐。每台设备各
 msgid ""
 "When a sender asks to be notified that you read their message. Always send "
 "still asks when a request looks unusual."
-msgstr ""
-"当发件人请求已读通知时的处理方式。即使是“始终发送”，在请求看起来异常时也会询"
-"问。"
+msgstr "当发件人请求已读通知时的处理方式。即使是“始终发送”，在请求看起来异常时也会询问。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "People you know are those you've emailed or saved as contacts."
@@ -10988,7 +10735,7 @@ msgstr "默认关闭，以阻止跟踪像素并减少内存占用。"
 msgid ""
 "Links in mail open and copy without the codes senders add to track clicks, "
 "such as utm_source."
-msgstr ""
+msgstr "邮件中的链接在打开和复制时会去除发件人为跟踪点击添加的代码，例如 utm_source。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Replies and forwards still go from the address the message reached."
@@ -10998,21 +10745,18 @@ msgstr "回复和转发仍会从接收该邮件的地址发出。"
 msgid ""
 "New messages, replies and forwards start in this font. Default names none, "
 "so each reader sees their own."
-msgstr ""
-"新邮件、回复和转发以该字体开始。“默认”不指定字体，因此每位读者看到的都是自己"
-"的字体。"
+msgstr "新邮件、回复和转发以该字体开始。“默认”不指定字体，因此每位读者看到的都是自己的字体。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Any font on this device. Readers who don't have it see a similar one of "
 "their own."
-msgstr ""
+msgstr "此设备上的任意字体。没有该字体的读者会看到其设备上类似的字体。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Choose a model first."
 msgid "Choose a font"
-msgstr "请先选择模型。"
+msgstr "选择字体"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "New messages, replies and forwards start at this size."
@@ -11020,13 +10764,14 @@ msgstr "新邮件、回复和转发以该字号开始。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"New messages, replies, forwards and drafts open in a window of their own, so "
-"your mail stays in view."
+"New messages, replies, forwards and drafts open in a window of their own, so"
+" your mail stays in view."
 msgstr "新邮件、回复、转发和草稿会在各自的窗口中打开，让您的邮件始终保持可见。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Add a language in Windows Settings, under Time & language, to check spelling."
+"Add a language in Windows Settings, under Time & language, to check "
+"spelling."
 msgstr "请在 Windows 设置的“时间和语言”下添加语言，以便进行拼写检查。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -11035,45 +10780,38 @@ msgstr "请在 Android 设置中开启拼写检查器，以便进行拼写检查
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Install Hunspell dictionaries for your languages from your system's software "
-"to check spelling."
+"Install Hunspell dictionaries for your languages from your system's software"
+" to check spelling."
 msgstr "请从系统的软件中心安装所用语言的 Hunspell 词典，以便进行拼写检查。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Underline misspelled words in messages you write, in the languages set in "
 "System Settings. Right-click a word for corrections."
-msgstr ""
-"在您撰写的邮件中，按系统设置中的语言为拼错的单词添加下划线。右键点击单词可查"
-"看更正建议。"
+msgstr "在您撰写的邮件中，按系统设置中的语言为拼错的单词添加下划线。右键点击单词可查看更正建议。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Underline misspelled words in messages you write, in the language set for "
 "Android's spell checker. Tap a word for corrections."
-msgstr ""
-"在您撰写的邮件中，按 Android 拼写检查器的语言为拼错的单词添加下划线。点击单词"
-"可查看更正建议。"
+msgstr "在您撰写的邮件中，按 Android 拼写检查器的语言为拼错的单词添加下划线。点击单词可查看更正建议。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Underline misspelled words in messages you write, in your preferred "
 "languages from Settings. Tap a word for corrections."
-msgstr ""
-"在您撰写的邮件中，按设置中的首选语言为拼错的单词添加下划线。点击单词可查看更"
-"正建议。"
+msgstr "在您撰写的邮件中，按设置中的首选语言为拼错的单词添加下划线。点击单词可查看更正建议。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Underline misspelled words in messages you write. Right-click a word for "
 "corrections and languages."
-msgstr ""
-"在您撰写的邮件中为拼错的单词添加下划线。右键点击单词可查看更正建议和语言设"
-"置。"
+msgstr "在您撰写的邮件中为拼错的单词添加下划线。右键点击单词可查看更正建议和语言设置。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"How long a sent message waits before it leaves, so that you can take it back."
+"How long a sent message waits before it leaves, so that you can take it "
+"back."
 msgstr "已发送的邮件在发出前等待的时间，以便您将其收回。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -11093,50 +10831,49 @@ msgid "Times appear as {}."
 msgstr "时间显示为 {}。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Follow your region, for example {}."
 msgid "Follow your region, which starts weeks on {}."
-msgstr "遵循所在地区的习惯，例如 {}。"
+msgstr "跟随您所在地区的设置，每周从 {} 开始。"
 
 #: ui/dialogs/settings-dialog.slint
-msgid "Weeks start on this day in the calendar, date pickers and message list."
-msgstr ""
+msgid ""
+"Weeks start on this day in the calendar, date pickers and message list."
+msgstr "日历、日期选择器和邮件列表中的每周从此日开始。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Starts Flectar Mail in the system tray when you sign in."
 msgid "Keeps a Flectar Mail icon in the system tray with the unread count."
-msgstr "登录时在系统托盘中启动 Flectar Mail。"
+msgstr "在系统托盘中保留 Flectar Mail 图标并显示未读数。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Closing the window hides Flectar Mail while mail continues syncing."
+#| msgid ""
+#| "Closing the window hides Flectar Mail while mail continues syncing."
 msgid ""
 "Closing the window hides Flectar Mail while mail continues syncing. Quit "
 "from the tray menu stops the app."
-msgstr "关闭窗口会隐藏 Flectar Mail，邮件仍在后台同步。"
+msgstr "关闭窗口会隐藏 Flectar Mail，但邮件仍继续同步。从托盘菜单退出可停止应用。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Closing the window hides Flectar Mail while mail continues syncing."
+#| msgid ""
+#| "Closing the window hides Flectar Mail while mail continues syncing."
 msgid ""
 "Closing the window hides Flectar Mail while mail continues syncing. Open "
 "Flectar Mail again to bring its window back."
-msgstr "关闭窗口会隐藏 Flectar Mail，邮件仍在后台同步。"
+msgstr "关闭窗口会隐藏 Flectar Mail，但邮件仍继续同步。再次打开 Flectar Mail 可恢复窗口。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Disabled by default; also listed in your system's startup apps."
+#| msgid ""
+#| "Disabled by default; also listed in your system's startup apps."
 msgid ""
 "Opens Flectar Mail when you sign in. It's also listed in your system's "
 "startup apps."
-msgstr "默认关闭；也会显示在系统的启动应用列表中。"
+msgstr "登录时打开 Flectar Mail。它也会列在系统的启动应用中。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "When Flectar Mail starts automatically, its window stays closed while mail "
 "syncs. Opening it yourself always shows the window."
-msgstr ""
+msgstr "当 Flectar Mail 自动启动时，其窗口在邮件同步期间保持关闭。您自己打开时始终会显示窗口。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Email links in browsers and other apps open in Flectar Mail."
@@ -11146,17 +10883,13 @@ msgstr "浏览器和其他应用中的电子邮件链接会在 Flectar Mail 中�
 msgid ""
 "To open email links from browsers and other apps here, choose Flectar Mail "
 "for email in your system's default apps."
-msgstr ""
-"要在此处打开来自浏览器和其他应用的电子邮件链接，请在系统的默认应用中选择 "
-"Flectar Mail 作为电子邮件应用。"
+msgstr "要在此处打开来自浏览器和其他应用的电子邮件链接，请在系统的默认应用中选择 Flectar Mail 作为电子邮件应用。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Add Flectar Mail to your applications menu to open email links from browsers "
-"and other apps here."
-msgstr ""
-"请将 Flectar Mail 添加到您的应用菜单，以便在此处打开来自浏览器和其他应用的电"
-"子邮件链接。"
+"Add Flectar Mail to your applications menu to open email links from browsers"
+" and other apps here."
+msgstr "请将 Flectar Mail 添加到您的应用菜单，以便在此处打开来自浏览器和其他应用的电子邮件链接。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Open email links from browsers and other apps in Flectar Mail."
@@ -11177,8 +10910,8 @@ msgstr "使用 --integrate 参数运行 AppImage，或通过您的 AppImage 管�
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Links fill in a new message for you to review; files are never attached from "
-"them."
+"Links fill in a new message for you to review; files are never attached from"
+" them."
 msgstr "链接会自动填充新邮件供您检查；绝不会从中自动添加附件。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -11251,10 +10984,9 @@ msgstr "记住我发过邮件的人"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"While enabled, remember To, Cc, and Bcc recipients from new sends and synced "
-"Sent mail."
-msgstr ""
-"启用后，将记住新发送邮件以及已同步的“已发送”邮件中的收件人、抄送和密送地址。"
+"While enabled, remember To, Cc, and Bcc recipients from new sends and synced"
+" Sent mail."
+msgstr "启用后，将记住新发送邮件以及已同步的“已发送”邮件中的收件人、抄送和密送地址。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Remember incoming senders"
@@ -11264,9 +10996,7 @@ msgstr "记住来信的发件人"
 msgid ""
 "Remember human senders from new mail. Automated, spam, trash, and existing "
 "mail are excluded."
-msgstr ""
-"记住新邮件中的发件人（不含自动发送的地址）。垃圾邮件、废纸篓中的邮件以及已有"
-"邮件不在其列。"
+msgstr "记住新邮件中的发件人（不含自动发送的地址）。垃圾邮件、废纸篓中的邮件以及已有邮件不在其列。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Use suggestions from all accounts"
@@ -11284,10 +11014,9 @@ msgstr "撰写邮件时使用推荐"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Include learned people in recipient autocomplete. Saved and CardDAV contacts "
-"are always available."
-msgstr ""
-"在收件人自动补全中纳入已记住的人。已保存的联系人和 CardDAV 联系人始终可用。"
+"Include learned people in recipient autocomplete. Saved and CardDAV contacts"
+" are always available."
+msgstr "在收件人自动补全中纳入已记住的人。已保存的联系人和 CardDAV 联系人始终可用。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Suggested people"
@@ -11297,9 +11026,7 @@ msgstr "推荐联系人"
 msgid ""
 "People you email remain available as local suggestions and never sync to "
 "CardDAV. Clear them any time to restart learning."
-msgstr ""
-"您联系过的人会作为本地推荐保留，且从不同步到 CardDAV。随时可以清除，清除后将"
-"重新开始积累。"
+msgstr "您联系过的人会作为本地推荐保留，且从不同步到 CardDAV。随时可以清除，清除后将重新开始积累。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Clear now"
@@ -11317,9 +11044,7 @@ msgstr "已屏蔽的发件人"
 msgid ""
 "Their mail goes to Spam when Flectar Mail receives it. Block a sender from "
 "the menu of one of their messages."
-msgstr ""
-"Flectar Mail 收到他们的邮件时会将其归入垃圾邮件。可从他们任一邮件的菜单中进行"
-"屏蔽。"
+msgstr "Flectar Mail 收到他们的邮件时会将其归入垃圾邮件。可从他们任一邮件的菜单中进行屏蔽。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "No one is blocked."
@@ -11339,9 +11064,8 @@ msgid ""
 "Where the server can run a rule, it does, so the rule works while Flectar "
 "Mail is closed. Other rules run while Flectar Mail is open."
 msgstr ""
-"规则在邮件到达收件箱时对其进行排序，按从上到下的顺序依次尝试。服务器能运行的"
-"规则会在服务器上运行，因此即使 Flectar Mail 关闭也能生效。其他规则则需在 "
-"Flectar Mail 打开时运行。"
+"规则在邮件到达收件箱时对其进行排序，按从上到下的顺序依次尝试。服务器能运行的规则会在服务器上运行，因此即使 Flectar Mail "
+"关闭也能生效。其他规则则需在 Flectar Mail 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -11349,16 +11073,14 @@ msgid ""
 "rules there too, before that script, so they work while Flectar Mail is "
 "closed."
 msgstr ""
-"{} 的服务器运行着您的筛选器脚本“{}”。Flectar Mail 也可以在该服务器上运行其规"
-"则，且先于该脚本执行，因此即使 Flectar Mail 关闭也能生效。"
+"{} 的服务器运行着您的筛选器脚本“{}”。Flectar Mail 也可以在该服务器上运行其规则，且先于该脚本执行，因此即使 Flectar Mail"
+" 关闭也能生效。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "The server for {} runs rules saved on another device, so the rules here run "
 "while Flectar Mail is open."
-msgstr ""
-"{} 的服务器运行着保存在其他设备上的规则，因此此处的规则需在 Flectar Mail 打开"
-"时运行。"
+msgstr "{} 的服务器运行着保存在其他设备上的规则，因此此处的规则需在 Flectar Mail 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "The server for {} runs rules saved on another device."
@@ -11366,35 +11088,34 @@ msgstr "{} 的服务器运行着保存在其他设备上的规则。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"The script Flectar Mail keeps on the server for {} was changed elsewhere, so "
-"the rules here run while Flectar Mail is open."
-msgstr ""
-"Flectar Mail 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 "
-"Flectar Mail 打开时运行。"
+"The script Flectar Mail keeps on the server for {} was changed elsewhere, so"
+" the rules here run while Flectar Mail is open."
+msgstr "Flectar Mail 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 Flectar Mail 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Gmail still runs filters Flectar Mail put there for {}. Google asks you to "
 "let Flectar Mail change Gmail settings again, so it can remove them."
 msgstr ""
-"Gmail 仍在运行 Flectar Mail 为 {} 添加的筛选器。Google 要求您再次允许 "
-"Flectar Mail 更改 Gmail 设置，以便将其移除。"
+"Gmail 仍在运行 Flectar Mail 为 {} 添加的筛选器。Google 要求您再次允许 Flectar Mail 更改 Gmail "
+"设置，以便将其移除。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Outlook still runs inbox rules Flectar Mail put there for {}. Microsoft asks "
-"you to let Flectar Mail change Outlook settings again, so it can remove them."
+"Outlook still runs inbox rules Flectar Mail put there for {}. Microsoft asks"
+" you to let Flectar Mail change Outlook settings again, so it can remove "
+"them."
 msgstr ""
-"Outlook 仍在运行 Flectar Mail 为 {} 添加的收件箱规则。Microsoft 要求您再次允"
-"许 Flectar Mail 更改 Outlook 设置，以便将其移除。"
+"Outlook 仍在运行 Flectar Mail 为 {} 添加的收件箱规则。Microsoft 要求您再次允许 Flectar Mail 更改 "
+"Outlook 设置，以便将其移除。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Gmail can run some of these rules for {}, so they work while Flectar Mail is "
-"closed. Google asks you to let Flectar Mail change Gmail settings first."
+"Gmail can run some of these rules for {}, so they work while Flectar Mail is"
+" closed. Google asks you to let Flectar Mail change Gmail settings first."
 msgstr ""
-"Gmail 可以为 {} 运行其中部分规则，因此它们在 Flectar Mail 关闭时也能生效。"
-"Google 要求您先允许 Flectar Mail 更改 Gmail 设置。"
+"Gmail 可以为 {} 运行其中部分规则，因此它们在 Flectar Mail 关闭时也能生效。Google 要求您先允许 Flectar Mail "
+"更改 Gmail 设置。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -11402,19 +11123,18 @@ msgid ""
 "is closed. Microsoft asks you to let Flectar Mail change Outlook settings "
 "and see your folders first."
 msgstr ""
-"Outlook 可以为 {} 运行其中部分规则，因此它们在 Flectar Mail 关闭时也能生效。"
-"Microsoft 要求您先允许 Flectar Mail 更改 Outlook 设置并查看您的文件夹。"
+"Outlook 可以为 {} 运行其中部分规则，因此它们在 Flectar Mail 关闭时也能生效。Microsoft 要求您先允许 Flectar "
+"Mail 更改 Outlook 设置并查看您的文件夹。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "The rules Flectar Mail put on the server for {} were changed elsewhere, so "
 "the rules here run while Flectar Mail is open."
-msgstr ""
-"Flectar Mail 为 {} 放在服务器上的规则已在其他地方被更改，因此此处的规则需在 "
-"Flectar Mail 打开时运行。"
+msgstr "Flectar Mail 为 {} 放在服务器上的规则已在其他地方被更改，因此此处的规则需在 Flectar Mail 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint
-msgid "The rules Flectar Mail put on the server for {} were changed elsewhere."
+msgid ""
+"The rules Flectar Mail put on the server for {} were changed elsewhere."
 msgstr "Flectar Mail 为 {} 放在服务器上的规则已在其他地方被更改。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -11423,9 +11143,8 @@ msgid ""
 "can run its rules on Gmail too, so they work while it's closed, but Gmail "
 "would then run them on that mail as well."
 msgstr ""
-"您为 {} 自建的 Gmail 筛选器会将部分邮件移出收件箱。Flectar Mail 也可以在 "
-"Gmail 上运行其规则，使其在关闭时也能生效，但这样 Gmail 也会对这些邮件运行您的"
-"筛选器。"
+"您为 {} 自建的 Gmail 筛选器会将部分邮件移出收件箱。Flectar Mail 也可以在 Gmail 上运行其规则，使其在关闭时也能生效，但这样"
+" Gmail 也会对这些邮件运行您的筛选器。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -11433,9 +11152,8 @@ msgid ""
 "after them. Flectar Mail can run its rules on Outlook too, so they work "
 "while it's closed, but Outlook would then run them on that mail as well."
 msgstr ""
-"您为 {} 自建的 Outlook 规则会移动部分邮件，但不会停止其后的规则。Flectar "
-"Mail 也可以在 Outlook 上运行其规则，使其在关闭时也能生效，但这样 Outlook 也会"
-"对这些邮件运行您的规则。"
+"您为 {} 自建的 Outlook 规则会移动部分邮件，但不会停止其后的规则。Flectar Mail 也可以在 Outlook "
+"上运行其规则，使其在关闭时也能生效，但这样 Outlook 也会对这些邮件运行您的规则。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "The rules couldn't go to the server for {}. {}"
@@ -11517,16 +11235,17 @@ msgstr "清空垃圾邮件"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Deletes mail for good once it has been in Junk this long. Starred mail stays."
+"Deletes mail for good once it has been in Junk this long. Starred mail "
+"stays."
 msgstr "邮件在垃圾邮件文件夹中达到该时限后将被彻底删除。已加星标的邮件会保留。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Flectar Mail empties them while it's open, counting from when mail went into "
-"each folder. Gmail and Outlook.com empty both after 30 days themselves."
+"Flectar Mail empties them while it's open, counting from when mail went into"
+" each folder. Gmail and Outlook.com empty both after 30 days themselves."
 msgstr ""
-"Flectar Mail 会在打开时清空这两个文件夹，从邮件进入各文件夹的时间起算。Gmail "
-"和 Outlook.com 会在 30 天后自动清空这两者。"
+"Flectar Mail 会在打开时清空这两个文件夹，从邮件进入各文件夹的时间起算。Gmail 和 Outlook.com 会在 30 "
+"天后自动清空这两者。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -11567,10 +11286,9 @@ msgid "Add Gmail"
 msgstr "添加 Gmail"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "For Gmail with an app password, use Connect another provider."
 msgid "For Gmail with an app password, use Add mail account."
-msgstr "对于使用应用密码的 Gmail，请使用“连接其他服务商”。"
+msgstr "对于使用应用专用密码的 Gmail，请使用“添加邮件帐户”。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Add Outlook"
@@ -11589,10 +11307,9 @@ msgid "Couldn't check mail · Retrying automatically"
 msgstr "无法检查邮件 · 正在自动重试"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Connected · Gmail"
 msgid "Connected · Shared mailbox"
-msgstr "已连接 · Gmail"
+msgstr "已连接 · 共享邮箱"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Connected · Gmail"
@@ -11603,10 +11320,9 @@ msgid "Connected · JMAP"
 msgstr "已连接 · JMAP"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Connected · Gmail"
 msgid "Connected · Exchange"
-msgstr "已连接 · Gmail"
+msgstr "已连接 · Exchange"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Connected without encryption · POP3"
@@ -11646,10 +11362,9 @@ msgstr "账户状态：{}"
 
 #. A shared mailbox names the account whose sign-in opens it.
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Opened {}"
 msgid "Opened with {}"
-msgstr "已打开 {}"
+msgstr "使用 {} 打开"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Reconnect"
@@ -11812,14 +11527,13 @@ msgstr "此服务器在邮件下载后立即将其移除。"
 #: ui/dialogs/settings-dialog.slint
 msgid "This server removes downloaded mail after one day."
 msgid_plural "This server removes downloaded mail after {n} days."
-msgstr[0] "此服务器会在邮件下载 {n} 天后将其移除。"
+msgstr[0] "此服务器会在一天后删除已下载的邮件。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Mail removed from the server is kept only on this device. Database snapshots "
-"in Storage include it."
-msgstr ""
-"从服务器移除的邮件仅保留在此设备上。存储页面中的数据库快照包含这些邮件。"
+"Mail removed from the server is kept only on this device. Database snapshots"
+" in Storage include it."
+msgstr "从服务器移除的邮件仅保留在此设备上。存储页面中的数据库快照包含这些邮件。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Which folders show in the sidebar and sync"
@@ -11830,24 +11544,22 @@ msgid "Which folders show in the sidebar"
 msgstr "侧边栏中显示哪些文件夹"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Shared lock"
 msgid "Shared mailboxes"
-msgstr "共享锁定"
+msgstr "共享邮箱"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Mailboxes your organization shares with you, such as a team's"
-msgstr ""
+msgstr "您的组织与您共享的邮箱，例如团队的邮箱"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Add…"
-msgstr ""
+msgstr "添加…"
 
 #: ui/dialogs/settings-dialog.slint ui/shared-mailboxes.slint
-#, fuzzy
 #| msgid "Add email"
 msgid "Add a shared mailbox"
-msgstr "添加邮箱"
+msgstr "添加共享邮箱"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Sync contacts with your Google account."
@@ -11907,10 +11619,10 @@ msgid ""
 msgstr "高级：在此设备上使用您自己的 Gmail 或 Microsoft 应用注册。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
-#| msgid "Advanced: use your own Gmail or Microsoft desktop app registration."
+#| msgid ""
+#| "Advanced: use your own Gmail or Microsoft desktop app registration."
 msgid "Advanced: use your own Microsoft app registration."
-msgstr "高级：使用您自己的 Gmail 或 Microsoft 桌面应用注册。"
+msgstr "高级：使用您自己的 Microsoft 应用注册。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Custom desktop app credentials are configured."
@@ -11962,13 +11674,12 @@ msgstr "查看 Flectar Mail 在本地存储的内容，并管理本设备上的�
 msgid ""
 "Mail you imported or moved to this device. It is kept only here, so export "
 "it to keep a copy elsewhere."
-msgstr ""
-"您导入或移动到此设备的邮件。它仅保留在此处，请导出以在其他地方保留副本。"
+msgstr "您导入或移动到此设备的邮件。它仅保留在此处，请导出以在其他地方保留副本。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "One message"
 msgid_plural "{} messages"
-msgstr[0] "{} 封邮件"
+msgstr[0] "一封邮件"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Export mail…"
@@ -12005,16 +11716,13 @@ msgid ""
 msgid_plural ""
 "Import accounts and mail from Thunderbird, K-9 Mail, mail files, or a "
 "backup, or export {n} connected accounts and your preferences."
-msgstr[0] ""
-"从 Thunderbird、K-9 Mail、邮件文件或备份导入账户和邮件，或导出 {n} 个已连接的"
-"账户和您的偏好设置。"
+msgstr[0] "从 Thunderbird、K-9 Mail、邮件文件或备份导入帐户和邮件，或导出一个已连接的帐户及您的偏好设置。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "Passwords and OAuth tokens stay in the system keyring. A restored device "
 "asks you to sign in securely."
-msgstr ""
-"密码和 OAuth 令牌保存在系统密钥环中。在恢复的设备上，系统会要求您安全登录。"
+msgstr "密码和 OAuth 令牌保存在系统密钥环中。在恢复的设备上，系统会要求您安全登录。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Export"
@@ -12034,19 +11742,17 @@ msgstr "从此设备移除账户、已下载的邮件、日历、联系人、偏
 msgid ""
 "Mail on this device and the mail of any POP3 account are stored only here. "
 "Nothing is deleted from Gmail, Outlook, or IMAP servers."
-msgstr ""
-"此设备上的邮件和所有 POP3 账户的邮件仅存储在此处。不会从 Gmail、Outlook 或 "
-"IMAP 服务器删除任何内容。"
+msgstr "此设备上的邮件和所有 POP3 账户的邮件仅存储在此处。不会从 Gmail、Outlook 或 IMAP 服务器删除任何内容。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
 "POP3 mail is stored only on this device. Nothing is deleted from Gmail, "
 "Outlook, or IMAP servers."
-msgstr ""
-"POP3 邮件仅存储在此设备上。不会从 Gmail、Outlook 或 IMAP 服务器删除任何内容。"
+msgstr "POP3 邮件仅存储在此设备上。不会从 Gmail、Outlook 或 IMAP 服务器删除任何内容。"
 
 #: ui/dialogs/settings-dialog.slint
-msgid "This does not delete anything from Gmail, Outlook, or your IMAP server."
+msgid ""
+"This does not delete anything from Gmail, Outlook, or your IMAP server."
 msgstr "这不会删除 Gmail、Outlook 或 IMAP 服务器上的任何内容。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -12101,15 +11807,14 @@ msgid "Move through mail without leaving the keyboard."
 msgstr "无需离开键盘即可操作邮件。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Keyboard shortcuts"
 msgid "Single-key shortcuts"
-msgstr "键盘快捷键"
+msgstr "单键快捷键"
 
 #. The keys are A and S in every language.
 #: ui/dialogs/settings-dialog.slint
 msgid "Act on mail with one key, such as A to archive or S to star."
-msgstr ""
+msgstr "用一个键操作邮件，例如 A 归档、S 加星标。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Compose a new message"
@@ -12136,10 +11841,9 @@ msgid "Search mail"
 msgstr "搜索邮件"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Mark as unread"
 msgid "Mark as read or unread"
-msgstr "标记为未读"
+msgstr "标记为已读或未读"
 
 #: ui/dialogs/settings-dialog.slint ui/views/mail-list-pane.slint
 #: ui/views/mail-reading-pane.slint
@@ -12147,10 +11851,9 @@ msgid "Mark as unread"
 msgstr "标记为未读"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Remove star"
 msgid "Star or remove star"
-msgstr "取消星标"
+msgstr "加星标或取消星标"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Move to a folder"
@@ -12220,8 +11923,7 @@ msgstr "退出 Flectar Mail"
 msgid ""
 "Optional paid services from Flectar. Flectar Mail stays free and works "
 "without them."
-msgstr ""
-"来自 Flectar 的可选付费服务。Flectar Mail 保持免费，无需这些服务即可使用。"
+msgstr "来自 Flectar 的可选付费服务。Flectar Mail 保持免费，无需这些服务即可使用。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Flectar Mail, its makers, and its community."
@@ -12293,10 +11995,9 @@ msgstr "在 flectar.com 上阅读"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"You agreed to this policy when you started Flectar Mail. Withdrawing consent "
-"closes the app until you agree again."
-msgstr ""
-"您在启动 Flectar Mail 时已同意此政策。撤回同意将关闭应用，直到您再次同意。"
+"You agreed to this policy when you started Flectar Mail. Withdrawing consent"
+" closes the app until you agree again."
+msgstr "您在启动 Flectar Mail 时已同意此政策。撤回同意将关闭应用，直到您再次同意。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "License"
@@ -12310,8 +12011,7 @@ msgstr "AGPL-3.0-only。"
 msgid ""
 "Flectar Mail is released under the GNU Affero General Public License v3.0 "
 "only."
-msgstr ""
-"Flectar Mail 以 GNU Affero 通用公共许可证第 3 版（AGPL-3.0-only）发布。"
+msgstr "Flectar Mail 以 GNU Affero 通用公共许可证第 3 版（AGPL-3.0-only）发布。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Third-party components retain their own licenses and notices."
@@ -12399,7 +12099,7 @@ msgstr "使用 JMAP 收发和同步邮件，支持自动发现。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Uses Exchange Web Services on your organization's Exchange Server."
-msgstr ""
+msgstr "使用您组织 Exchange 服务器上的 Exchange Web Services。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -12415,10 +12115,9 @@ msgid "name@example.com"
 msgstr "name@example.com"
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
-#, fuzzy
 #| msgid "Email address"
 msgid "Email address or DOMAIN\\name"
-msgstr "电子邮件地址"
+msgstr "电子邮件地址或 DOMAIN\\name"
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
 msgid "Password, app password, or API token"
@@ -12448,7 +12147,7 @@ msgstr "JMAP"
 #. The longest label, kept whole in one row.
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
 msgid "Exchange"
-msgstr ""
+msgstr "Exchange"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Server address · Optional"
@@ -12459,18 +12158,15 @@ msgid "Discovered from your email domain"
 msgstr "根据您的邮件域名自动发现"
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
-#, fuzzy
 #| msgid ""
-#| "For Proton Bridge, export its certificate from Bridge settings and import "
-#| "it here. Only trust certificates from your server administrator. Server "
-#| "names and expiry dates are still checked."
+#| "For Proton Bridge, export its certificate from Bridge settings and import it"
+#| " here. Only trust certificates from your server administrator. Server names "
+#| "and expiry dates are still checked."
 msgid ""
 "If your organization signs its servers' certificates itself, import its "
 "certificate here. Only trust certificates from your server administrator. "
 "Server names and expiry dates are still checked."
-msgstr ""
-"若使用 Proton Bridge，请从 Bridge 设置中导出其证书，然后在此导入。请仅信任由"
-"服务器管理员提供的证书。服务器名称和有效期仍会校验。"
+msgstr "如果您的组织自行签署服务器证书，请在此导入其证书。只信任服务器管理员提供的证书。服务器名称和到期日期仍会被检查。"
 
 #: ui/dialogs/settings-dialog.slint ui/views/onboarding-view.slint
 msgid "POP3 server"
@@ -12505,9 +12201,7 @@ msgstr "smtp.example.com"
 msgid ""
 "Proton Bridge: use the local servers, ports and password shown in Bridge, "
 "and match its encryption settings."
-msgstr ""
-"Proton Bridge：请使用 Bridge 中显示的本地服务器、端口和密码，并与其加密设置保"
-"持一致。"
+msgstr "Proton Bridge：请使用 Bridge 中显示的本地服务器、端口和密码，并与其加密设置保持一致。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Save account"
@@ -12570,9 +12264,7 @@ msgstr "删除全部本地数据？"
 msgid ""
 "This removes every account, downloaded message, calendar, contact, "
 "preference, and credential stored by Flectar Mail on this device."
-msgstr ""
-"这将从此设备移除 Flectar Mail 存储的所有账户、已下载的邮件、日历、联系人、偏"
-"好设置和凭据。"
+msgstr "这将从此设备移除 Flectar Mail 存储的所有账户、已下载的邮件、日历、联系人、偏好设置和凭据。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -12580,16 +12272,13 @@ msgid ""
 "and will be deleted. Mail and events on Gmail, Outlook, and IMAP servers "
 "will not be deleted."
 msgstr ""
-"此设备上的邮件和所有 POP3 账户的邮件仅存储在此处，将被删除。Gmail、Outlook "
-"和 IMAP 服务器上的邮件和活动不会被删除。"
+"此设备上的邮件和所有 POP3 账户的邮件仅存储在此处，将被删除。Gmail、Outlook 和 IMAP 服务器上的邮件和活动不会被删除。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"POP3 mail is stored only on this device and will be deleted. Mail and events "
-"on Gmail, Outlook, and IMAP servers will not be deleted."
-msgstr ""
-"POP3 邮件仅存储在此设备上，将被删除。Gmail、Outlook 和 IMAP 服务器上的邮件和"
-"活动不会被删除。"
+"POP3 mail is stored only on this device and will be deleted. Mail and events"
+" on Gmail, Outlook, and IMAP servers will not be deleted."
+msgstr "POP3 邮件仅存储在此设备上，将被删除。Gmail、Outlook 和 IMAP 服务器上的邮件和活动不会被删除。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -12610,14 +12299,14 @@ msgstr "撤回隐私同意？"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Flectar Mail will stop and show the privacy consent screen the next time you "
-"open it."
+"Flectar Mail will stop and show the privacy consent screen the next time you"
+" open it."
 msgstr "下次打开时，Flectar Mail 将停止并显示隐私同意页面。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"Your local mail and settings stay on this device. You can delete them on the "
-"Storage page in Settings."
+"Your local mail and settings stay on this device. You can delete them on the"
+" Storage page in Settings."
 msgstr "您的本地邮件和设置仍保留在此设备上。可在设置的“存储”页面中删除它们。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -12649,7 +12338,6 @@ msgid "Remove account?"
 msgstr "移除账户？"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid "Remove this account and its downloaded mail from this device."
 msgid ""
 "Remove this account and its downloaded mail from this device, with the "
@@ -12657,7 +12345,7 @@ msgid ""
 msgid_plural ""
 "Remove this account and its downloaded mail from this device, with the {n} "
 "shared mailboxes it opens."
-msgstr[0] "从此设备移除此账户及其已下载的邮件。"
+msgstr[0] "从此设备移除此帐户及其已下载的邮件，以及它打开的共享邮箱。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid "Remove this account and its downloaded mail from this device."
@@ -12665,8 +12353,8 @@ msgstr "从此设备移除此账户及其已下载的邮件。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
-"This account's mail is stored only on this device. Export it first to keep a "
-"copy."
+"This account's mail is stored only on this device. Export it first to keep a"
+" copy."
 msgstr "此账户的邮件仅存储在此设备上。请先导出以保留副本。"
 
 #: ui/dialogs/settings-dialog.slint
@@ -12748,9 +12436,7 @@ msgid ""
 "It may still be signed in to {}. If it's lost or not yours, change those "
 "passwords, and remove Flectar Mail's access in each account's security "
 "settings."
-msgstr ""
-"它可能仍处于 {} 的登录状态。如果它已丢失或不属于您，请更改这些密码，并在各账"
-"户的安全设置中移除 Flectar Mail 的访问权限。"
+msgstr "它可能仍处于 {} 的登录状态。如果它已丢失或不属于您，请更改这些密码，并在各账户的安全设置中移除 Flectar Mail 的访问权限。"
 
 #: ui/dialogs/settings-dialog.slint
 msgid ""
@@ -12763,16 +12449,13 @@ msgid ""
 msgstr "Gmail 需要您的应用密钥才能在此设备上登录。请保存密钥后登录。"
 
 #: ui/dialogs/settings-dialog.slint
-#, fuzzy
 #| msgid ""
 #| "Gmail also works without app keys. Close this, choose Connect another "
 #| "provider, and sign in with a Google app password."
 msgid ""
-"Gmail can’t sign in with Google in this copy of the app. To use this account "
-"here, remove it and add it again with a Google app password."
-msgstr ""
-"没有应用密钥也可以使用 Gmail。关闭此提示，选择“连接其他服务商”，然后使用 "
-"Google 应用密码登录。"
+"Gmail can’t sign in with Google in this copy of the app. To use this account"
+" here, remove it and add it again with a Google app password."
+msgstr "此版本的应用无法使用 Google 登录 Gmail。要在此处使用此帐户，请将其移除并使用 Google 应用专用密码重新添加。"
 
 #: ui/dialogs/unsubscribe-dialog.slint
 msgid "Could not unsubscribe"
@@ -12826,7 +12509,7 @@ msgstr "发送前您可以先检查邮件。"
 #: ui/dialogs/unsubscribe-dialog.slint
 msgid "One message from this list is still in your inbox."
 msgid_plural "{n} messages from this list are still in your inbox."
-msgstr[0] "此列表的 {n} 封邮件仍在您的收件箱中。"
+msgstr[0] "此列表中的一封邮件仍在您的收件箱中。"
 
 #: ui/dialogs/unsubscribe-dialog.slint
 msgid "Review email"
@@ -12889,20 +12572,18 @@ msgid "Date"
 msgstr "日期"
 
 #: ui/dialogs/when-dialog.slint
-#, fuzzy
 #| msgid "Choose folders"
 msgid "Choose date"
-msgstr "选择文件夹"
+msgstr "选择日期"
 
 #: ui/dialogs/when-dialog.slint
 msgid "Time"
 msgstr "时间"
 
 #: ui/dialogs/when-dialog.slint
-#, fuzzy
 #| msgid "Choose folders"
 msgid "Choose time"
-msgstr "选择文件夹"
+msgstr "选择时间"
 
 #: ui/dialogs/when-dialog.slint
 msgid "Choose a time in the future."
@@ -12966,9 +12647,7 @@ msgstr[0] "{n} 小时"
 msgid ""
 "Flectar Mail files mail in the folders your server marks for each purpose. "
 "Choose others if those aren't right."
-msgstr ""
-"Flectar Mail 会将邮件归入服务器为各用途标记的文件夹。如果不对，可以选择其他文"
-"件夹。"
+msgstr "Flectar Mail 会将邮件归入服务器为各用途标记的文件夹。如果不对，可以选择其他文件夹。"
 
 #: ui/folder-roles.slint ui/folder-visibility.slint
 msgid "Reading the folders…"
@@ -12978,20 +12657,16 @@ msgstr "正在读取文件夹…"
 msgid ""
 "Choose which folders show in the sidebar and the Move to list, and which "
 "ones this device syncs. A hidden folder's mail still downloads, and the "
-"folders in it are hidden too. A folder that doesn't sync is checked when you "
-"open it."
+"folders in it are hidden too. A folder that doesn't sync is checked when you"
+" open it."
 msgstr ""
-"选择哪些文件夹显示在侧边栏和“移动到”列表中，以及此设备同步哪些文件夹。隐藏文"
-"件夹中的邮件仍会下载，其中的子文件夹也会一并隐藏。不同步的文件夹会在您打开时"
-"进行检查。"
+"选择哪些文件夹显示在侧边栏和“移动到”列表中，以及此设备同步哪些文件夹。隐藏文件夹中的邮件仍会下载，其中的子文件夹也会一并隐藏。不同步的文件夹会在您打开时进行检查。"
 
 #: ui/folder-visibility.slint
 msgid ""
 "Choose which folders show in the sidebar and the Move to list. A hidden "
 "folder's mail still downloads, and the folders in it are hidden too."
-msgstr ""
-"选择哪些文件夹显示在侧边栏和“移动到”列表中。隐藏文件夹中的邮件仍会下载，其中"
-"的子文件夹也会一并隐藏。"
+msgstr "选择哪些文件夹显示在侧边栏和“移动到”列表中。隐藏文件夹中的邮件仍会下载，其中的子文件夹也会一并隐藏。"
 
 #: ui/folder-visibility.slint
 msgid "Showing {} of {} folders. Type more to narrow them down."
@@ -13000,13 +12675,12 @@ msgstr "正在显示 {} 个文件夹（共 {} 个）。继续输入可缩小范�
 #: ui/link-services.slint
 msgid ""
 "Files too large for a message, and ones you share by link, go to cloud "
-"storage, and the message carries links to them. A message uses its account's "
-"Google Drive or OneDrive when that's on, and your Nextcloud or ownCloud "
+"storage, and the message carries links to them. A message uses its account's"
+" Google Drive or OneDrive when that's on, and your Nextcloud or ownCloud "
 "server otherwise."
 msgstr ""
-"对邮件来说过大的文件以及您通过链接分享的文件会存入云存储，邮件中仅携带指向它"
-"们的链接。若已连接，邮件会使用其账户的 Google Drive 或 OneDrive，否则使用您"
-"的 Nextcloud 或 ownCloud 服务器。"
+"对邮件来说过大的文件以及您通过链接分享的文件会存入云存储，邮件中仅携带指向它们的链接。若已连接，邮件会使用其账户的 Google Drive 或 "
+"OneDrive，否则使用您的 Nextcloud 或 ownCloud 服务器。"
 
 #: ui/link-services.slint
 msgid "Remove {} ({})"
@@ -13061,8 +12735,7 @@ msgid ""
 "A server that limits links shortens it. Google Drive links, and OneDrive "
 "ones without Microsoft 365, last until the file is deleted."
 msgstr ""
-"限制链接的服务器会缩短有效期。Google Drive 链接以及不含 Microsoft 365 的 "
-"OneDrive 链接，在文件删除前一直有效。"
+"限制链接的服务器会缩短有效期。Google Drive 链接以及不含 Microsoft 365 的 OneDrive 链接，在文件删除前一直有效。"
 
 #: ui/link-services.slint
 msgid "90 days"
@@ -13080,9 +12753,7 @@ msgstr "要求输入密码"
 msgid ""
 "Each Nextcloud or ownCloud link gets a password of its own, which the "
 "message leaves out for you to pass on another way."
-msgstr ""
-"每个 Nextcloud 或 ownCloud 链接都有各自的密码，邮件中不会包含密码，请您通过其"
-"他方式告知对方。"
+msgstr "每个 Nextcloud 或 ownCloud 链接都有各自的密码，邮件中不会包含密码，请您通过其他方式告知对方。"
 
 #: ui/mailbox-words.slint
 msgid "Inbox"
@@ -13270,8 +12941,7 @@ msgstr "无法保存代理设置。"
 msgid ""
 "How Flectar Mail reaches mail servers and everything else it loads, such as "
 "pictures in messages."
-msgstr ""
-"Flectar Mail 访问邮件服务器及其他所加载内容（例如邮件中的图片）的方式。"
+msgstr "Flectar Mail 访问邮件服务器及其他所加载内容（例如邮件中的图片）的方式。"
 
 #: ui/network.slint
 msgid "Proxy"
@@ -13285,9 +12955,7 @@ msgstr "连接方式"
 msgid ""
 "The proxy your system is set up with. Mail servers go through its SOCKS "
 "proxy only, as web proxies often refuse them."
-msgstr ""
-"使用系统配置的代理。邮件服务器仅通过其 SOCKS 代理，因为网页代理通常会拒绝邮件"
-"服务器。"
+msgstr "使用系统配置的代理。邮件服务器仅通过其 SOCKS 代理，因为网页代理通常会拒绝邮件服务器。"
 
 #: ui/network.slint
 msgid "Every connection goes straight to its server."
@@ -13299,8 +12967,7 @@ msgid ""
 "reached, Flectar Mail doesn't connect without it. Your system may still "
 "check certificates with their issuers directly."
 msgstr ""
-"Flectar Mail 的所有连接都会经过此代理。如果无法连到代理，Flectar Mail 不会绕"
-"过它直接连接。您的系统仍可能直接向颁发者校验证书。"
+"Flectar Mail 的所有连接都会经过此代理。如果无法连到代理，Flectar Mail 不会绕过它直接连接。您的系统仍可能直接向颁发者校验证书。"
 
 #: ui/network.slint
 msgid "System settings"
@@ -13328,8 +12995,7 @@ msgstr "名称和地址以逗号分隔。名称涵盖其子域。本机上的服
 msgid ""
 "An account can connect without a proxy, or through one of its own, along "
 "with its calendars, contacts and files."
-msgstr ""
-"账户可以不通过代理连接，或使用其专属代理连接，其日历、联系人和文件同样如此。"
+msgstr "账户可以不通过代理连接，或使用其专属代理连接，其日历、联系人和文件同样如此。"
 
 #: ui/network.slint
 msgid "The proxy above."
@@ -13370,10 +13036,9 @@ msgstr "暂停下载"
 #: ui/network.slint
 msgid ""
 "On a metered connection, such as mobile data or a hotspot, accounts still "
-"check for new mail, and messages and attachments download when you open them."
-msgstr ""
-"在按流量计费的连接上（如移动数据或热点），账户仍会检查新邮件，邮件和附件则在"
-"您打开时才下载。"
+"check for new mail, and messages and attachments download when you open "
+"them."
+msgstr "在按流量计费的连接上（如移动数据或热点），账户仍会检查新邮件，邮件和附件则在您打开时才下载。"
 
 #: ui/network.slint
 msgid "This connection is metered, so downloads wait."
@@ -13410,29 +13075,28 @@ msgstr "{} 已接收"
 #: ui/read-receipts.slint
 msgid "Show one more receipt"
 msgid_plural "Show {n} more receipts"
-msgstr[0] "显示另外 {n} 条回执"
+msgstr[0] "再显示一条回执"
 
 #: ui/shared-mailboxes.slint
 msgid ""
 "Open a mailbox your organization shares with you, such as a team's address. "
 "It signs in with this account."
-msgstr ""
+msgstr "打开您的组织与您共享的邮箱，例如团队地址。它使用此帐户登录。"
 
 #: ui/shared-mailboxes.slint
 msgid ""
 "This account needs Full Access to the mailbox, and Send As to send from it. "
 "New permissions can take up to an hour to apply."
-msgstr ""
+msgstr "此帐户需要对该邮箱具有完全访问权限，并需要“以身份发送”权限才能从其发件。新权限最多可能需要一小时才能生效。"
 
 #: ui/shared-mailboxes.slint
-#, fuzzy
 #| msgid "Sending…"
 msgid "Adding…"
-msgstr "正在发送…"
+msgstr "正在添加…"
 
 #: ui/shared-mailboxes.slint
 msgid "Add"
-msgstr ""
+msgstr "添加"
 
 #: ui/translation.slint
 msgid "Choose a translation service in Settings to translate messages."
@@ -13456,7 +13120,8 @@ msgstr "翻译服务正忙。请稍后重试。"
 
 #: ui/translation.slint
 msgid ""
-"The translation service can't be reached. Check the connection and try again."
+"The translation service can't be reached. Check the connection and try "
+"again."
 msgstr "无法连接翻译服务。请检查网络连接后重试。"
 
 #: ui/translation.slint
@@ -13524,9 +13189,7 @@ msgid ""
 "Translate messages in other languages with a service you choose. Nothing is "
 "sent until you translate a message, or ask for a language to be translated "
 "always."
-msgstr ""
-"使用您选择的服务翻译其他语言的邮件。在您翻译邮件或设置某语言总是翻译之前，不"
-"会发送任何内容。"
+msgstr "使用您选择的服务翻译其他语言的邮件。在您翻译邮件或设置某语言总是翻译之前，不会发送任何内容。"
 
 #: ui/translation.slint
 msgid "Service"
@@ -13543,25 +13206,20 @@ msgid ""
 "a paid key, DeepL keeps the text only as long as it needs to translate it "
 "and doesn't use it to improve its services."
 msgstr ""
-"DeepL 使用您的 API 密钥进行翻译。使用免费密钥时，DeepL 的条款允许其保留文本，"
-"且不允许包含个人数据，而邮件通常包含个人数据。使用付费密钥时，DeepL 仅在翻译"
-"所需时间内保留文本，且不会将其用于改进其服务。"
+"DeepL 使用您的 API 密钥进行翻译。使用免费密钥时，DeepL "
+"的条款允许其保留文本，且不允许包含个人数据，而邮件通常包含个人数据。使用付费密钥时，DeepL 仅在翻译所需时间内保留文本，且不会将其用于改进其服务。"
 
 #: ui/translation.slint
 msgid ""
 "Your LibreTranslate server, or libretranslate.com with a key, receives the "
 "text you translate."
-msgstr ""
-"您自建的 LibreTranslate 服务器，或带密钥的 libretranslate.com，会接收您翻译的"
-"文本。"
+msgstr "您自建的 LibreTranslate 服务器，或带密钥的 libretranslate.com，会接收您翻译的文本。"
 
 #: ui/translation.slint
 msgid ""
 "The AI server in Settings → AI translates, and receives the text you "
 "translate. Ollama or LM Studio on this computer keeps it here."
-msgstr ""
-"由“设置”→“AI”中的 AI 服务器进行翻译，并接收您翻译的文本。本机上的 Ollama 或 "
-"LM Studio 会将其保留在本机。"
+msgstr "由“设置”→“AI”中的 AI 服务器进行翻译，并接收您翻译的文本。本机上的 Ollama 或 LM Studio 会将其保留在本机。"
 
 #: ui/translation.slint
 msgid "Messages aren't translated."
@@ -13605,8 +13263,8 @@ msgstr "提供翻译"
 
 #: ui/translation.slint
 msgid ""
-"Show a bar above messages in languages you don't read. The language is found "
-"on this device."
+"Show a bar above messages in languages you don't read. The language is found"
+" on this device."
 msgstr "在您不熟悉的语言的邮件上方显示提示栏。语言识别在本机上完成。"
 
 #: ui/translation.slint
@@ -14117,9 +13775,7 @@ msgstr "这将从存储中永久删除“{}”及其全部内容，此操作无�
 msgid ""
 "Destination folder path (for example /Documents). Leave empty for the "
 "current folder, or the root of another storage space."
-msgstr ""
-"目标文件夹路径（例如 /Documents）。留空表示当前文件夹，或其他存储空间的根目"
-"录。"
+msgstr "目标文件夹路径（例如 /Documents）。留空表示当前文件夹，或其他存储空间的根目录。"
 
 #: ui/views/files-view.slint
 msgid "Destination folder"
@@ -14259,8 +13915,8 @@ msgstr "传输与操作"
 
 #: ui/views/files-view.slint
 msgid ""
-"Interrupted changes need review before retrying. Refresh storage and inspect "
-"the destination first."
+"Interrupted changes need review before retrying. Refresh storage and inspect"
+" the destination first."
 msgstr "被中断的更改需要先复核才能重试。请先刷新存储并检查目标位置。"
 
 #: ui/views/files-view.slint
@@ -14290,12 +13946,12 @@ msgstr "下载 {}"
 #: ui/views/mail-list-pane.slint
 msgid "{n} more file"
 msgid_plural "{n} more files"
-msgstr[0] "另有 {n} 个文件"
+msgstr[0] "还有 {n} 个文件"
 
 #: ui/views/mail-list-pane.slint
 msgid "{n} older unread message is only on the server."
 msgid_plural "{n} older unread messages are only on the server."
-msgstr[0] "另有 {n} 封较旧的未读邮件仅存在于服务器上。"
+msgstr[0] "{n} 封较早的未读邮件仅在服务器上。"
 
 #: ui/views/mail-list-pane.slint
 msgid "Change mail history"
@@ -14308,12 +13964,12 @@ msgstr "无法搜索 {}：{}"
 #: ui/views/mail-list-pane.slint
 msgid "Couldn't search {n} account."
 msgid_plural "Couldn't search {n} accounts."
-msgstr[0] "无法搜索 {n} 个账户。"
+msgstr[0] "无法搜索 {n} 个帐户。"
 
 #: ui/views/mail-list-pane.slint
 msgid "Found {n} more on the server."
 msgid_plural "Found {n} more on the server."
-msgstr[0] "在服务器上又找到 {n} 条。"
+msgstr[0] "在服务器上又找到 {n} 封。"
 
 #: ui/views/mail-list-pane.slint
 msgid "Nothing more on the server."
@@ -14433,7 +14089,6 @@ msgstr "取消星标"
 
 #. Read out first for an unread message, as its dot comes first in the row.
 #: ui/views/mail-list-pane.slint
-#, fuzzy
 #| msgid "Unread"
 msgctxt "state of one message"
 msgid "Unread"
@@ -14553,10 +14208,9 @@ msgstr "可能已发出。请先检查“已发送”。"
 
 #. The send is tried again later. {} says why it hasn't gone out yet.
 #: ui/views/mail-reading-pane.slint
-#, fuzzy
 #| msgid "Not sent: {}"
 msgid "Not sent yet: {}"
-msgstr "未发送：{}"
+msgstr "尚未发送：{}"
 
 #: ui/views/mail-reading-pane.slint
 msgid "Not sent: {}"
@@ -14639,10 +14293,9 @@ msgid "Remind me if no reply…"
 msgstr "无人回复时提醒我…"
 
 #: ui/views/mail-reading-pane.slint
-#, fuzzy
 #| msgid "Create rule…"
 msgid "Create event…"
-msgstr "创建规则…"
+msgstr "创建日程…"
 
 #: ui/views/mail-reading-pane.slint
 msgid "Unsubscribe…"
@@ -14778,16 +14431,14 @@ msgstr "保存…"
 
 #. A picture in the message, opened or saved like an attachment.
 #: ui/views/mail-reading-pane.slint
-#, fuzzy
 #| msgid "Open message"
 msgid "Open image"
-msgstr "打开邮件"
+msgstr "打开图片"
 
 #: ui/views/mail-reading-pane.slint
-#, fuzzy
 #| msgid "Remove image"
 msgid "Save image"
-msgstr "移除图片"
+msgstr "保存图片"
 
 #: ui/views/mail-reading-pane.slint
 msgid "Copy selected text"
@@ -14920,12 +14571,14 @@ msgstr "使用 JMAP 收发和同步邮件。"
 
 #: ui/views/onboarding-view.slint
 msgid ""
-"Connect to your organization's Exchange Server through Exchange Web Services."
-msgstr ""
+"Connect to your organization's Exchange Server through Exchange Web "
+"Services."
+msgstr "通过 Exchange Web Services 连接到您组织的 Exchange 服务器。"
 
 #: ui/views/onboarding-view.slint
 msgid ""
-"Connect using POP3 and SMTP. Mail is downloaded to this device and kept here."
+"Connect using POP3 and SMTP. Mail is downloaded to this device and kept "
+"here."
 msgstr "使用 POP3 和 SMTP 连接。邮件会下载到此设备并保留在此。"
 
 #: ui/views/onboarding-view.slint
@@ -14945,10 +14598,10 @@ msgid "Leave blank to discover /.well-known/jmap from your email domain."
 msgstr "留空则从您的邮件域名自动发现 /.well-known/jmap。"
 
 #: ui/views/onboarding-view.slint
-#, fuzzy
-#| msgid "Leave blank to discover /.well-known/jmap from your email domain."
+#| msgid ""
+#| "Leave blank to discover /.well-known/jmap from your email domain."
 msgid "Leave blank to find it with Autodiscover from your email domain."
-msgstr "留空则从您的邮件域名自动发现 /.well-known/jmap。"
+msgstr "留空以通过电子邮件域名使用自动发现查找。"
 
 #: ui/window-chrome.slint
 msgid "Restore"
@@ -14970,11 +14623,10 @@ msgstr "还原"
 #~ msgstr "未登录"
 
 #~ msgid ""
-#~ "A Flectar account is only needed for business email. Flectar Mail Sync "
-#~ "works without one. Learn more at flectar.com/mail."
+#~ "A Flectar account is only needed for business email. Flectar Mail Sync works"
+#~ " without one. Learn more at flectar.com/mail."
 #~ msgstr ""
-#~ "只有商务邮箱才需要 Flectar 账户。Flectar Mail Sync 无需账户即可使用。详情"
-#~ "请见 flectar.com/mail。"
+#~ "只有商务邮箱才需要 Flectar 账户。Flectar Mail Sync 无需账户即可使用。详情请见 flectar.com/mail。"
 
 #~ msgid "Sign in with Flectar"
 #~ msgstr "使用 Flectar 登录"
@@ -14988,8 +14640,7 @@ msgstr "还原"
 #~ msgid "Mailboxes on your own domain"
 #~ msgstr "您自有域名上的邮箱"
 
-#~ msgid ""
-#~ "Professional addresses such as you@yourcompany.com, hosted by Flectar."
+#~ msgid "Professional addresses such as you@yourcompany.com, hosted by Flectar."
 #~ msgstr "由 Flectar 托管的专业地址，例如 you@yourcompany.com。"
 
 #~ msgid "Connect a domain you already own"
@@ -15065,11 +14716,9 @@ msgstr "还原"
 #~ msgstr "Google Android 客户端 ID"
 
 #~ msgid ""
-#~ "Create an Android client in Google Cloud for the package {} with this "
-#~ "app’s signing certificate, and enable the Gmail API."
-#~ msgstr ""
-#~ "请在 Google Cloud 中为该应用包 {} 及其签名证书创建 Android 客户端，并启用 "
-#~ "Gmail API。"
+#~ "Create an Android client in Google Cloud for the package {} with this app’s "
+#~ "signing certificate, and enable the Gmail API."
+#~ msgstr "请在 Google Cloud 中为该应用包 {} 及其签名证书创建 Android 客户端，并启用 Gmail API。"
 
 #~ msgid "Show fewer labels"
 #~ msgstr "显示更少标签"
@@ -15083,8 +14732,7 @@ msgstr "还原"
 #~ msgid "Disabled by default; Quit from the tray menu stops the app."
 #~ msgstr "默认关闭；从托盘菜单选择“退出”可停止应用。"
 
-#~ msgid ""
-#~ "Disabled by default; open Flectar Mail again to bring its window back."
+#~ msgid "Disabled by default; open Flectar Mail again to bring its window back."
 #~ msgstr "默认关闭；重新打开 Flectar Mail 即可恢复窗口。"
 
 #~ msgid "Opens Flectar Mail when you sign in."
@@ -15105,16 +14753,13 @@ msgstr "还原"
 #~ msgid "STORAGE SPACE"
 #~ msgstr "存储空间"
 
-#~ msgid ""
-#~ "Sender identities, signatures, composing, OpenPGP & automatic replies"
+#~ msgid "Sender identities, signatures, composing, OpenPGP & automatic replies"
 #~ msgstr "发件人身份、签名、撰写、OpenPGP 与自动回复"
 
 #~ msgid ""
-#~ "Choose an account to manage its sender identity, signature, how its "
-#~ "messages are written, message protection and automatic replies."
-#~ msgstr ""
-#~ "请选择一个账户，以管理其发件人身份、签名、邮件撰写方式、邮件保护和自动回"
-#~ "复。"
+#~ "Choose an account to manage its sender identity, signature, how its messages"
+#~ " are written, message protection and automatic replies."
+#~ msgstr "请选择一个账户，以管理其发件人身份、签名、邮件撰写方式、邮件保护和自动回复。"
 
 #~ msgid "View original plain text"
 #~ msgstr "查看原始纯文本"
@@ -15137,22 +14782,19 @@ msgstr "还原"
 #~ msgstr "您的其他设备会立即登录您的账户。"
 
 #~ msgid ""
-#~ "The outgoing server sends mail without signing in, which Flectar Mail "
-#~ "does not support."
+#~ "The outgoing server sends mail without signing in, which Flectar Mail does "
+#~ "not support."
 #~ msgstr "发件服务器无需登录即可发送邮件，Flectar Mail 不支持这种方式。"
 
 #~ msgid ""
-#~ "The outgoing server signs in as {}. Flectar Mail uses one sign-in for "
-#~ "both servers."
-#~ msgstr ""
-#~ "发件服务器以 {} 身份登录。Flectar Mail 对两个服务器使用同一登录信息。"
+#~ "The outgoing server signs in as {}. Flectar Mail uses one sign-in for both "
+#~ "servers."
+#~ msgstr "发件服务器以 {} 身份登录。Flectar Mail 对两个服务器使用同一登录信息。"
 
 #~ msgid ""
-#~ "Sign in on a new phone or computer and your accounts, calendars, "
-#~ "contacts, and preferences are ready without setting them up again."
-#~ msgstr ""
-#~ "在新手机或计算机上登录，您的账户、日历、联系人及偏好设置无需再次设置即可准"
-#~ "备就绪。"
+#~ "Sign in on a new phone or computer and your accounts, calendars, contacts, "
+#~ "and preferences are ready without setting them up again."
+#~ msgstr "在新手机或计算机上登录，您的账户、日历、联系人及偏好设置无需再次设置即可准备就绪。"
 
 #~ msgid "Calendar and contact connections"
 #~ msgstr "日历与联系人连接"
@@ -15184,9 +14826,7 @@ msgstr "还原"
 #~ msgid ""
 #~ "Plain text works in every email client. You can format the inserted "
 #~ "signature in the composer."
-#~ msgstr ""
-#~ "纯文本可在所有邮件客户端中正常显示。插入签名后，您可以在邮件编辑器中设置其"
-#~ "格式。"
+#~ msgstr "纯文本可在所有邮件客户端中正常显示。插入签名后，您可以在邮件编辑器中设置其格式。"
 
 #~ msgid "Reload mail"
 #~ msgstr "重新加载邮件"
