@@ -1065,20 +1065,18 @@ pub(super) fn register_settings_preference_callbacks(
     let state_for_completed = Rc::clone(state);
     let runtime_for_completed = runtime.clone();
     app.on_save_show_completed_tasks(move |enabled| {
-        let Some(app) = app_weak.upgrade() else {
-            return;
-        };
         let Some(core) = state_for_completed.borrow().core.clone() else {
             return;
         };
-        match runtime_for_completed.block_on(core.set_show_completed_tasks(enabled)) {
-            Ok(()) => app.set_sync_status(UiMessage::plain(
-                "Calendar preference saved. It takes effect when the calendar next refreshes.",
-            )),
-            Err(error) => app.set_sync_status(UiMessage::detail(
-                "Could not save the calendar preference: {}",
-                error,
-            )),
+        // The switch itself shows the new state; use an already-catalogued
+        // message only on failure so no new UiMessage key is needed.
+        if let Err(error) = runtime_for_completed.block_on(core.set_show_completed_tasks(enabled)) {
+            if let Some(app) = app_weak.upgrade() {
+                app.set_sync_status(UiMessage::detail(
+                    "Could not update calendar sync: {}",
+                    error,
+                ));
+            }
         }
     });
 
