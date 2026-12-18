@@ -9837,7 +9837,7 @@ fn replace_model_rows<T: Clone + 'static>(model: &slint::ModelRc<T>, values: Vec
     let len = model.row_count();
     for (index, value) in values.iter().enumerate() {
         if index < len {
-            let _ = model.set_row_data(index, value.clone());
+            model.set_row_data(index, value.clone());
         } else {
             let _ = model.push_row(value.clone());
         }
