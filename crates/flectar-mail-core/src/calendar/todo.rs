@@ -171,10 +171,10 @@ pub fn parse_vtodos(text: &str) -> Vec<VTodo> {
             }
             "BEGIN" if current.is_some() => nested += 1,
             "END" if value.eq_ignore_ascii_case("VALARM") && current.is_some() => {
-                if let (Some(todo), Some(mins)) = (current.as_mut(), alarm_minutes.take()) {
-                    if !todo.reminders.contains(&mins) {
-                        todo.reminders.push(mins);
-                    }
+                if let (Some(todo), Some(mins)) = (current.as_mut(), alarm_minutes.take())
+                    && !todo.reminders.contains(&mins)
+                {
+                    todo.reminders.push(mins);
                 }
                 in_alarm = false;
                 nested = nested.saturating_sub(1);
