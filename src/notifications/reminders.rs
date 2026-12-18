@@ -160,7 +160,7 @@ pub(super) fn spawn_task_reminders(
                                     starts_at: now_ms(),
                                 }),
                             },
-                            actions: vec![(super::Act::Dismiss, words.dismiss.clone())],
+                            actions: vec![(super::Act::Dismiss, "关闭".to_string())],
                         };
                         let _ = host.show(vec![alert]).await;
                     }
