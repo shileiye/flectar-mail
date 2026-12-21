@@ -21,7 +21,7 @@ import { MessageColors } from "../message-colors.slint";
 import { MailAdvancedFields, MailPorts, MailSecurityFields, TrustedCertificateFields } from "../components/mail-security-fields.slint";
 import { OAuthBrowserHelp } from "../components/oauth-browser-help.slint";
 import { OAuthSetupDialog } from "oauth-setup-dialog.slint";
-import { HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
+import { AboutSlint, HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
 import { AccountProblem, AccountRow, CalendarConnectionRow, MailProfileRow, ProfileMemberRow, StorageUsageRow } from "../models.slint";
 import { AccountCalendars } from "../components/account-calendars.slint";
 import { InviteDeviceDialog, JoinDeviceDialog, RecoveryWordsDialog, RedeemCodeDialog, SyncSettingsPage, SyncUi } from "../device-sync.slint";
@@ -4129,7 +4129,11 @@ export component SettingsDialog inherits Rectangle {
                                                 compact: root.compact;
                                                 title: @tr("Mail history");
                                                 compact-description-height: 51px;
-                                                description: account.mail_history == "all"
+                                                // A server that announces EXPIRE 0 doesn't let mail stay,
+                                                // so the history can't apply (#1282).
+                                                description: drop-target.has-server-copies && account.server_keeps_mail_days == 0
+                                                    ? @tr("This server doesn't allow leaving mail there, so all of it is downloaded.")
+                                                    : account.mail_history == "all"
                                                     ? @tr("Download the full mailbox. Large accounts can take considerable time and storage.")
                                                     : @tr("How far back to download. Mail already stored on this device is kept.");
                                                 choices: root.mail-history-options;
@@ -5332,6 +5336,11 @@ export component SettingsDialog inherits Rectangle {
                                         muted-text: root.faint-text;
                                         hover-background: root.accent-soft;
                                         clicked => { root.open-link("https://github.com/flectar/mail/graphs/contributors"); }
+                                    }
+                                    // Slint's own credit, which its Royalty-free license asks
+                                    // for in an About screen.
+                                    AboutSlint {
+                                        height: self.min-height;
                                     }
                                 }
                             }
