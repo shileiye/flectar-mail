@@ -17171,6 +17171,73 @@ msgstr "Cómo obtener una contraseña de aplicación"
 msgid "Google app password"
 msgstr "Contraseña de aplicación de Google"
 
+msgid ""
+"Only work or school Outlook accounts and JMAP accounts open shared "
+"mailboxes."
+msgstr ""
+"Solo las cuentas de Outlook de trabajo o educativas y las cuentas JMAP abren"
+" buzones compartidos."
+
+msgid ""
+"The server doesn't share a mailbox at {} with {}. Check the address, or ask "
+"the server's administrator to share it."
+msgstr ""
+"El servidor no comparte un buzón en {} con {}. Comprueba la dirección o pide"
+" al administrador del servidor que lo comparta."
+
+msgid ""
+"The server doesn't share a mailbox at {} with this account. It shares {}."
+msgstr "El servidor no comparte un buzón en {} con esta cuenta. Comparte {}."
+
+msgid ""
+"The server shares {} with this account but doesn't let it send from that "
+"mailbox. Ask the server's administrator to allow sending from it."
+msgstr ""
+"El servidor comparte {} con esta cuenta pero no le permite enviar desde ese "
+"buzón. Pide al administrador del servidor que permita enviar desde él."
+
+msgctxt "an attached file's format, such as PDF, then its size"
+msgid "{0} · {1}"
+msgstr "{0} · {1}"
+
+msgctxt "an attached file without an extension, in capitals like PDF"
+msgid "FILE"
+msgstr "ARCHIVO"
+
+msgid "{n} file · {0}"
+msgid_plural "{n} files · {0}"
+msgstr[0] "{n} archivo · {0}"
+msgstr[1] "{n} archivos · {0}"
+
+msgid "This look couldn't start. Install Flectar Mail again to repair it."
+msgstr ""
+"No se pudo iniciar este aspecto. Vuelve a instalar Flectar Mail para "
+"repararlo."
+
+msgid ""
+"Flectar Mail didn't finish starting in the {} look last time. Choose it "
+"again to retry."
+msgstr ""
+"Flectar Mail no terminó de iniciarse con el aspecto {} la última vez. "
+"Elígelo de nuevo para intentarlo otra vez."
+
+msgid "Windows shows the app in the style of Windows 11."
+msgstr "Windows muestra la aplicación con el estilo de Windows 11."
+
+msgid "Material shows the app in the style of Android."
+msgstr "Material muestra la aplicación con el estilo de Android."
+
+msgid "Apple shows the app in the style of macOS and iOS."
+msgstr "Apple muestra la aplicación con el estilo de macOS e iOS."
+
+msgid ""
+"Type the address your server shares the mailbox under, such as a team's. The"
+" server must let this account change it and send from it."
+msgstr ""
+"Escribe la dirección con la que tu servidor comparte el buzón, por ejemplo "
+"la de un equipo. El servidor debe permitir a esta cuenta modificarla y "
+"enviar desde ella."
+
 #~ msgid "Coming soon"
 #~ msgstr "Próximamente"
 
