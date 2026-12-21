@@ -36,9 +36,7 @@ fn repair_skipped_upstream_schema(conn: &Connection) -> Result<()> {
         )?;
     }
     if !has_column(conn, "calendar_events", "switched_to")? {
-        conn.execute_batch(
-            "ALTER TABLE calendar_events ADD COLUMN switched_to INTEGER;",
-        )?;
+        conn.execute_batch("ALTER TABLE calendar_events ADD COLUMN switched_to INTEGER;")?;
     }
     conn.execute_batch(
         "CREATE TABLE IF NOT EXISTS jmap_calendars (
