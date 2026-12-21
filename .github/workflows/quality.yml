@@ -245,7 +245,7 @@ jobs:
           fi
           docker logout ghcr.io > /dev/null || true
           if [ "$pulled" = false ]; then
-            if [ "$SYNC_SERVER_OPTIONAL" = true ]; then
+            if [ "$FORK_PULL_REQUEST" = true ]; then
               echo "::warning::A fork can't pull the Flectar Mail Sync server image; the end-to-end sync tests skip."
             else
               echo "::error::The Flectar Mail Sync server image can't be pulled, so the end-to-end sync tests can't run."
