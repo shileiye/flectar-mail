@@ -20,7 +20,18 @@ android {
             .orElse("0.1.0").get()
     }
 
+    // Without these, AGP compiles for Java 8, which javac 21 calls obsolete.
+    // The release jobs run on JDK 21, so a toolchain would need a JDK 17
+    // installed or downloaded as well.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
     sourceSets["main"].jniLibs.srcDir(repositoryAndroidTarget.dir("gradle-jni"))
+    // Rust embeds Slint's input view in its own DEX. Compile the same source
+    // in the test APK so we can exercise its InputConnection without an account.
+    sourceSets["androidTest"].java.srcDir("../../../../crates/i-slint-backend-android-activity/java")
     sourceSets["main"].res.srcDir(layout.buildDirectory.dir("generated/flectar-res"))
     sourceSets["main"].assets.srcDirs(
         "../../assets",
@@ -41,6 +52,17 @@ android {
                 keyPassword = providers.environmentVariable("FLECTAR_ANDROID_KEY_PASSWORD").get()
             }
         }
+    }
+
+    // Lint fails the build on errors. The baseline only keeps the existing
+    // warnings out of the report.
+    // https://developer.android.com/studio/write/lint#snapshot
+    lint {
+        baseline = file("lint-baseline.xml")
+        abortOnError = true
+        // Their messages name the newest versions, so a baseline can't hold
+        // them. Keeping versions current is left to dependency updates.
+        disable += setOf("GradleDependency", "AndroidGradlePluginVersion")
     }
 
     buildTypes {

@@ -326,7 +326,7 @@ mod tests {
     use crate::db::testutil;
 
     fn db() -> rusqlite::Connection {
-        // Applies the standalone calendar schema, including calendar_016_tasks.
+        // Applies the standalone calendar schema, including calendar_020_tasks.
         let c = testutil::calendar_conn();
         // A calendar must belong to a connection of the same account (trigger
         // calendar_connection_account_insert). Calendar 5 is the target of the

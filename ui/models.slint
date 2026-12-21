@@ -318,6 +318,13 @@ export struct MessageDetails {
     to: [string],
     cc: [string],
     date: string,
+    // Where Reply sends an answer, when the header shows it (#1111): each
+    // address as the details list it, and the addresses on one line.
+    reply_to: [string],
+    reply_to_addresses: string,
+    // Replies leave the sender's organization and nothing verifies the
+    // sender, so the line warns.
+    reply_to_warning: bool,
 }
 
 // Email HTML is rasterized into bounded vertical tiles. Coordinates are
@@ -385,6 +392,27 @@ export struct CalendarConnectionRow {
     enabled: bool,
     // "needs_reauth", "offline" or an error message; empty while it syncs.
     error: string,
+    // A CalDAV server syncing the calendars the account's JMAP server offers,
+    // which Settings offers to switch from.
+    switches_to_jmap: bool,
+}
+
+// A server certificate an account accepts although it is issued for other
+// names (#891), as the account's form shows and saves it.
+export struct CertificateExceptionRow {
+    host: string,
+    port: int,
+    // SHA-256 of the certificate, lowercase hex.
+    sha256: string,
+    // What the certificate says, as the core stores it: its DNS names
+    // joined by ", ", its organization and its issuer.
+    names: string,
+    organization: string,
+    issuer: string,
+    // When it expires, in seconds since 1970 as the core stores it, and as
+    // a date to show.
+    not-after: string,
+    expires: string,
 }
 
 export struct AccountRow {
@@ -426,9 +454,13 @@ export struct AccountRow {
     jmap_url: string,
     // An Exchange account's Exchange Web Services address.
     ews_url: string,
+    // An Exchange account that signs in through its organization's sign-in
+    // page (#809), which Reconnect opens again, rather than with a password.
+    organization_sign_in: bool,
     incoming_security: string,
     smtp_security: string,
     trusted_certificate_pem: string,
+    certificate_exceptions: [CertificateExceptionRow],
     incoming_host: string,
     incoming_port: string,
     smtp_host: string,
@@ -450,7 +482,8 @@ export struct AccountRow {
     // every account check, "1", "5", "15", "30" or "60" minutes, or
     // "manual" only when asked.
     check_interval: string,
-    // IMAP and JMAP: the server tells of new mail as it arrives.
+    // IMAP, JMAP, Gmail and Exchange: the server tells of new mail as it
+    // arrives.
     push: bool,
     // IMAP, POP3 and JMAP: how long to wait for the account's servers, in
     // seconds, as "30", "60", "120" or "300".
@@ -471,6 +504,8 @@ export struct AccountRow {
     // The connection is the Gmail account's Google Contacts, signed in with
     // its Google sign-in rather than a CardDAV app password.
     carddav_google: bool,
+    // This account can connect, or has already connected, Outlook contacts.
+    outlook_contacts: bool,
     carddav_enabled: bool,
     carddav_status: string,
     carddav_url: string,
@@ -808,6 +843,8 @@ export global EmailReader {
     pure callback link-at(float, float) -> string;
     // What the link at a point shows.
     pure callback link-text-at(float, float) -> string;
+    // Whether text is drawn at a point, rather than an image or empty space.
+    pure callback text-at(float, float) -> bool;
     // A link's address as its tooltip and menus show it, which is how to
     // read it: its site last whole, a site's name that could pass for
     // another in ASCII, and no user name or password (#257).

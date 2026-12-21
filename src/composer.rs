@@ -502,6 +502,30 @@ pub(super) fn accounts_changed(app: &AppWindow) {
     });
 }
 
+/// The composers that wait for one of the sends `action_ids` close, and the
+/// main window follows the messages instead. Returns each send and its draft.
+pub(super) fn hand_over_sends(action_ids: &[i64]) -> Vec<(i64, i64)> {
+    with_composers(|composers| {
+        let sessions = composers.sessions.borrow().clone();
+        sessions
+            .iter()
+            .filter_map(|session| {
+                let action_id = session.send_action.get()?;
+                let draft_id = session.intent.borrow().draft_id?;
+                action_ids.contains(&action_id).then(|| {
+                    session.send_action.set(None);
+                    if let Some(host) = session.host() {
+                        host.ui().set_sending(false);
+                    }
+                    session.dispose();
+                    (action_id, draft_id)
+                })
+            })
+            .collect()
+    })
+    .unwrap_or_default()
+}
+
 /// Open the draft `draft_id` again, as when its sending was taken back.
 pub(super) fn reopen_draft(draft_id: i64) {
     with_composers(|composers| {
@@ -614,7 +638,7 @@ pub(super) fn main_window_suspended(suspended: bool) {
                 continue;
             };
             if suspended {
-                host.ui().set_editor_tiles(ModelRc::default());
+                release_tiles(&host.ui().get_editor_tiles());
                 session.editor.borrow_mut().release();
                 // A hidden window keeps no quoted pixels either.
                 session.render_quote(&host);
@@ -623,6 +647,16 @@ pub(super) fn main_window_suspended(suspended: bool) {
             }
         }
     });
+}
+
+/// Give back the tiles of a composer that stops showing them. The model is
+/// emptied in place: a hidden or minimized window lays nothing out, and until
+/// its next layout Slint keeps the rows of a model that was only replaced,
+/// and with them the pixels of their images.
+fn release_tiles(tiles: &ModelRc<ComposeEditorTile>) {
+    if let Some(rows) = tiles.as_any().downcast_ref::<VecModel<ComposeEditorTile>>() {
+        rows.clear();
+    }
 }
 
 #[cfg(desktop)]
@@ -635,11 +669,19 @@ fn new_window(app: &AppWindow) -> Option<Host> {
         }
     };
     copy_appearance(app, &window);
+    // Menus show their keys as this platform names them.
+    window
+        .global::<crate::KeyboardKeys>()
+        .on_chord(crate::keyboard_keys::chord);
     #[cfg(system_symbols)]
     crate::look::apple::show(&window);
     crate::date_fields_ui::install(&window, crate::date_format::current);
     crate::date_fields_ui::set_today(&window, chrono::Local::now().date_naive());
     crate::installed_fonts::connect(&window);
+    // The toolbar's More tools names keys as the platform does.
+    window
+        .global::<KeyboardKeys>()
+        .on_chord(crate::keyboard_keys::chord);
     // At the size the last message's window had (#254).
     crate::window_places::restore(crate::window_places::Kind::Composer, &window);
     window.set_attachment_picker_supported(app.get_document_apis_supported());
@@ -690,6 +732,15 @@ pub(super) fn services_changed() {
     });
 }
 
+/// Opens the message `ui` holds, which focuses where it is written and lays
+/// the editor out. Putting a minimized message away and opening another in
+/// one go leaves `open` true throughout, so the count of openings is what
+/// the composer goes by.
+fn open_composer(ui: &ComposerUi<'_>) {
+    ui.set_openings(ui.get_openings().wrapping_add(1));
+    ui.set_open(true);
+}
+
 /// Everything a composer shows, for a message moving to another window.
 fn copy_composer(from: &ComposerUi<'_>, to: &ComposerUi<'_>) {
     to.set_mode(from.get_mode());
@@ -732,6 +783,9 @@ fn copy_composer(from: &ComposerUi<'_>, to: &ComposerUi<'_>) {
     to.set_active_size(from.get_active_size());
     to.set_active_family(from.get_active_family());
     to.set_active_align(from.get_active_align());
+    to.set_active_list(from.get_active_list());
+    to.set_active_indent(from.get_active_indent());
+    to.set_active_heading(from.get_active_heading());
     to.set_active_image_size(from.get_active_image_size());
     to.set_active_image_alt(from.get_active_image_alt());
     to.set_active_image_width(from.get_active_image_width());
@@ -1519,6 +1573,9 @@ impl Composers {
             .find(|session| session.send_action.get() == Some(update.action_id))
             .cloned()
         else {
+            // A permission request may have transferred this composer to
+            // the main window. Reuse its original delivery monitor.
+            crate::undo::handed_over_finished(update.action_id, update.result);
             return;
         };
         let Some(app) = self.app.upgrade() else {
@@ -1662,7 +1719,7 @@ impl ComposeSession {
             .filter(|_| ui.get_quote_expanded() && !view.suspended)
         else {
             if self.quote_renderer.borrow_mut().take().is_some() {
-                ui.set_quote_tiles(ModelRc::default());
+                release_tiles(&ui.get_quote_tiles());
             }
             return;
         };
@@ -1863,7 +1920,7 @@ impl ComposeSession {
         ui.set_minimized(false);
         ui.set_maximized(false);
         // Opening last focuses the first field and lays the editor out.
-        ui.set_open(true);
+        open_composer(&ui);
         self.apply_document(&host);
     }
 
@@ -1909,7 +1966,7 @@ impl ComposeSession {
         // The surfaces draw again at the new window's scale factor.
         self.editor.borrow_mut().reset();
         *self.quote_renderer.borrow_mut() = None;
-        window.ui().set_open(true);
+        open_composer(&window.ui());
         self.apply_document(&window);
     }
 
@@ -1958,7 +2015,7 @@ impl ComposeSession {
         self.connect();
         self.editor.borrow_mut().reset();
         *self.quote_renderer.borrow_mut() = None;
-        main.ui().set_open(true);
+        open_composer(&main.ui());
         self.apply_document(&main);
         main.ui().set_notice(
             UiMessage::plain("Could not open the message in its own window."),
@@ -2076,7 +2133,7 @@ impl ComposeSession {
         }
         window.set_render_suspended(minimized);
         if minimized {
-            host.ui().set_editor_tiles(ModelRc::default());
+            release_tiles(&host.ui().get_editor_tiles());
             self.editor.borrow_mut().release();
             self.render_quote(&host);
         } else if host.ui().get_open() {
@@ -3781,12 +3838,8 @@ impl ComposeSession {
         for path in paths {
             // Plain text holds no pictures, so they're attached.
             let image = (is_image_name(&path) && !self.plain_text.get())
-                .then(|| std::fs::metadata(&path).ok())
+                .then(|| read_image_file(&path, self.remaining_image_budget()))
                 .flatten()
-                .filter(|metadata| {
-                    metadata.is_file() && metadata.len() <= MAX_COMPOSE_ATTACHMENT_BYTES
-                })
-                .and_then(|_| std::fs::read(&path).ok())
                 .and_then(|bytes| crate::rich_compose::InlineImage::from_file_bytes(bytes, ""));
             match image {
                 Some(image) => {
@@ -3855,10 +3908,7 @@ impl ComposeSession {
             };
             for document in documents {
                 let name = document.name().unwrap_or_default();
-                let image = std::fs::metadata(document.path())
-                    .ok()
-                    .filter(|metadata| metadata.len() <= MAX_COMPOSE_ATTACHMENT_BYTES)
-                    .and_then(|_| std::fs::read(document.path()).ok())
+                let image = read_image_file(document.path(), session.remaining_image_budget())
                     .map(|bytes| crate::rich_compose::InlineImage::from_file_bytes(bytes, ""));
                 match image {
                     Some(Some(image)) => {
@@ -3882,25 +3932,25 @@ impl ComposeSession {
         });
     }
 
+    /// How many more bytes of pictures and attachments the message can carry.
+    fn remaining_image_budget(&self) -> u64 {
+        let files = self
+            .files
+            .borrow()
+            .iter()
+            .map(|file| file.size)
+            .sum::<u64>();
+        MAX_COMPOSE_ATTACHMENT_BYTES
+            .saturating_sub(files.saturating_add(self.photos.image_bytes(&self.document.borrow())))
+    }
+
     /// Puts an image in the text at the caret, unless it would take the message's images and
     /// attachments past what a message carries. Returns whether it went in.
     fn insert_image(&self, image: crate::rich_compose::InlineImage) -> bool {
         let Some(host) = self.host() else {
             return false;
         };
-        let fits = {
-            let files = self
-                .files
-                .borrow()
-                .iter()
-                .map(|file| file.size)
-                .sum::<u64>();
-            files
-                .saturating_add(self.photos.image_bytes(&self.document.borrow()))
-                .saturating_add(image.data.len() as u64)
-                <= MAX_COMPOSE_ATTACHMENT_BYTES
-        };
-        if !fits {
+        if image.data.len() as u64 > self.remaining_image_budget() {
             host.ui().set_notice(
                 UiMessage::plain("Images and attachments can take up to 25 MB in all."),
                 true,
@@ -4796,7 +4846,8 @@ impl ComposeSession {
         names.extend(signatures.iter().map(|s| SharedString::from(&s.name)));
         preferences.set_composer_signature_names(ModelRc::new(VecModel::from(names)));
         *self.signatures.borrow_mut() = signatures.clone();
-        self.signature_separator.set(config.settings.signature_separator);
+        self.signature_separator
+            .set(config.settings.signature_separator);
         preferences.set_composer_security(
             account_mail_preferences::security_state(&config.settings.security).into(),
         );
@@ -5139,6 +5190,28 @@ struct NewAttachment {
     path: PathBuf,
     filename: Option<String>,
     import: Option<documents::ImportedDocument>,
+}
+
+/// Reads the picture at `path` into memory only when it is a regular file whose size, and
+/// the bytes actually read, fit in the message's remaining `max_bytes`. A pipe or a device
+/// does not make the app wait.
+fn read_image_file(path: &std::path::Path, max_bytes: u64) -> Option<Vec<u8>> {
+    use std::io::Read;
+    #[cfg(unix)]
+    use std::os::unix::fs::OpenOptionsExt;
+    let mut options = std::fs::OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    options.custom_flags(libc::O_NONBLOCK | libc::O_NOCTTY);
+    let file = options.open(path).ok()?;
+    let metadata = file.metadata().ok()?;
+    if !metadata.is_file() || metadata.len() > max_bytes {
+        return None;
+    }
+    let mut bytes = Vec::with_capacity(metadata.len() as usize);
+    let mut limited = file.take(max_bytes.saturating_add(1));
+    limited.read_to_end(&mut bytes).ok()?;
+    (bytes.len() as u64 <= max_bytes).then_some(bytes)
 }
 
 /// What adding files did, and whether that's an error: none of them went in.
@@ -5610,6 +5683,36 @@ mod tests {
         assert_eq!(main.get_subject(), "Mine");
     }
 
+    #[test]
+    fn inline_images_are_read_only_within_the_remaining_budget() {
+        let files = tempfile::tempdir().unwrap();
+        let image = files.path().join("image.png");
+        std::fs::write(&image, b"data").unwrap();
+        assert_eq!(read_image_file(&image, 4), Some(b"data".to_vec()));
+        assert_eq!(read_image_file(&image, 3), None);
+        assert_eq!(read_image_file(files.path(), 64), None);
+        assert_eq!(read_image_file(&files.path().join("missing"), 64), None);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_pipe_named_like_a_picture_is_not_waited_on() {
+        use std::os::unix::ffi::OsStrExt;
+        let files = tempfile::tempdir().unwrap();
+        let pipe = files.path().join("image.png");
+        let name = std::ffi::CString::new(pipe.as_os_str().as_bytes()).unwrap();
+        // SAFETY: a NUL-terminated path and a mode.
+        assert_eq!(unsafe { libc::mkfifo(name.as_ptr(), 0o600) }, 0);
+        // Opening a pipe with no writer waits for one, so a regression would
+        // hang: fail instead.
+        let (sender, outcome) = std::sync::mpsc::channel();
+        std::thread::spawn(move || sender.send(read_image_file(&pipe, 64)));
+        assert_eq!(
+            outcome.recv_timeout(std::time::Duration::from_secs(10)),
+            Ok(None)
+        );
+    }
+
     #[cfg(desktop)]
     #[test]
     fn files_dropped_with_no_message_open_start_one_with_all_of_them() {
@@ -5812,6 +5915,43 @@ mod tests {
         );
     }
 
+    /// A message opened in place of a minimized one keeps `open` true
+    /// throughout, so the count of openings is what tells the composer to
+    /// focus where it is written (#1134). A minimized message brought back
+    /// up is not counted again.
+    #[test]
+    fn a_message_opened_over_a_minimized_one_is_counted() {
+        let Setup {
+            app,
+            composers,
+            _runtime,
+            _dir,
+        } = setup();
+        let main = app.global::<ComposerUi>();
+
+        app.invoke_open_compose("".into());
+        assert_eq!(main.get_openings(), 1);
+        main.set_minimized(true);
+
+        // A minimized message with nothing in it goes, and a forward opens
+        // in its place.
+        let forward = composers.open(&app).unwrap();
+        forward.show("forward", None);
+        assert!(main.get_open());
+        assert!(!main.get_minimized());
+        assert_eq!(main.get_mode(), "forward");
+        assert_eq!(main.get_openings(), 2);
+
+        // One with something in it goes to Drafts first. Saving can't here,
+        // so it comes back up as it was instead.
+        main.set_subject("Plans".into());
+        main.set_minimized(true);
+        assert!(composers.open(&app).is_none());
+        assert!(!main.get_minimized());
+        assert_eq!(main.get_subject(), "Plans");
+        assert_eq!(main.get_openings(), 2);
+    }
+
     #[test]
     fn a_message_pops_out_into_its_own_window_and_frees_the_main_one() {
         let Setup {
@@ -5825,6 +5965,7 @@ mod tests {
         // A new message opens in the main window, which offers to pop it out.
         app.invoke_open_compose("first@example.com".into());
         assert!(main.get_open());
+        assert_eq!(main.get_openings(), 1, "a message that opens is counted once");
         assert!(main.get_can_pop_out());
         assert_eq!(open_windows(), 0);
         main.set_subject("Plans".into());
@@ -5839,6 +5980,11 @@ mod tests {
         let popped = first.host().unwrap();
         assert!(matches!(popped, HostRef::Window(_)));
         assert!(popped.ui().get_open());
+        assert_eq!(
+            popped.ui().get_openings(),
+            1,
+            "popping out opens it once in its window"
+        );
         assert!(!popped.ui().get_can_pop_out());
         assert_eq!(popped.ui().get_to(), "first@example.com");
         assert_eq!(popped.ui().get_subject(), "Plans");
@@ -5857,6 +6003,7 @@ mod tests {
         // Another message opens in the main window and pops out beside it.
         app.invoke_open_compose("".into());
         assert!(main.get_open());
+        assert_eq!(main.get_openings(), 2);
         main.invoke_pop_out();
         assert_eq!(open_windows(), 2);
         let sessions = composers.sessions.borrow().clone();
@@ -6092,6 +6239,47 @@ mod tests {
         assert_eq!(ui.get_quote(), "reply");
         assert_eq!(ui.get_quote_left_out(), "");
         assert_eq!(session.quote.borrow().as_ref(), Some(&original()));
+    }
+
+    /// A window out of sight lays nothing out, and Slint keeps the rows of a
+    /// model that was only replaced until the next layout. So the models the
+    /// rows were made from are the ones emptied.
+    #[test]
+    fn a_composer_out_of_sight_gives_its_tiles_back_at_once() {
+        let Setup {
+            app,
+            composers,
+            _runtime,
+            _dir,
+        } = setup();
+        app.invoke_open_compose("".into());
+        let session = composers.in_app().unwrap();
+        let host = session.host().unwrap();
+        let ui = host.ui();
+        ui.set_editor_width(600.0);
+        ui.set_editor_viewport_height(400.0);
+        let forward =
+            ComposeQuote::forward(&["Forwarded".to_owned()], "Hello", Some("<p>Hello</p>"));
+        session.set_quote(&ui, Some(forward));
+        session.layout_changed();
+        ui.set_editor_tiles(ModelRc::new(VecModel::from(vec![ComposeEditorTile {
+            image: Default::default(),
+            y: 0.0,
+            height: 20.0,
+        }])));
+        let editor = ui.get_editor_tiles();
+        let quote = ui.get_quote_tiles();
+        assert!(quote.row_count() > 0);
+
+        app.set_render_suspended(true);
+        main_window_suspended(true);
+        assert_eq!(editor.row_count(), 0);
+        assert_eq!(quote.row_count(), 0);
+
+        // Back in sight, the original is drawn again.
+        app.set_render_suspended(false);
+        main_window_suspended(false);
+        assert!(ui.get_quote_tiles().row_count() > 0);
     }
 
     #[test]

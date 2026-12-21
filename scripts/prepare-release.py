@@ -86,7 +86,28 @@ def prepare(source: Path, destination: Path, version: str, repository: str, date
     (destination / "SHA256SUMS").write_text("".join(checksums), encoding="utf-8")
 
 
-def release_notes(version: str) -> str:
+# What each macOS artifact's macos-signing.txt may say: package-macos.sh's
+# ad-hoc build, or sign-macos-release.sh's Developer ID signed and notarized one.
+MACOS_SIGNING = ("ad-hoc", "developer-id")
+
+
+def macos_signing(source: Path) -> str:
+    """How both macOS builds were signed; they must agree."""
+    found = set()
+    for artifact in ("flectar-mail-macos-arm64", "flectar-mail-macos-x64"):
+        path = source / artifact / "macos-signing.txt"
+        value = path.read_text(encoding="utf-8").strip() if path.is_file() else ""
+        if value not in MACOS_SIGNING:
+            raise ValueError(f"{artifact}/macos-signing.txt must say one of {', '.join(MACOS_SIGNING)}, not {value!r}")
+        found.add(value)
+    if len(found) != 1:
+        raise ValueError("The macOS builds were signed in different ways: " + ", ".join(sorted(found)))
+    return found.pop()
+
+
+def release_notes(version: str, macos: str) -> str:
+    # Fork change P2: a fork with no Apple runners omits macOS builds and its
+    # release notes describe only the desktop platforms it actually ships.
     skip_macos = os.environ.get("FLECTAR_SKIP_MACOS") == "1"
     android = (
         "An Android arm64 APK (Android 8.0+) is included. "
@@ -96,23 +117,31 @@ def release_notes(version: str) -> str:
         "Android OAuth requires separate registrations tied to the APK signing "
         "identity; desktop keys alone do not enable it.\n"
     )
-    intro = (
-        "Desktop builds for Linux and Windows on x64 and arm64. Linux testers "
-        "can choose AppImage, Debian, RPM, or Flatpak on either architecture."
-        if skip_macos else
-        "Desktop builds for Linux and Windows on x64 and arm64, and macOS Apple "
-        "silicon and Intel. Linux testers can choose AppImage, Debian, RPM, or "
-        "Flatpak on either architecture."
-    )
-    macos_note = (
-        ""
-        if skip_macos else
-        "Windows downloads are unsigned. macOS downloads are ad-hoc signed, "
-        "not Developer ID signed or notarized; OS security prompts are expected. "
-        "macOS requires version 14 or later. Updates are installed manually.\n\n"
-    )
+    if skip_macos:
+        intro = (
+            "Desktop builds for Linux and Windows on x64 and arm64. Linux testers "
+            "can choose AppImage, Debian, RPM, or Flatpak on either architecture.\n\n"
+        )
+        signing = ""
+        macos_requirement = ""
+    else:
+        if macos not in MACOS_SIGNING:
+            raise ValueError(f"Unknown macOS signing: {macos}")
+        signing = (
+            "Windows downloads are unsigned, so Windows security prompts are expected. "
+            "macOS downloads are signed with a Developer ID and notarized by Apple. "
+            if macos == "developer-id" else
+            "Windows downloads are unsigned. macOS downloads are ad-hoc signed, "
+            "not Developer ID signed or notarized; OS security prompts are expected. "
+        )
+        macos_requirement = "macOS requires version 14 or later. Updates are installed manually.\n\n"
+        intro = (
+            "Desktop builds for Linux and Windows on x64 and arm64, and macOS Apple "
+            "silicon and Intel. Linux testers can choose AppImage, Debian, RPM, or "
+            "Flatpak on either architecture.\n\n"
+        )
     return (
-        intro + "\n\n"
+        intro +
         "The Debian packages need Debian 12 or later, or Ubuntu 22.04 or later. "
         f"Install one with `sudo apt install ./flectar-mail-{version}-linux-x64.deb` "
         "(or `-linux-arm64.deb`).\n\n"
@@ -128,7 +157,8 @@ def release_notes(version: str) -> str:
         "Gmail and Outlook sign-in require a bundled OAuth registration or your own "
         "keys in **Sign-in settings** on the welcome screen. IMAP/SMTP and JMAP "
         "do not require Google or Microsoft app keys. Provider policies still apply.\n\n"
-        + macos_note +
+        + signing +
+        macos_requirement +
         "Download the installer for your platform, or use a ZIP for manual "
         "installation. The preview Flatpak is a sideloaded bundle and does not "
         "receive Flathub updates yet; close-to-tray is disabled in that package. "
@@ -147,5 +177,8 @@ def release_notes(version: str) -> str:
 if __name__ == "__main__":
     version = os.environ["RELEASE_VERSION"]
     published = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Checked first, so a mismatch stops the release before anything is staged.
+    # Fork change P2: no Apple artifacts when macOS builds are skipped.
+    macos = "" if os.environ.get("FLECTAR_SKIP_MACOS") == "1" else macos_signing(Path("release-assets"))
     prepare(Path("release-assets"), Path("dist"), version, os.environ["GITHUB_REPOSITORY"], published)
-    Path("release-notes.md").write_text(release_notes(version), encoding="utf-8")
+    Path("release-notes.md").write_text(release_notes(version, macos), encoding="utf-8")

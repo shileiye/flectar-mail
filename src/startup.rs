@@ -143,6 +143,8 @@ impl From<WarmStartMessage> for mail::MailMessage {
             to: String::new(),
             to_people: Vec::new(),
             cc_people: Vec::new(),
+            reply_to_people: Vec::new(),
+            reply_to_line: None,
             label: message.label,
             unread: message.unread,
             starred: message.starred,
@@ -209,6 +211,8 @@ pub(crate) struct WarmStartMailbox {
     pub(crate) detail: String,
     pub(crate) avatar: String,
     pub(crate) is_account: bool,
+    #[serde(default)]
+    pub(crate) spam_trash_overlap: u32,
     pub(crate) count: u32,
 }
 
@@ -240,6 +244,7 @@ impl From<&mail::MailboxEntry> for WarmStartMailbox {
             detail: mailbox.detail.clone(),
             avatar: mailbox.avatar.clone(),
             is_account: mailbox.is_account,
+            spam_trash_overlap: mailbox.spam_trash_overlap,
             count: mailbox.count,
         }
     }
@@ -265,6 +270,7 @@ impl From<WarmStartMailbox> for mail::MailboxEntry {
             detail: mailbox.detail,
             avatar: mailbox.avatar,
             is_account: mailbox.is_account,
+            spam_trash_overlap: mailbox.spam_trash_overlap,
             count: mailbox.count,
         }
     }
@@ -601,6 +607,9 @@ pub(crate) struct StartupSnapshot {
     pub(crate) account_configs: Vec<AccountConfig>,
     pub(crate) local_mail: Option<flectar_mail_core::models::LocalMail>,
     pub(crate) settings: Option<Settings>,
+    /// What a start over of the mail database kept, where the user has not
+    /// been told yet (#948).
+    pub(crate) started_over: Option<flectar_mail_core::start_over::MailKept>,
 }
 
 pub(crate) struct StartupCalendarSnapshot {
@@ -659,6 +668,7 @@ pub(crate) struct PendingCoreUpdates {
     pub(crate) send_uncertain: bool,
     /// A send was tried, so the Scheduled view shows how it went.
     pub(crate) send_tried: bool,
+    pub(crate) send_permissions: Option<Vec<flectar_mail_core::SendPermissionRequest>>,
     /// What became of the latest mail copied or moved to other accounts.
     pub(crate) transfers: Option<TransferReport>,
     /// A sync counted older unread mail only on the server again.
@@ -748,6 +758,9 @@ pub(crate) async fn load_startup_snapshot(
     );
 
     let (accounts, scope, page) = mail.unwrap_or_else(|_| (Vec::new(), Scope::UNIFIED_INBOX, None));
+    // The database says it until the dialog that tells it is closed: the
+    // launch that started over can end before it gets here.
+    let started_over = core.file_core().started_over().await.ok().flatten();
     metrics.emit(
         "startup_queries_loaded",
         serde_json::json!({
@@ -767,6 +780,7 @@ pub(crate) async fn load_startup_snapshot(
         account_configs: configs.unwrap_or_default(),
         local_mail: local_mail.ok().flatten(),
         settings,
+        started_over,
     })
 }
 
@@ -843,6 +857,26 @@ pub(crate) fn spawn_core_event_listener(
     let accounts_changed = core.account_change_notice();
     runtime.spawn(async move {
         use tokio::sync::broadcast::error::RecvError;
+
+        // Subscribe first, then recover requests from before startup. A burst
+        // of events always collapses to the latest durable list.
+        let permissions = async || {
+            if let Some(core) = stores.upgrade() {
+                match core.waiting_send_permissions().await {
+                    Ok(requests) => {
+                        pending
+                            .lock()
+                            .unwrap_or_else(|e| e.into_inner())
+                            .send_permissions = Some(requests)
+                    }
+                    Err(error) => {
+                        tracing::warn!(%error, "could not load waiting Microsoft submissions")
+                    }
+                }
+            }
+        };
+        permissions().await;
+        wake.wake();
 
         // Core events come from database work: sync steps, new and changed
         // mail, actions, calendar and contact pulls. A sync leaves the page
@@ -933,6 +967,10 @@ pub(crate) fn spawn_core_event_listener(
                         .lock()
                         .unwrap_or_else(|poisoned| poisoned.into_inner())
                         .send_tried = true;
+                    true
+                }
+                Ok(CoreEvent::SendPermissionsChanged) => {
+                    permissions().await;
                     true
                 }
                 Ok(CoreEvent::TransfersFinished(report)) => {
@@ -1031,6 +1069,7 @@ pub(crate) fn spawn_core_event_listener(
                     true
                 }
                 Err(RecvError::Lagged(_)) => {
+                    permissions().await;
                     // Settings and accounts may have changed by sync, and
                     // the status it reported is lost: read them again.
                     accounts_changed.note();
@@ -1137,6 +1176,8 @@ pub(crate) fn apply_presentation(app: &AppWindow, settings: &Settings, change: S
     app.global::<MessageColors>()
         .set_preference(settings.message_appearance.as_str().into());
     if change.includes_device_choices() {
+        // A notification can reopen the app before the mail store is ready.
+        app.set_notification_open_in_window(settings.notification_open_in_window);
         app.global::<crate::MotionSettings>()
             .set_preference(settings.reduce_motion.as_str().into());
         crate::text_size::apply(app, settings.interface_text_size);
@@ -1158,6 +1199,8 @@ pub(crate) fn apply_presentation(app: &AppWindow, settings: &Settings, change: S
     app.set_show_avatars(settings.show_avatars);
     crate::apply_list_rows(app, settings);
     app.set_group_mail_by_date(settings.group_mail_by_date);
+    app.global::<crate::SidebarViewsUi>()
+        .set_include_spam_trash(!settings.exclude_spam_trash_from_account_unread);
     app.set_show_tabs(settings.show_tabs);
     app.set_show_completed_tasks(settings.show_completed_tasks);
     app.set_conversation_view(settings.conversation_view);
@@ -1233,7 +1276,12 @@ pub(crate) fn apply_settings(
         apply_device_settings(app, settings);
     }
 
-    crate::sidebar_views::apply(app, state, &settings.sidebar_views);
+    crate::sidebar_views::apply(
+        app,
+        state,
+        &settings.sidebar_views,
+        settings.exclude_spam_trash_from_account_unread,
+    );
     state.borrow_mut().mark_read = settings.mark_read;
     if regroup_by_date {
         state.borrow_mut().mail_groups.clear();
@@ -1487,6 +1535,55 @@ mod warm_start_tests {
                 .iter()
                 .any(|row| row.kind == crate::SidebarRowKind::UnifiedInbox)
         }
+    }
+
+    #[test]
+    fn collapsed_account_counts_follow_the_switch_and_synced_settings() {
+        let harness = Harness::new();
+        let app = &harness.app;
+        crate::sidebar_views::install(app, &harness.state, harness.runtime.handle());
+        let ui = app.global::<crate::SidebarViewsUi>();
+        let mut snapshot = single_account_snapshot();
+        for row in &mut snapshot.mailboxes {
+            if let Some(Scope::Account { mailbox, .. }) = row.scope {
+                match mailbox {
+                    // All three Inbox conversations are unread only in Trash.
+                    crate::StandardMailbox::Inbox => row.spam_trash_overlap = 3,
+                    crate::StandardMailbox::Trash => row.count = 3,
+                    crate::StandardMailbox::Spam => row.count = 2,
+                    _ => {}
+                }
+            }
+        }
+        apply_warm_start_snapshot(app, &harness.state, harness.runtime.handle(), snapshot);
+        crate::sidebar_model::toggle_all_accounts(&mut harness.state.borrow_mut());
+        crate::refresh_sidebar(&harness.state);
+        let total = || {
+            harness
+                .state
+                .borrow()
+                .sidebar_rows
+                .iter()
+                .find(|row| row.kind == crate::SidebarRowKind::Account)
+                .unwrap()
+                .mailbox
+                .count
+        };
+        assert!(ui.get_include_spam_trash());
+        assert_eq!(total(), "8");
+        ui.set_include_spam_trash(false);
+        ui.invoke_choose_spam_trash(false);
+        assert_eq!(total(), "");
+        harness.apply(&Settings::default(), SettingsChange::Synced);
+        assert!(ui.get_include_spam_trash());
+        assert_eq!(total(), "8");
+        let restored = Settings {
+            exclude_spam_trash_from_account_unread: true,
+            ..Settings::default()
+        };
+        harness.apply(&restored, SettingsChange::Restored);
+        assert!(!ui.get_include_spam_trash());
+        assert_eq!(total(), "");
     }
 
     /// One account whose cache was written while the unified inbox was
@@ -1743,6 +1840,8 @@ mod warm_start_tests {
             to: "secret-recipient@example.com".into(),
             to_people: Vec::new(),
             cc_people: Vec::new(),
+            reply_to_people: Vec::new(),
+            reply_to_line: None,
             label: "UNREAD".into(),
             unread: true,
             starred: false,
@@ -1800,6 +1899,7 @@ mod warm_start_tests {
             detail: "person@example.com".into(),
             avatar: "P".into(),
             is_account: false,
+            spam_trash_overlap: 0,
             count: 3,
         }
     }
@@ -1953,6 +2053,18 @@ mod warm_start_tests {
         harness.apply(&settings, SettingsChange::Startup);
 
         assert_eq!(app.global::<crate::MotionSettings>().get_preference(), "on");
+        assert!(app.global::<crate::MotionSettings>().get_enabled());
+
+        let settings = Settings {
+            reduce_motion: flectar_mail_core::models::ReduceMotion::NoAnimations,
+            ..Settings::default()
+        };
+        harness.apply(&settings, SettingsChange::Startup);
+
+        let motion = app.global::<crate::MotionSettings>();
+        assert_eq!(motion.get_preference(), "none");
+        assert!(!motion.get_enabled());
+        assert!(motion.get_reduced());
     }
 
     #[test]
@@ -2015,6 +2127,7 @@ mod warm_start_tests {
             sync_sign_ins: false,
             reduce_motion: ReduceMotion::On,
             notifications_enabled: false,
+            notification_open_in_window: true,
             single_key_shortcuts: false,
             sync_interval_minutes: 15,
             background: BackgroundSettings {
@@ -2041,6 +2154,7 @@ mod warm_start_tests {
         assert!(!app.global::<SyncUi>().get_sync_sign_ins());
         assert_eq!(app.global::<crate::MotionSettings>().get_preference(), "on");
         assert!(!app.get_notifications_enabled());
+        assert!(app.get_notification_open_in_window());
         assert!(!app.global::<crate::Shortcuts>().get_single_keys());
         assert_eq!(app.get_sync_interval_minutes(), 15);
         assert!(!app.get_show_tray_icon());
@@ -2066,6 +2180,7 @@ mod warm_start_tests {
             "system"
         );
         assert!(app.get_notifications_enabled());
+        assert!(!app.get_notification_open_in_window());
         assert!(app.global::<crate::Shortcuts>().get_single_keys());
         assert_eq!(app.get_sync_interval_minutes(), 5);
         assert!(!app.get_show_tray_icon());
@@ -2084,6 +2199,7 @@ mod warm_start_tests {
             reduce_motion: ReduceMotion::On,
             interface_text_size: InterfaceTextSize::Large,
             notifications_enabled: false,
+            notification_open_in_window: true,
             single_key_shortcuts: false,
             plain_text_fixed_width: !Settings::default().plain_text_fixed_width,
             workspace_list_pane_width: 500,
@@ -2107,6 +2223,7 @@ mod warm_start_tests {
         assert_eq!(app.global::<crate::MotionSettings>().get_preference(), "on");
         assert_eq!(app.global::<crate::InterfaceText>().get_size(), "large");
         assert!(!app.get_notifications_enabled());
+        assert!(app.get_notification_open_in_window());
         assert!(!app.global::<crate::Shortcuts>().get_single_keys());
         assert_eq!(
             app.get_plain_text_fixed_width(),
@@ -2291,6 +2408,7 @@ mod warm_start_tests {
             group_mail_by_date: false,
             show_tabs: false,
             conversation_view: false,
+            notification_open_in_window: true,
             show_account_badges: true,
             workspace_layout: "minimal".into(),
             ..Settings::default()
@@ -2298,6 +2416,7 @@ mod warm_start_tests {
 
         // As startup does, before the window is first shown.
         apply_presentation(&app, &settings, SettingsChange::Startup);
+        assert!(app.get_notification_open_in_window());
         app.show().unwrap();
 
         assert_eq!(app.get_theme_mode(), "dark");
