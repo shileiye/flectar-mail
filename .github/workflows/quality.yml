@@ -630,12 +630,18 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           NEEDS: ${{ toJSON(needs) }}
+          # Fork change P3: Apple jobs are off by default in this fork, so a
+          # skipped apple check must not fail the aggregated required checks.
+          FORK: ${{ github.event.repository.fork }}
         run: |
           set -euo pipefail
           # Which jobs may skip. Anything else that skips fails this check, so
           # a wrong condition can't pass a merge group that ran nothing.
           may_skip() {
             local job=$1
+            if [[ $job == apple && $FORK == true ]]; then
+              return 0
+            fi
             case "$EVENT" in
               schedule) [[ $job != rustsec ]] ;;
               pull_request) [[ $job == apple ]] ;;

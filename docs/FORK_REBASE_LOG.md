@@ -108,6 +108,12 @@ skipped/failure。注意 `if: >-` 折叠标量块内不能写 `#` 注释（会�
 **教训**：改 env 变量名必须同时 grep 整个 step 的 run 块，确认无旧变量残留；变量失配不会在
 本地 YAML 校验暴露，只有 CI 真实运行才触发。
 
+**CI 事故 2（Required checks）**：第二次推送后所有 job passed，但 `required`（Required checks）
+汇总 job 失败，报 `apple was skipped, and this run must not skip it`。根因：上游新增的
+`may_skip()` 只认 schedule/pull_request，fork 的 push（含 tag）因 P3 跳过 apple 被判失败。
+修复：`required` job 增加 `FORK` env，`may_skip()` 开头对 `job==apple && FORK==true` 直接放行。
+**教训**：上游每次加汇总检查都要复核 fork 的 Apple-skip 是否被容忍。
+
 **验证**：本地 WinLibs MinGW 编译 release 成功（191MB，LTO=off，LTO=on 在 MinGW 下 OOM）；
 迁移测试 14/14、任务 task 23/23、todo 11/11 全过；翻译门禁 es/ru 各 0 未译 0 fuzzy；
 msgfmt 严格校验全语言通过。CI quality run 待补。
