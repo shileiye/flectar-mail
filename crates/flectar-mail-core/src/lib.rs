@@ -11396,11 +11396,11 @@ impl Core {
     /// Wake the account's calendar worker so queued task edits go up at once
     /// instead of waiting for the next poll.
     fn nudge_calendar_sync(&self, account_id: i64) {
-        let handles = self.cal_handles.clone();
+        // Upstream moved the calendar workers into `cal_tasks` and renamed
+        // the handle map; `nudge_cal` is the canonical way to wake one.
+        let core = self.clone();
         tokio::spawn(async move {
-            if let Some(handle) = handles.read().await.get(&account_id).cloned() {
-                handle.nudge();
-            }
+            core.nudge_cal(Some(account_id)).await;
         });
     }
 

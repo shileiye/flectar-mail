@@ -144,6 +144,7 @@ mod screenshot_email;
 mod screenshot_fixture;
 #[cfg(test)]
 mod screenshot_frameless;
+#[cfg(test)]
 mod test_support;
 // A look's pictures are taken where its font, icons and material are.
 mod remote;
