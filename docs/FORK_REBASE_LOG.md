@@ -75,6 +75,43 @@ calendar_017/018，需继续给 fork 的提醒迁移让号。**
 - **发版**：版本号全量升到 0.1.4（Cargo.toml / Cargo.lock / android Cargo.lock / ohos app.json5 /
   metainfo release 条目）；走 fork 既定 tag 流程，Apple 平台跳过。
 
+### 第五轮（上游合并 + v0.1.5，2026-12-21）
+
+| 项目 | 值 |
+|---|---|
+| 合并的上游版本 | `5d6fc42b`（`upstream/main`，93 个提交） |
+| 上游合并提交 | `612b2224`（`Merge remote-tracking branch 'upstream/main'`） |
+| 备份 tag | `pre-v0.1.5-backup`（指向 `1016dc5d`） |
+| 目标版本 | v0.1.5（新 tag，v0.1.4 tag 保留不动） |
+| 版本提交 | `5322c2c0`（版本全量升 0.1.5 + es/ru 补齐 13 条新 pot 译文，ru 复数条目按 nplurals=3 写 3 形式） |
+| CI 调整提交 | `2653e84e`（release job 容忍 microsoft-store 为 success/skipped/failure） |
+
+**本轮上游重点**：system look（Windows/Material/Apple 外观 + 启动守卫）、GPU 启动守卫、JMAP 共享邮箱、
+POP3 全量下载修复、JMAP push 保活。上游新增 `calendar_015`~`019` 占用迁移号，fork 任务表此前已从
+015 让号到 `calendar_020_tasks.sql`，本轮迁移链无变化（合并前后逐行一致），无新冲突。
+
+**冲突解决（2 处，均在 workflow）**：
+- `quality.yml` F5：上游把 fork 判断从 `SYNC_SERVER_OPTIONAL` 改成 `ACTOR`+`FORK_PULL_REQUEST`，
+  但只认 fork PR。fork 在 tag push 时不是 PR，直接用上游逻辑会因拉不到私有同步镜像而挂。
+  改为 `FORK_PULL_REQUEST: ${{ github.event.repository.fork || (fork PR 条件) }}`，保留 fork 全事件跳过。
+- `native-platforms.yml` / `quality.yml` P1/P3：Apple 平台默认关闭，保留 fork `if` 条件。
+
+**microsoft-store 可跳过**：上游新增 `microsoft-store` job 且 release job 硬性要求其 success。
+fork 无需 Store 产物（`prepare-release.py` 的 packages 列表不含 msixbundle），改 release 条件容忍
+skipped/failure。注意 `if: >-` 折叠标量块内不能写 `#` 注释（会变成表达式文本）。
+
+**CI 事故与修复（重要教训）**：首次推送后 `quality.yml` 的 Test job 失败，报
+`The Flectar Mail Sync server image can't be pulled`。根因：合并冲突解决时把该步骤 env 从 fork 的
+`SYNC_SERVER_OPTIONAL` 换成上游的 `FORK_PULL_REQUEST`，但**漏改 run 块里的判断**
+（`if [ "$SYNC_SERVER_OPTIONAL" = true ]`），变量不存在 → 判断恒假 → `exit 1`。
+修复：run 块判断同步改为 `FORK_PULL_REQUEST`（commit `c1bb32ad`）。
+**教训**：改 env 变量名必须同时 grep 整个 step 的 run 块，确认无旧变量残留；变量失配不会在
+本地 YAML 校验暴露，只有 CI 真实运行才触发。
+
+**验证**：本地 WinLibs MinGW 编译 release 成功（191MB，LTO=off，LTO=on 在 MinGW 下 OOM）；
+迁移测试 14/14、任务 task 23/23、todo 11/11 全过；翻译门禁 es/ru 各 0 未译 0 fuzzy；
+msgfmt 严格校验全语言通过。CI quality run 待补。
+
 ---
 
 ## 1. Fork 既有定制（必须长期保留）
