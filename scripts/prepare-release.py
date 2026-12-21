@@ -56,6 +56,10 @@ def prepare(source: Path, destination: Path, version: str, repository: str, date
     # Apple builds are off by default, so skip the IPA here too.
     if os.environ.get("FLECTAR_SKIP_MACOS") == "1":
         packages = tuple(p for p in packages if "macos" not in p[0] and "ios" not in p[0])
+    # Fork change: a fork release may omit the Android APK when its upstream
+    # reminder instrumentation test fails; the rest of the platforms still ship.
+    if os.environ.get("FLECTAR_SKIP_ANDROID") == "1":
+        packages = tuple(p for p in packages if "android" not in p[0])
 
     # Validate every input before copying anything; unrelated benchmark files
     # are intentionally excluded from the public downloads.
@@ -109,7 +113,8 @@ def release_notes(version: str, macos: str) -> str:
     # Fork change P2: a fork with no Apple runners omits macOS builds and its
     # release notes describe only the desktop platforms it actually ships.
     skip_macos = os.environ.get("FLECTAR_SKIP_MACOS") == "1"
-    android = (
+    skip_android = os.environ.get("FLECTAR_SKIP_ANDROID") == "1"
+    android = "" if skip_android else (
         "An Android arm64 APK (Android 8.0+) is included. "
         "Starting with beta 1, previews and stable releases share one signing "
         "identity, so newer versions can update the app without uninstalling it. "

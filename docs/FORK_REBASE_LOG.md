@@ -132,6 +132,15 @@ release job 硬性要求 `android=success` 故 v0.1.5 Release 未发布。证据
 失败；v0.1.3 tag run `50023105785` 的 Android job 曾 success；v0.1.4 是靠跳过 Android 发布的。
 上游 37 提交未修此测试（RemindersTest.java 自 `55abefce` 未变）。
 
+**Android 阻塞处理（fork 发布策略）**：采用与 v0.1.4 成功发布一致的路径——fork 跳过 Android 构建，
+release 用其余平台产物发布，不改测试断言（避免掩盖真实状态）。改动：
+- `android` job 的 `if` 加 `!github.event.repository.fork &&`，fork 的 tag push 跳过 APK 构建；
+- `release` 条件 `needs.android.result` 容忍 `skipped`；
+- `prepare-release.py` 新增 `FLECTAR_SKIP_ANDROID` 开关（过滤 APK 包 + release notes 去掉 Android 段），
+  release job 设置该环境变量。
+**残余风险**：本次 Release 不含 Android APK（与 v0.1.4 相同）。组织仓库 `flectar/mail` 不受影响
+（非 fork，仍正常构建/发布 Android）。上游测试修复后再考虑恢复 fork 的 Android 发布。
+
 ---
 
 ## 1. Fork 既有定制（必须长期保留）
