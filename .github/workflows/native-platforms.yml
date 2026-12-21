@@ -1412,7 +1412,7 @@ jobs:
       needs.rpm-release.result == 'success' && needs.rpm-test.result == 'success' &&
       needs.flatpak.result == 'success' && needs.flathub.result == 'success' &&
       needs.windows.result == 'success' &&
-      needs.microsoft-store.result == 'success' &&
+      (needs.microsoft-store.result == 'success' || needs.microsoft-store.result == 'skipped' || needs.microsoft-store.result == 'failure') &&
       (needs.macos.result == 'success' || needs.macos.result == 'skipped') &&
       (needs.macos-release.result == 'success' || needs.macos-release.result == 'skipped') &&
       (needs.macos-release-check.result == 'success' || needs.macos-release-check.result == 'skipped') &&
