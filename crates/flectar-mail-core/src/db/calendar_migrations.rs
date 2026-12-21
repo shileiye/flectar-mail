@@ -15,6 +15,54 @@ enum Migration {
     Rows(fn(&Connection) -> Result<()>),
 }
 
+/// A pre-merge fork profile had user_version 16-19, but those numbers now
+/// name upstream's JMAP/UID/scheduling migrations. On upgrade it skips them
+/// and would lack their tables and columns. Bring only the additive schema
+/// up to date here; TableRebuild rewrites (the calendar_connections kind
+/// CHECK) are left alone because old profiles have no JMAP accounts.
+fn repair_skipped_upstream_schema(conn: &Connection) -> Result<()> {
+    fn has_column(conn: &Connection, table: &str, column: &str) -> Result<bool> {
+        let sql = format!("PRAGMA table_info({table})");
+        let mut stmt = conn.prepare(&sql)?;
+        let names = stmt
+            .query_map([], |row| row.get::<_, String>(1))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok(names.iter().any(|name| name == column))
+    }
+
+    if !has_column(conn, "calendar_events", "server_schedules")? {
+        conn.execute_batch(
+            "ALTER TABLE calendar_events ADD COLUMN server_schedules INTEGER NOT NULL DEFAULT 0;",
+        )?;
+    }
+    if !has_column(conn, "calendar_events", "switched_to")? {
+        conn.execute_batch(
+            "ALTER TABLE calendar_events ADD COLUMN switched_to INTEGER;",
+        )?;
+    }
+    conn.execute_batch(
+        "CREATE TABLE IF NOT EXISTS jmap_calendars (
+           connection_id INTEGER NOT NULL REFERENCES calendar_connections(id) ON DELETE CASCADE,
+           remote_id TEXT NOT NULL, object TEXT NOT NULL,
+           UNIQUE (connection_id, remote_id));
+         CREATE TABLE IF NOT EXISTS jmap_calendar_events (
+           connection_id INTEGER NOT NULL REFERENCES calendar_connections(id) ON DELETE CASCADE,
+           remote_id TEXT NOT NULL, uid TEXT NOT NULL, recurrence_id TEXT,
+           calendar_ids TEXT NOT NULL,
+           default_alerts INTEGER NOT NULL DEFAULT 0 CHECK (default_alerts IN (0, 1)),
+           object TEXT NOT NULL, ical TEXT,
+           UNIQUE (connection_id, remote_id));
+         CREATE INDEX IF NOT EXISTS idx_jmap_calendar_events_uid
+           ON jmap_calendar_events(connection_id, uid);
+         CREATE INDEX IF NOT EXISTS idx_events_account_uid
+           ON calendar_events(account_id, ical_uid);
+         CREATE TABLE IF NOT EXISTS jmap_calendar_offers (
+           account_id INTEGER PRIMARY KEY, base_url TEXT NOT NULL,
+           remote_account_id TEXT NOT NULL, carried TEXT);",
+    )?;
+    Ok(())
+}
+
 /// Fork change C10: add the per-task reminder column. SQLite has no
 /// `ADD COLUMN IF NOT EXISTS`, and a pre-merge profile may already carry the
 /// column from an intermediate build, so check first and stay idempotent.
@@ -194,6 +242,10 @@ CREATE INDEX idx_calendar_actions_due
     // Renumbered 015 -> 016 -> 020 on successive upstream merges (upstream
     // took 015 for indexes, then 016-019 for JMAP/UID/scheduling).
     Migration::Plain(include_str!("migrations/calendar_020_tasks.sql")),
+    // A pre-merge fork profile skipped upstream 016-019; repair their
+    // additive schema so an upgraded database has the tables/columns the
+    // current code expects. No-op on a fresh database.
+    Migration::Rows(repair_skipped_upstream_schema),
     // Fork change C10: per-task reminders (idempotent column add).
     Migration::Rows(add_task_reminders_column),
 ];
@@ -316,6 +368,80 @@ mod tests {
         assert!(indexes.contains("idx_events_account"));
         assert!(indexes.contains("idx_events_span"));
         assert!(!indexes.contains("idx_calendar_starts"));
+        assert!(!foreign_key_violations(&conn));
+    }
+
+    /// A pre-merge fork profile left at user_version 18: it has the task
+    /// table and reminders column but none of upstream's JMAP schema, whose
+    /// migration numbers it skipped. Upgrading must repair the schema and
+    /// keep every task.
+    #[test]
+    fn old_fork_v18_repairs_skipped_upstream_schema() {
+        let mut conn = staged(15);
+        conn.execute_batch(
+            "CREATE TABLE calendar_tasks (
+               id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL,
+               calendar_id INTEGER REFERENCES calendars(id) ON DELETE SET NULL,
+               ical_uid TEXT NOT NULL, summary TEXT, description TEXT,
+               status TEXT NOT NULL DEFAULT 'NEEDS-ACTION', priority INTEGER,
+               percent_complete INTEGER, starts_at INTEGER, due_at INTEGER,
+               due_all_day INTEGER NOT NULL DEFAULT 0 CHECK (due_all_day IN (0, 1)),
+               completed_at INTEGER, categories_json TEXT,
+               sequence INTEGER NOT NULL DEFAULT 0,
+               is_local INTEGER NOT NULL DEFAULT 0 CHECK (is_local IN (0, 1)),
+               caldav_href TEXT, etag TEXT, ical_raw TEXT,
+               dirty INTEGER NOT NULL DEFAULT 0 CHECK (dirty IN (0, 1)),
+               deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+               created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
+               UNIQUE(account_id, calendar_id, ical_uid));
+             ALTER TABLE calendar_tasks ADD COLUMN reminders_json TEXT NOT NULL DEFAULT '[]';
+             INSERT INTO calendar_tasks
+               (id, account_id, ical_uid, summary, created_at, updated_at, reminders_json)
+             VALUES (1, 7, 'keep-18', 'kept from v18', 1000, 1000, '[15]');",
+        )
+        .unwrap();
+        conn.pragma_update(None, "user_version", 18).unwrap();
+
+        run(&mut conn).unwrap();
+        run(&mut conn).unwrap(); // idempotent
+
+        let summary: String = conn
+            .query_row("SELECT summary FROM calendar_tasks WHERE id = 1", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        assert_eq!(summary, "kept from v18");
+        let reminders: String = conn
+            .query_row(
+                "SELECT reminders_json FROM calendar_tasks WHERE id = 1",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(reminders, "[15]");
+        let tables: BTreeSet<String> = conn
+            .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        for table in [
+            "jmap_calendars",
+            "jmap_calendar_events",
+            "jmap_calendar_offers",
+        ] {
+            assert!(tables.contains(table), "{table} missing after upgrade");
+        }
+        let cols: Vec<String> = conn
+            .prepare("PRAGMA table_info(calendar_events)")
+            .unwrap()
+            .query_map([], |r| r.get(1))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        assert!(cols.iter().any(|c| c == "server_schedules"));
+        assert!(cols.iter().any(|c| c == "switched_to"));
         assert!(!foreign_key_violations(&conn));
     }
 
