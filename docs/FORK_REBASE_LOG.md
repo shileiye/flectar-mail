@@ -116,7 +116,21 @@ skipped/failure。注意 `if: >-` 折叠标量块内不能写 `#` 注释（会�
 
 **验证**：本地 WinLibs MinGW 编译 release 成功（191MB，LTO=off，LTO=on 在 MinGW 下 OOM）；
 迁移测试 14/14、任务 task 23/23、todo 11/11 全过；翻译门禁 es/ru 各 0 未译 0 fuzzy；
-msgfmt 严格校验全语言通过。CI quality run 待补。
+msgfmt 严格校验全语言通过。CI quality run `50762110425`（commit `5a66715e`）10/10 全绿
+（Test + Required checks 均 success，Apple lints 按 P3 skipped）。
+
+**第二轮上游合并（`3ba5cdcd`，2026-12-21）**：应用户要求再合并上游最新 37 提交
+（`5d6fc42b`→`cfc81e9e`，证书绑定循环、POP3 历史、鸿蒙备用图标/触摸 ID、Slint 署名、
+剪贴板换行、macOS 双 job）。1 处冲突：`native-platforms.yml` 的 `macos-build` P1 条件（保留 fork 的
+`workflow_dispatch && include_macos`）。上游删除的 fork C10 `spawn_task_reminders` 经核对在自动合并中
+完整保留（engine.rs 调用 + reminders.rs 函数体均在）。pot 增 1 条（POP3 全量下载说明），es/ru 已补。
+备份 tag `pre-v0.1.5-merge2`（指向 `5a66715e`）。
+
+**Android 既有阻塞（与本次改动无关）**：tag run `50771322596` 的 `Android signed APK` 因
+`RemindersTest.remindingWithoutCalendarsLeavesNoAlarm`（expected null but was PendingIntent）失败，
+release job 硬性要求 `android=success` 故 v0.1.5 Release 未发布。证据：该测试在合并前 `1016dc5d` 即
+失败；v0.1.3 tag run `50023105785` 的 Android job 曾 success；v0.1.4 是靠跳过 Android 发布的。
+上游 37 提交未修此测试（RemindersTest.java 自 `55abefce` 未变）。
 
 ---
 
